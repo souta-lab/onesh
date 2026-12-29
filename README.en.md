@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/icon-256.png" width="128" height="128" alt="OneSH icon">
+</p>
+
 # OneSH
 
 [![CI](https://github.com/souta-lab/onesh/actions/workflows/ci.yml/badge.svg)](https://github.com/souta-lab/onesh/actions/workflows/ci.yml)
@@ -289,7 +293,7 @@ OAuth can be delegated to an external command with `auth_command`.
 src/             Rust implementation (one-tool loop, shell, provider, session, TUI)
 tests/           Integration tests (P0–P6) and mock/live API suites
 eval/            Benchmark harnesses, task definitions, results, raw logs
-assets/          Pinned models.dev snapshot embedded at build time
+assets/          Pinned models.dev snapshot embedded at build time, plus the project icon
 licenses/        Third-party license texts
 bundle.toml      Pinned CLI bundle manifest
 config.example.toml

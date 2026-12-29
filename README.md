@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/icon-256.png" width="128" height="128" alt="OneSH icon">
+</p>
+
 # OneSH
 
 [![CI](https://github.com/souta-lab/onesh/actions/workflows/ci.yml/badge.svg)](https://github.com/souta-lab/onesh/actions/workflows/ci.yml)
@@ -282,7 +286,7 @@ OneSH は独自の OAuth フロー、サンドボックス、マルチツール�
 src/             Rust 実装（1ツールループ、シェル、プロバイダー、セッション、TUI）
 tests/           統合テスト（P0〜P6）と mock/live API スイート
 eval/            ベンチマークハーネス、タスク定義、結果、生ログ
-assets/          ビルド時に埋め込む固定 models.dev スナップショット
+assets/          ビルド時に埋め込む固定 models.dev スナップショットとプロジェクトアイコン
 licenses/        サードパーティライセンス本文
 bundle.toml      固定 CLI バンドルマニフェスト
 config.example.toml
