@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-label="OneSH — Everything is a CLI. One persistent Bash tool. Static prompt. Append-only context.">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#080F1B"/>
+      <stop offset="0.55" stop-color="#0C1728"/>
+      <stop offset="1" stop-color="#10233B"/>
+    </linearGradient>
+    <radialGradient id="ambient" cx="82%" cy="8%" r="55%">
+      <stop offset="0" stop-color="#2CA8FF" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#2CA8FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ambient2" cx="8%" cy="100%" r="48%">
+      <stop offset="0" stop-color="#49F3C1" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#49F3C1" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#49F3C1"/>
+      <stop offset="1" stop-color="#2CA8FF"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0F1B2D"/>
+      <stop offset="1" stop-color="#0A1321"/>
+    </linearGradient>
+    <linearGradient id="ibg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B1322"/>
+      <stop offset="1" stop-color="#111E31"/>
+    </linearGradient>
+    <linearGradient id="iprompt" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#49F3C1"/>
+      <stop offset="1" stop-color="#2CA8FF"/>
+    </linearGradient>
+    <radialGradient id="iglow" cx="50%" cy="44%" r="52%">
+      <stop offset="0" stop-color="#2CA8FF" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#2CA8FF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <rect width="1280" height="640" fill="url(#ambient)"/>
+  <rect width="1280" height="640" fill="url(#ambient2)"/>
+
+  <!-- subtle grid -->
+  <g stroke="#FFFFFF" stroke-opacity="0.035" stroke-width="1">
+    <path d="M0 80 H1280 M0 160 H1280 M0 240 H1280 M0 320 H1280 M0 400 H1280 M0 480 H1280 M0 560 H1280"/>
+    <path d="M80 0 V640 M160 0 V640 M240 0 V640 M320 0 V640 M400 0 V640 M480 0 V640 M560 0 V640 M640 0 V640 M720 0 V640 M800 0 V640 M880 0 V640 M960 0 V640 M1040 0 V640 M1120 0 V640 M1200 0 V640"/>
+  </g>
+
+  <!-- OneSH icon -->
+  <svg x="84" y="96" width="176" height="176" viewBox="0 0 1024 1024">
+    <rect x="64" y="64" width="896" height="896" rx="208" fill="url(#ibg)"/>
+    <rect x="64" y="64" width="896" height="896" rx="208" fill="url(#iglow)"/>
+    <rect x="64" y="64" width="896" height="896" rx="208" fill="none" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="8"/>
+    <path d="M277 304 L499 512 L277 720" fill="none" stroke="url(#iprompt)" stroke-width="104" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="547" y="684" width="252" height="92" rx="46" fill="#F2FAF8"/>
+  </svg>
+
+  <!-- Wordmark and tagline -->
+  <text x="292" y="226" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="132" font-weight="700" letter-spacing="-3">
+    <tspan fill="#F2FAF8">One</tspan><tspan fill="url(#accent)">SH</tspan>
+  </text>
+  <text x="292" y="292" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="38" font-weight="500" fill="#DCE8F8">Everything is a CLI.</text>
+  <text x="292" y="342" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="28" font-weight="400" fill="#92A8C7">One persistent Bash tool.</text>
+  <text x="292" y="382" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="28" font-weight="400" fill="#92A8C7">Static prompt. Append-only context.</text>
+
+  <!-- Metric cards -->
+  <g font-family="Noto Sans, DejaVu Sans, sans-serif">
+    <rect x="84" y="438" width="204" height="108" rx="18" fill="url(#card)" stroke="#24364F" stroke-width="1.5"/>
+    <text x="106" y="488" font-size="36" font-weight="700" fill="#49F3C1">$0.0014</text>
+    <text x="106" y="522" font-size="20" font-weight="400" fill="#8FA5C3">cost / success</text>
+
+    <rect x="304" y="438" width="204" height="108" rx="18" fill="url(#card)" stroke="#24364F" stroke-width="1.5"/>
+    <text x="326" y="488" font-size="36" font-weight="700" fill="#F2FAF8">11.4 s</text>
+    <text x="326" y="522" font-size="20" font-weight="400" fill="#8FA5C3">median latency</text>
+
+    <rect x="524" y="438" width="204" height="108" rx="18" fill="url(#card)" stroke="#24364F" stroke-width="1.5"/>
+    <text x="546" y="488" font-size="36" font-weight="700" fill="#2CA8FF">16/16</text>
+    <text x="546" y="522" font-size="20" font-weight="400" fill="#8FA5C3">tasks solved</text>
+  </g>
+
+  <!-- Terminal card -->
+  <g>
+    <rect x="784" y="112" width="420" height="418" rx="22" fill="url(#card)" stroke="#2A3E59" stroke-width="1.5"/>
+    <rect x="784" y="112" width="420" height="52" rx="22" fill="#101D30"/>
+    <rect x="784" y="142" width="420" height="22" fill="#101D30"/>
+    <circle cx="814" cy="138" r="6" fill="#FF6B6B"/>
+    <circle cx="836" cy="138" r="6" fill="#FFD166"/>
+    <circle cx="858" cy="138" r="6" fill="#45E6A8"/>
+    <text x="1174" y="146" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#647C9C">onesh</text>
+    <line x1="784" y1="164" x2="1204" y2="164" stroke="#22334B" stroke-width="1"/>
+
+    <g font-family="DejaVu Sans Mono, monospace" font-size="21">
+      <text x="812" y="222" fill="#49F3C1">$</text>
+      <text x="834" y="222" fill="#EAF3FF">onesh -p "fix tests"</text>
+
+      <text x="812" y="272" fill="#7E95B5">&gt;</text>
+      <text x="836" y="272" fill="#D6E4F6">edit  4 files</text>
+
+      <text x="812" y="312" fill="#7E95B5">&gt;</text>
+      <text x="836" y="312" fill="#D6E4F6">test  14 passed</text>
+
+      <text x="812" y="352" fill="#7E95B5">&gt;</text>
+      <text x="836" y="352" fill="#D6E4F6">verify  clean</text>
+
+      <line x1="812" y1="378" x2="1176" y2="378" stroke="#22334B" stroke-width="1"/>
+
+      <text x="812" y="422" fill="#49F3C1">[m]</text>
+      <text x="858" y="422" fill="#A9BCD6">ctx 1843  hit 71%</text>
+
+      <text x="812" y="470" fill="#49F3C1">goal</text>
+      <text x="872" y="470" fill="#A9BCD6">met</text>
+      <text x="930" y="470" fill="#F2FAF8">11.4s</text>
+    </g>
+  </g>
+
+  <!-- Repository -->
+  <text x="84" y="606" font-family="DejaVu Sans Mono, monospace" font-size="24" fill="#7F98B8">github.com/souta-lab/onesh</text>
+</svg>
