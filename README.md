@@ -1,50 +1,52 @@
 # OneSH
 
-**Everything is a CLI. One tool. Static prompt. Append-only context.**
+[![CI](https://github.com/souta-lab/onesh/actions/workflows/ci.yml/badge.svg)](https://github.com/souta-lab/onesh/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-OneSH is a minimal open-source coding agent written in Rust. It gives the model
-exactly one tool — a persistent Bash shell — and lets Unix CLIs and child
-`onesh` processes handle editing, searching, parallel work, verification, and
-long-running goals.
+**すべてはCLI。ツールは1つ。プロンプトは固定。文脈は追記のみ。**
 
-The model-visible system prompt and `bash` tool definition are fixed per
-release. Dynamic state (date, cwd, git status, model name, child depth) is never
-injected into them, and earlier conversation content is never rewritten. That
-keeps the request prefix stable for provider prompt caching.
+日本語 | [English](README.en.md)
 
-> Status: v0.1.0, Linux x86_64 verified. See [STATUS.md](STATUS.md) for measured
-> verification, known gaps, and the exact state of every subsystem.
+OneSH は Rust で書かれた最小限のオープンソース・コーディングエージェントです。
+モデルに渡すツールは永続 Bash シェル1つだけ。編集、検索、並列作業、検証、
+長時間ゴールは Unix CLI と子 `onesh` プロセスに任せます。
 
-## Why OneSH?
+モデルに見えるシステムプロンプトと `bash` ツール定義はリリースごとに固定です。
+日付、cwd、git 状態、モデル名、子エージェントの深さなどの動的状態は注入されず、
+過去の会話内容も書き換えられません。これによりプロバイダーのプロンプトキャッシュに
+向けてリクエストプレフィックスを安定させます。
 
-- **One tool, nothing hidden.** The model gets `bash(command, timeout_s?)`.
-  Editing, searching, batch work, tests, and delegation are ordinary commands.
-  There is no tool-selection schema to drift or fixed workflow to fight.
-- **A tiny fixed contract.** The prompt and tool definition are deterministic
-  per release: no injected date, cwd, repo state, or child metadata.
-- **Append-only conversation.** History is an immutable JSONL append log.
-  Previous messages are never rewritten, so the provider can reuse cached
-  prefixes.
-- **Everything is a CLI.** `onesh` ships with `instructions`, `agent`, and
-  `search` as regular command-line programs. The same commands are available to
-  the model and to scripts.
-- **Real harness features.** Goal mode with check gates and optional judge,
-  session resume, automatic context compaction, parallel sub-agents, an inline
-  TUI, scriptable batch output, and JSON stats.
-- **Measured, not asserted.** The evaluation harness and raw logs live in
-  [`eval/`](eval/README.md) and are reproducible.
+> ステータス: v0.1.0、Linux x86_64 検証済み。実測検証、既知のギャップ、
+> 各サブシステムの正確な状態は [STATUS.md](STATUS.md) を参照してください。
 
-## Benchmark snapshot
+## なぜ OneSH か
 
-Measured on 2026-12-29 against four open-source harnesses on an
-8-task Terminal-Bench-style subset
-([`pi-terminal-bench`](https://github.com/latent-variable/pi-terminal-bench),
-pinned commit `3ed9d09`). All systems used the same model and endpoint
-(`opencode-go/deepseek-v4.1-flash` via OpenCode Go), 2 trials per task
-(80 total runs), a fresh workspace and isolated HOME/XDG state per run, and a
-180-second per-task timeout.
+- **ツールは1つ、隠し機能なし。** モデルに渡すのは `bash(command, timeout_s?)` だけです。
+  編集、検索、バッチ作業、テスト、委譲はすべて普通のコマンドで行います。
+  ツール選択スキーマが揺れることも、固定ワークフローに逆らう必要もありません。
+- **小さな固定契約。** プロンプトとツール定義はリリースごとに決定的です。
+  日付、cwd、リポジトリ状態、子エージェント情報は注入しません。
+- **追記のみの会話。** 履歴は不変の JSONL 追記ログです。過去メッセージは
+  書き換えられないため、プロバイダーはキャッシュ済みプレフィックスを再利用できます。
+- **すべては CLI。** `onesh` には `instructions`、`agent`、`search` が通常の
+  コマンドラインプログラムとして同梱されています。モデルからもスクリプトからも
+  同じコマンドを使えます。
+- **本物のハーネス機能。** check ゲートと任意の Judge を備えた Goal モード、
+  セッション再開、自動コンテキスト圧縮、並列サブエージェント、インライン TUI、
+  スクリプト向けバッチ出力、JSON 統計。
+- **主張ではなく実測。** 評価ハーネスと生ログは [`eval/`](eval/README.md) にあり、
+  再現可能です。
 
-| Harness | Pass | Cost / success | Miss in / success | Output tokens | Cache hit | Median | p90 | ≤ 30 s |
+## ベンチマーク速報
+
+2026-12-29 に 4 つのオープンソースハーネスと、Terminal-Bench 風の 8 タスク
+サブセット（[`pi-terminal-bench`](https://github.com/latent-variable/pi-terminal-bench)、
+commit `3ed9d09` 固定）で比較しました。全システムが同じモデルとエンドポイント
+（OpenCode Go 経由の `opencode-go/deepseek-v4.1-flash`）を使用し、1 タスクあたり
+2 試行（合計 80 実行）、実行ごとに新しいワークスペースと隔離された HOME/XDG
+状態、1 タスク 180 秒のタイムアウトです。
+
+| ハーネス | 成功 | 成功あたりコスト | 成功あたりミス入力 | 出力トークン | キャッシュヒット率 | 中央値 | p90 | 30秒以内 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | **OneSH** | 16/16 | **$0.001435** | **3,867** | **22,249** | 64.23% | **11.36 s** | **21.80 s** | **16/16** |
 | Pi | 16/16 | $0.001986 | 5,611 | 29,410 | 71.27% | 12.32 s | 28.24 s | 15/16 |
@@ -52,129 +54,132 @@ pinned commit `3ed9d09`). All systems used the same model and endpoint
 | OMP 19.8.15 | 16/16 | $0.002201 | 5,544 | 31,835 | 91.33% | 16.31 s | 37.73 s | 11/16 |
 | mini-swe-agent 3.1.0 | 16/16 | $0.005154 | 9,021 | 98,053 | 82.01% | 42.85 s | 104.92 s | 4/16 |
 
-OneSH is best on cost per success, uncached input per success, output tokens,
-median/p90 latency, and successful tasks within 30 seconds. Every system solved
-all tasks (16/16), so pure capability is tied on this subset; the 30-second
-latency-constrained view is where OneSH separates.
+OneSH は成功あたりコスト、成功あたり未キャッシュ入力、出力トークン、中央値/p90
+レイテンシ、30 秒以内の成功数で最良です。全システムが全タスクを解いた
+（16/16）ため、このサブセットでは純粋な能力は同点です。30 秒というレイテンシ
+制約を付けた見方で OneSH が抜けています。
 
-**Read the numbers correctly:**
+**数字の読み方:**
 
-- This is a deliberately small, Docker-free 8-task subset, 2 trials/task, one
-  model/endpoint. Costs are estimates from token counts and pinned `models.dev`
-  pricing (input $0.15/M, output $0.60/M, cache read $0.003/M), not invoices.
-- OneSH's token-weighted cache hit rate is lower because its fixed prefix is
-  tiny and its trajectories are shorter. Within a session, median hit/previous
-  input is 94.9%; the first and final requests account for 16.0% and 16.8% of
-  misses because there is no later turn to reuse them. OneSH does not pad
-  prefixes to improve the hit-rate ratio. Absolute miss per success is lowest.
-- OMP's higher hit rate reflects a much larger repeated prefix and still costs
-  more overall.
+- Docker 不要の 8 タスクサブセット、1 タスク 2 試行、1 モデル/エンドポイントでの
+  意図的に小さな評価です。コストはトークン数と固定 `models.dev` 単価
+  （input $0.15/M、output $0.60/M、cache read $0.003/M）からの推定であり、
+  請求書の金額ではありません。
+- OneSH のトークン加重キャッシュヒット率が低いのは、固定プレフィックスが小さく
+  軌跡が短いためです。セッション内の中央値 hit/previous input は 94.9%。
+  最初と最後のリクエストがミスの 16.0% と 16.8% を占め、後続ターンで
+  再利用できません。OneSH はヒット率の比率を上げるためにプレフィックスを
+  水増ししません。成功あたりの絶対ミス入力は最小です。
+- OMP の高いヒット率は、はるかに大きな反復プレフィックスを反映していますが、
+  総コストは OneSH より高くなります。
 
-Full method, caveats, and raw logs: [eval/README.md](eval/README.md) and
-[`eval/results/pi_terminal_bench_final.md`](eval/results/pi_terminal_bench_final.md).
+詳細な方法、注意点、生ログ: [eval/README.md](eval/README.md) と
+[`eval/results/pi_terminal_bench_final.md`](eval/results/pi_terminal_bench_final.md)。
 
-## Build and test
+## ビルドとテスト
 
-Requirements:
+必要なもの:
 
-- Linux x86_64 (tested on CachyOS; Debian is not verified in this release)
-- Rust and Cargo (tested with `rustc 1.100.1`)
-- GNU Bash and standard Unix utilities
+- Linux x86_64（CachyOS で検証済み。このリリースでは Debian は未検証）
+- Rust と Cargo（`rustc 1.100.1` で検証済み）
+- GNU Bash と標準 Unix ユーティリティ
 
 ```bash
-# Full CLI bundle: fetch pinned binaries first if vendor/bundles is empty
+# フル CLI バンドル: vendor/bundles が空なら先に固定バイナリを取得
 ./scripts/fetch-bundles.sh
 
 cargo build --release
 ./target/release/onesh --version
 
-# Default suite; live API tests are skipped unless explicitly opted in
+# 既定のテストスイート。live API テストは明示的に有効化しない限りスキップ
 cargo test -- --test-threads=1
 ```
 
-The release binary embeds a pinned `models.dev` snapshot and pinned upstream CLI
-releases (`rg`, `fd`, `jq`, `ast-grep`, `sd`) from `bundle.toml`. On first use,
-these are extracted atomically under
-`$XDG_DATA_HOME/onesh/bundles/<bundle-id>/bin/` together with `agent`,
-`instructions`, and `search`. Concurrent first starts are serialized with a
-lock. Fetched binaries live under `vendor/bundles/` and are ignored by git; run
-`scripts/fetch-bundles.sh` before building the full CLI set. Without them, the
-build still succeeds with the internal CLIs.
+リリースバイナリには、固定 `models.dev` スナップショットと、`bundle.toml` に
+記載した固定の上流 CLI（`rg`、`fd`、`jq`、`ast-grep`、`sd`）が埋め込まれます。
+初回起動時に `$XDG_DATA_HOME/onesh/bundles/<bundle-id>/bin/` 配下へ、
+`agent`、`instructions`、`search` と一緒にアトミックに展開されます。
+同時初回起動はロックで直列化されます。取得したバイナリは `vendor/bundles/`
+に置かれ git からは無視されます。フル CLI セットでビルドする前に
+`scripts/fetch-bundles.sh` を実行してください。バイナリがなくても内部 CLI
+だけでビルドは成功します。
 
-GitHub Actions CI (`.github/workflows/ci.yml`) runs on Linux x86_64 for pushes
-to `main`, pull requests, and manual dispatches: fetch pinned bundles, check
-`cargo fmt`, lint with `cargo clippy --all-targets -- -D warnings`, run
-`cargo test -- --test-threads=1` (tmux installed for the TUI test), build the
-release binary, smoke-test `--version` / `search --help`, and upload the binary
-as an artifact. Live API tests are never run in CI because they require
-`OPENCODE_API_KEY`.
+GitHub Actions CI（`.github/workflows/ci.yml`）は Linux x86_64 上で、`main`
+への push、pull request、手動実行時に以下を行います。固定バンドル取得、
+`cargo fmt` チェック、`cargo clippy --all-targets -- -D warnings`、`tmux` を
+入れた上での `cargo test -- --test-threads=1`、リリースバイナリのビルド、
+`--version` / `search --help` のスモークテスト、バイナリの artifact
+アップロード。live API テストは `OPENCODE_API_KEY` が必要なため CI では
+実行しません。
 
-Optional live smoke test (makes 100 live API requests and requires
-`OPENCODE_API_KEY`):
+任意の live スモークテスト（100 回の live API リクエストを行い
+`OPENCODE_API_KEY` が必要）:
 
 ```bash
 ONESH_P0_LIVE=1 ONESH_P0_STEPS=100 \
   cargo test --release --test p0_live_api -- --nocapture
 ```
 
-## Usage
+## 使い方
 
 ```bash
-# Batch: answer on stdout, progress on stderr
-onesh -p "Fix the failing tests and report what you verified"
-onesh -C ./backend --model opencode-go/deepseek-v4.1-flash -p "Add input validation"
-onesh --verbose -p "..."               # include one-line tool output previews
+# バッチ: 回答は stdout、進捗は stderr
+onesh -p "落ちているテストを直して、検証したことを報告して"
+onesh -C ./backend --model opencode-go/deepseek-v4.1-flash -p "入力バリデーションを追加して"
+onesh --verbose -p "..."               # ツール出力の1行プレビューを含める
 
-# Machine-readable output
+# 機械可読な出力
 onesh -p "..." --json
 
-# Goal mode: GOAL.md is injected once as the initial request
+# Goal モード: GOAL.md は最初のリクエストとして1回だけ注入
 onesh --goal GOAL.md --check 'python3 -m unittest' --judge inherit
 onesh --goal GOAL.md --judge opencode-go/deepseek-v4.1-flash
 
-# Sessions
-onesh --resume                              # list sessions for this workspace
-onesh --resume --all                        # list sessions in all workspaces
-onesh --resume <session-id-or-prefix> -p "continue"
+# セッション
+onesh --resume                              # このワークスペースのセッション一覧
+onesh --resume --all                        # 全ワークスペースのセッション一覧
+onesh --resume <session-id-or-prefix> -p "続き"
 
-# Interactive inline TUI (TTY only; /help lists commands and keys)
+# 対話型インライン TUI（TTY のみ。コマンドとキーは /help で表示）
 onesh
 
-# Helper CLIs (also on the model's bundled PATH)
-instructions src/main.py                   # applicable AGENTS.md files
-agent -C backend "investigate API"         # depth-limited child session
-search "rust borrow checker"               # independent search API call
+# 補助 CLI（モデルのバンドル済み PATH にも入っている）
+instructions src/main.py                   # 対象に適用される AGENTS.md 一覧
+agent -C backend "API を調査して"           # 深さ制限付きの子セッション
+search "rust borrow checker"               # 独立した検索 API 呼び出し
 ```
 
-In the TUI, assistant text streams live above the input; tool commands show
-their exit status and a one-line output preview; `/help` lists slash commands
-and keybindings; `Up`/`Down` recall input history on a single-line prompt and
-move within multiline input. In batch mode, stdout stays reserved for the final
-answer, `--verbose` adds one-line tool output previews, and assistant streaming
-shows a concise live tail on a TTY (or a character-count summary in logs).
-`onesh --version` prints only the version; add `--verbose` for bundle details.
+TUI ではアシスタントのテキストが入力欄の上にライブ表示され、ツールの
+コマンドは終了状態と1行の出力プレビューを表示します。`/help` でスラッシュ
+コマンドとキー割り当てを確認できます。シングルライン入力では `Up`/`Down`
+で入力履歴を呼び出し、複数行入力では行移動になります。バッチモードでは
+stdout は最終回答専用、`--verbose` でツール出力の1行プレビューを追加、
+TTY 上ではアシスタントの生成を簡潔なライブ末尾表示（ログでは文字数
+サマリー）で示します。`onesh --version` はバージョンのみを表示し、
+`--verbose` を付けるとバンドルの詳細を表示します。
 
-The model tool is always `bash(command, timeout_s?)`. Commands run in one
-persistent shell: cwd, variables, functions, and background jobs survive across
-calls. `timeout_s` is optional and accepts 1–86,400 seconds; the configurable
-default is 120 seconds (`command_timeout_secs = 0` disables it).
+モデル向けツールは常に `bash(command, timeout_s?)` です。コマンドは1つの
+永続シェルで実行され、cwd、変数、関数、バックグラウンドジョブが呼び出しを
+またいで保持されます。`timeout_s` は省略可能で 1〜86,400 秒を受け付けます。
+既定値は設定可能で 120 秒（`command_timeout_secs = 0` で無効化）です。
 
-A successful tool result is the raw stdout/stderr followed by a compact status
-meter, for example:
+成功したツール結果は生の stdout/stderr にコンパクトなステータスメーターを
+付けたものです。例:
 
 ```text
 ...command output...
 [m] t4 ctx 1843 (hit 512 / miss 1331) tot 9.2k/1.1k (hit 61%) $0.00121 4.8s
 ```
 
-The meter reports turn, context size, cache read/uncached tokens, cumulative
-input/output, estimated cost, and elapsed time. Set
-`tools.status_meter = false` to disable it. Failed commands append the exit code;
-timeouts and interrupts are reported explicitly.
+メーターはターン、コンテキストサイズ、キャッシュ読み込み/未キャッシュ
+トークン、累積入力/出力、推定コスト、経過時間を表示します。
+`tools.status_meter = false` で無効化できます。失敗したコマンドには
+exit code が追加され、タイムアウトや中断は明示されます。
 
-## Configuration and XDG paths
+## 設定と XDG パス
 
-`config.example.toml` documents all keys. The default OpenCode Go provider uses:
+全キーは `config.example.toml` に記載しています。既定の OpenCode Go
+プロバイダーは次のとおりです:
 
 ```toml
 model = "opencode-go/deepseek-v4.1-flash"
@@ -185,116 +190,110 @@ api = "openai"
 api_key_env = "OPENCODE_API_KEY"
 ```
 
-For reasoning models on OpenCode Go, the default request shape is the one
-verified with Pi/Freehand: `thinking = true`, `reasoning_effort = "high"`, and
-`max_tokens` set from the model's output limit. Override
-`[providers.opencode-go]` settings as needed. For custom or local
-OpenAI-compatible endpoints, set `base_url` and either `auth = "none"` or an
-`auth_command` (stdout is trimmed and never logged). Credentials are read from
-environment variables; API-key environment variables are stripped from the
-persistent shell.
+OpenCode Go の推論モデルでは、Pi/Freehand で検証したリクエスト形式を既定に
+しています: `thinking = true`、`reasoning_effort = "high"`、
+`max_tokens` はモデルの出力上限。必要に応じて `[providers.opencode-go]` の
+設定で上書きしてください。独自またはローカルの OpenAI 互換エンドポイント
+では `base_url` を設定し、`auth = "none"` か `auth_command` を指定します
+（`auth_command` の stdout はトリムされ、ログには残しません）。認証情報は
+環境変数から読み取り、API キー用の環境変数は永続シェルから除去されます。
 
-Paths follow XDG:
+パスは XDG に従います:
 
-| Purpose | Path |
+| 用途 | パス |
 |---|---|
-| Config | `$XDG_CONFIG_HOME/onesh/config.toml` (`~/.config/onesh/config.toml`) |
-| Data (bundles, bin) | `$XDG_DATA_HOME/onesh/` |
-| State (sessions, history, logs) | `$XDG_STATE_HOME/onesh/` |
-| Cache (models, temp artifacts) | `$XDG_CACHE_HOME/onesh/` |
+| 設定 | `$XDG_CONFIG_HOME/onesh/config.toml`（`~/.config/onesh/config.toml`） |
+| データ（バンドル、bin） | `$XDG_DATA_HOME/onesh/` |
+| 状態（セッション、履歴、ログ） | `$XDG_STATE_HOME/onesh/` |
+| キャッシュ（モデル、一時成果物） | `$XDG_CACHE_HOME/onesh/` |
 
-Sessions are JSONL files under
-`$XDG_STATE_HOME/onesh/sessions/<workspace-sha>/<session-id>.jsonl` and are
-written with mode `0600`.
+セッションは `$XDG_STATE_HOME/onesh/sessions/<workspace-sha>/<session-id>.jsonl`
+配下の JSONL ファイルで、mode `0600` で書き込まれます。
 
-Model resolution order:
+モデル解決順序:
 
 1. `[models.overrides]`
-2. `[providers.<p>]`, then `[providers.<p>.models]`
-3. cached or bundled `models.dev` snapshot
+2. `[providers.<p>]`、続いて `[providers.<p>.models]`
+3. キャッシュ済みまたは同梱の `models.dev` スナップショット
 
-Unknown model IDs are accepted when a context limit is supplied manually. The
-catalog refresh runs in the background every `refresh_hours`; a failed refresh
-keeps the current snapshot.
+コンテキスト上限を手動で指定すれば未知のモデル ID も利用できます。
+カタログ更新は `refresh_hours` ごとにバックグラウンドで実行され、失敗時は
+現在のスナップショットを維持します。
 
-## How it fits together
+## 構成
 
-- `src/agent_loop.rs` runs the one-tool loop and renders compact tool results.
-- `src/shell.rs` owns the persistent Bash session, timeouts, cancellation, and
-  state recovery after shell death.
-- `src/prompt.rs` holds the fixed system prompt and `bash` tool definition.
-- `src/session.rs` provides append-only JSONL sessions and resume.
-- `src/compact.rs` and `src/goal.rs` implement context compaction and long-running
-  goal checks.
-- `src/agent_cli.rs`, `src/instructions.rs`, `src/search.rs` implement the
-  CLI helpers.
-- `src/tui.rs` implements the interactive TUI.
+- `src/agent_loop.rs` — 1 ツールループを実行し、コンパクトなツール結果を生成
+- `src/shell.rs` — 永続 Bash セッション、タイムアウト、キャンセル、シェル終了後の状態復旧
+- `src/prompt.rs` — 固定システムプロンプトと `bash` ツール定義
+- `src/session.rs` — 追記専用 JSONL セッションと resume
+- `src/compact.rs` と `src/goal.rs` — コンテキスト圧縮と長時間 Goal のチェック
+- `src/agent_cli.rs`、`src/instructions.rs`、`src/search.rs` — CLI ヘルパー
+- `src/tui.rs` — 対話型 TUI
 
-The design contract is in
-[`OneSH-Development-Plan-v1.1.md`](OneSH-Development-Plan-v1.1.md); current
-verification state is in [`STATUS.md`](STATUS.md).
+設計契約は [`OneSH-Development-Plan-v1.1.md`](OneSH-Development-Plan-v1.1.md)、
+現在の検証状態は [`STATUS.md`](STATUS.md) にあります。
 
-## Evaluation
+## 評価
 
-Benchmark harnesses, task lists, results, and raw logs are in
-[`eval/`](eval/README.md). Upstream task definitions are fetched from pinned
-external repositories as documented there:
+ベンチマークハーネス、タスク定義、結果、生ログは [`eval/`](eval/README.md)
+にあります。上流タスク定義はドキュメントのとおり固定の外部リポジトリから
+取得します:
 
-- **Aider Polyglot Python subset**: 12 Exercism exercises (visible tests), with
-  OneSH A/B baselines and cross-harness comparison.
-- **Hard suite**: 12 longer multi-file bug-fix, specification, exploration, and
-  goal tasks; 2 trials/task.
-- **Terminal-Bench-style subset**: the 8-task, 2-trial, 5-system snapshot above.
-- **Protocol and performance probes**: 100 consecutive live tool calls, startup
-  latency, fixed-prompt overhead, reasoning ablations, and raw JSON logs.
+- **Aider Polyglot Python サブセット**: 12 個の Exercism 問題（テスト公開）。
+  OneSH の A/B ベースラインとハーネス間比較。
+- **Hard スイート**: 12 個の長めの複数ファイル修正、仕様実装、調査、
+  Goal タスク。1 タスク 2 試行。
+- **Terminal-Bench 風サブセット**: 上記の 8 タスク、2 試行、5 システム比較。
+- **プロトコル・性能プローブ**: 100 回連続 live ツール呼び出し、起動レイテンシ、
+  固定プロンプトのオーバーヘッド、推論の ablation、生 JSON ログ。
 
-No container runtime is required for the checked-in suites. The repository has
-no Docker/Podman dependency.
+同梱のスイートはコンテナランタイムを必要としません。このリポジトリに
+Docker/Podman の依存はありません。
 
-## Security model
+## セキュリティモデル
 
-OneSH is **YOLO by design**: there is no approval UI and no sandbox. The model
-runs commands as the invoking OS user. Use a dedicated user or container where
-isolation is required. Child depth and concurrency slots limit accidental
-recursion and runaway parallelism; they are not a security boundary.
+OneSH は**設計上の YOLO**です。承認 UI もサンドボックスもありません。モデルは
+起動した OS ユーザー権限でコマンドを実行します。隔離が必要なら専用ユーザー
+かコンテナを使ってください。子エージェントの深さと並列スロットは誤った再帰や
+暴走並列を制限しますが、セキュリティ境界ではありません。
 
-OneSH does not implement its own OAuth flow, sandbox, or multi-tool protocol.
-OAuth can be delegated to an external command with `auth_command`.
+OneSH は独自の OAuth フロー、サンドボックス、マルチツールプロトコルを
+実装しません。OAuth は `auth_command` で外部コマンドに委譲できます。
 
-## Known v0.1 limits
+## v0.1 の既知の制限
 
-- Linux x86_64 is verified; Debian is the intended first distribution target but
-  was not available in the verification environment.
-- Provider-native compaction and image input are disabled; OneSH uses automatic
-  summary compaction with split summaries on context overflow.
-- Freehand-style model-editable transcript/context is not implemented. The
-  fixed prompt, model-controlled `timeout_s`, compact tool results, `[m]` status
-  meter, and provider reasoning defaults are implemented.
-- Search supports Tavily and Brave; an unconfigured provider returns a clear
-  reason.
-- Shell completions and man pages are not included in v0.1; `onesh --help`,
-  subcommand `--help`, and this README are the CLI reference.
-- The current benchmark subset reaches 16/16 for every tested harness, so
-  capability-only separation at higher difficulty is still unverified.
+- Linux x86_64 は検証済みです。Debian は最初の配布ターゲットですが、
+  検証環境に存在しなかったため未検証です。
+- プロバイダー原生の compaction と画像入力は無効です。OneSH は自動要約
+  compaction を使い、コンテキスト溢れ時は分割要約します。
+- Freehand 風のモデル編集可能な transcript/context は未実装です。固定プロンプト、
+  モデル指定の `timeout_s`、コンパクトなツール結果、`[m]` ステータスメーター、
+  プロバイダーの推論既定値は実装済みです。
+- 検索は Tavily と Brave に対応。未設定時は明確な理由を返します。
+- shell completion と man page は v0.1 に含まれません。`onesh --help`、
+  サブコマンドの `--help`、この README が CLI リファレンスです。
+- 現在のベンチマークサブセットは全ハーネス 16/16 のため、より高難度での
+  純粋な能力差は未検証です。
 
-## Project layout
+## プロジェクト構成
 
 ```text
-.github/         CI workflow (fetch bundles, fmt, clippy, tests, release build)
-src/             Rust implementation (one-tool loop, shell, provider, session, TUI)
-tests/           Integration tests (P0–P6) and mock/live API suites
-eval/            Benchmark harnesses, task definitions, results, raw logs
-assets/          Pinned models.dev snapshot embedded at build time
-licenses/        Third-party license texts
-bundle.toml      Pinned CLI bundle manifest
+.github/         CI ワークフロー（バンドル取得、fmt、clippy、テスト、リリースビルド）
+src/             Rust 実装（1ツールループ、シェル、プロバイダー、セッション、TUI）
+tests/           統合テスト（P0〜P6）と mock/live API スイート
+eval/            ベンチマークハーネス、タスク定義、結果、生ログ
+assets/          ビルド時に埋め込む固定 models.dev スナップショット
+licenses/        サードパーティライセンス本文
+bundle.toml      固定 CLI バンドルマニフェスト
 config.example.toml
-scripts/         Bundle fetch script
-STATUS.md        Measured verification state and known gaps
+scripts/         バンドル取得スクリプト
+STATUS.md        実測検証状態と既知のギャップ
 THIRD_PARTY_LICENSES.md
 ```
 
-## License
+## ライセンス
 
-OneSH is released under the [MIT License](LICENSE). Bundled third-party CLI
-binaries and the `models.dev` snapshot retain their own licenses; see
-[`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md) and [`licenses/`](licenses/).
+OneSH は [MIT License](LICENSE) で公開されています。同梱のサードパーティ CLI
+バイナリと `models.dev` スナップショットはそれぞれのライセンスに従います。
+[`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md) と [`licenses/`](licenses/)
+を参照してください。
