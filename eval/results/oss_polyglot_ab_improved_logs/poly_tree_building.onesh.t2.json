@@ -1,0 +1,29 @@
+{
+  "metrics": {
+    "task": "poly_tree_building",
+    "slug": "tree-building",
+    "category": "polyglot_python",
+    "system": "onesh",
+    "trial": 2,
+    "success": true,
+    "check_exit": 0,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_sec": 8.871,
+    "requests": 3,
+    "tool_calls": 2,
+    "usage_reported": true,
+    "cache_reported": true,
+    "prompt_tokens_total": 8127,
+    "miss_input_tokens": 4031,
+    "cache_hit_tokens": 4096,
+    "output_tokens": 668,
+    "cost_usd": 0.00101774,
+    "final_answer_preview": "Implemented a clean, O(n log n) `BuildTree` in `tree_building.py`: sorts records, validates IDs are continuous and ordered, enforces root/parent_id rules with the exact expected `ValueError` messages, then links nodes via a dict lookup. All 13 tests pass."
+  },
+  "stdout": "{\n  \"final_answer\": \"Implemented a clean, O(n log n) `BuildTree` in `tree_building.py`: sorts records, validates IDs are continuous and ordered, enforces root/parent_id rules with the exact expected `ValueError` messages, then links nodes via a dict lookup. All 13 tests pass.\",\n  \"model\": \"opencode-go/deepseek-v4.1-flash\",\n  \"session_id\": \"20261228-143555-519c32ef\",\n  \"stats\": {\n    \"cache_hit_tokens\": 4096,\n    \"cache_miss_tokens\": 4031,\n    \"compactions\": 0,\n    \"estimated_cost_usd\": 0.001017738,\n    \"input_tokens\": 8127,\n    \"last_duration_ms\": 2585,\n    \"last_gen_tps\": 24.37137330754352,\n    \"last_input_tokens\": 3903,\n    \"last_output_tokens\": 63,\n    \"output_tokens\": 668,\n    \"requests\": 3,\n    \"usage_missing_responses\": 0\n  }\n}\n",
+  "stderr": "[tool] $ {\"command\": \"ls -la; cat tree_building.py; cat *_test.py\"}\n[tool] exit=0 duration=14ms\n[tool] $ {\"command\": \"cat > tree_building.py <<'EOF'\\nclass Record:\\n    def __init__(self, record_id, parent_id):\\n        self.record_id = record_id\\n        self.pare\u2026\n[tool] exit=0 duration=53ms\n",
+  "check_stdout": "",
+  "check_stderr": ".............\n----------------------------------------------------------------------\nRan 13 tests in 0.000s\n\nOK\n",
+  "session_log_path": "eval/results/oss_polyglot_ab_improved_logs/poly_tree_building.onesh.t2.session.jsonl"
+}

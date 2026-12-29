@@ -1,0 +1,74 @@
+# OneSH v0.1 example configuration
+# Default path: $XDG_CONFIG_HOME/onesh/config.toml (~/.config/onesh/config.toml)
+
+model = "opencode-go/deepseek-v4.1-flash"
+
+[agent]
+depth = 1
+concurrency = 10
+
+[goal]
+judge = "inherit"
+max_resumes = 10
+stagnation_limit = 3
+
+[compact]
+strategy = "auto"
+threshold = 0.85
+reserve_tokens = 16384
+keep_recent_tokens = 32768
+
+[models]
+catalog = "models.dev"
+refresh_hours = 24
+
+# OpenCode Go uses its official endpoint and OPENCODE_API_KEY by default.
+# This explicit block is optional (the defaults are shown for clarity).
+[providers.opencode-go]
+base_url = "https://opencode.ai/inference/go/openai/v1"
+api = "openai"
+api_key_env = "OPENCODE_API_KEY"
+# Default for OpenCode Go reasoning models: explicit thinking + high effort
+# and the model max_tokens cap (same request shape verified with Pi/Freehand).
+# Override per provider as needed; set thinking = false to disable.
+# thinking = true
+# reasoning_effort = "high"
+# max_tokens = 384000
+# Replay assistant reasoning_content to interleaved reasoning models.
+# If you add [models.overrides] context_limit, catalog metadata is skipped;
+# set this explicitly in that case.
+# send_reasoning_content = true
+
+# Direct DeepSeek route (OpenAI-compatible; live not verified in v0.1 tests):
+# [providers.deepseek]
+# base_url = "https://api.deepseek.com"
+# api = "openai"
+# api_key_env = "DEEPSEEK_API_KEY"
+
+# Local or custom OpenAI-compatible endpoint without authentication:
+# [providers.local]
+# base_url = "http://127.0.0.1:8080/v1"
+# api = "openai"
+# auth = "none"
+
+# Credential helper (stdout trimmed; output is never logged):
+# [providers.custom]
+# base_url = "https://example.invalid/v1"
+# auth = "api_key"
+# auth_command = ["my-credential-helper", "--provider", "custom"]
+
+# Independent web search CLI (main conversation tool definitions are fixed):
+# [search]
+# provider = "tavily"          # or "brave"
+# base_url = "https://api.tavily.com/search"
+# api_key_env = "TAVILY_API_KEY"
+# max_results = 5
+
+[tools]
+max_output_bytes = 32768
+# Default per-command timeout; a bash call's optional timeout_s (1-86400) overrides it.
+# 0 disables the default timeout.
+command_timeout_secs = 120
+max_retries = 2
+# Append a compact [m] status meter to each tool result.
+status_meter = true

@@ -1,0 +1,29 @@
+{
+  "metrics": {
+    "task": "poly_bowling",
+    "slug": "bowling",
+    "category": "polyglot_python",
+    "system": "onesh",
+    "trial": 0,
+    "success": true,
+    "check_exit": 0,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_sec": 19.595,
+    "requests": 3,
+    "tool_calls": 2,
+    "usage_reported": true,
+    "cache_reported": true,
+    "prompt_tokens_total": 13321,
+    "miss_input_tokens": 7433,
+    "cache_hit_tokens": 5888,
+    "output_tokens": 2574,
+    "cost_usd": 0.00267701,
+    "final_answer_preview": "Implemented `bowling.py` with a frame-tracking `BowlingGame` supporting `roll(pins)` and `score()`.\n\nKey design points:\n- Rolls validated: non-negative, \u2264 10, and per-frame totals \u2264 10 (including tenth-frame fill-ball rules: a second fill ball after a non-strike bonus can't be a strike, and bonus pairs can't exceed 10 unless the first is a strike).\n- Tenth frame handles open/spare/strike and one or two fill balls; further rolls after the game ends raise `ValueError`.\n- `score()` raises for incom"
+  },
+  "stdout": "{\n  \"final_answer\": \"Implemented `bowling.py` with a frame-tracking `BowlingGame` supporting `roll(pins)` and `score()`.\\n\\nKey design points:\\n- Rolls validated: non-negative, \u2264 10, and per-frame totals \u2264 10 (including tenth-frame fill-ball rules: a second fill ball after a non-strike bonus can't be a strike, and bonus pairs can't exceed 10 unless the first is a strike).\\n- Tenth frame handles open/spare/strike and one or two fill balls; further rolls after the game ends raise `ValueError`.\\n- `score()` raises for incomplete games, then computes the standard strike/spare bonus scoring over the flattened roll list.\\n\\nAll 31 tests pass (`python3 -m unittest discover -s . -p '*_test.py'`).\",\n  \"model\": \"opencode-go/deepseek-v4.1-flash\",\n  \"session_id\": \"20261228-143043-7dad529a\",\n  \"stats\": {\n    \"cache_hit_tokens\": 5888,\n    \"cache_miss_tokens\": 7433,\n    \"compactions\": 0,\n    \"estimated_cost_usd\": 0.002677014,\n    \"input_tokens\": 13321,\n    \"last_duration_ms\": 4109,\n    \"last_gen_tps\": 65.95278656607447,\n    \"last_input_tokens\": 7188,\n    \"last_output_tokens\": 271,\n    \"output_tokens\": 2574,\n    \"requests\": 3,\n    \"usage_missing_responses\": 0\n  }\n}\n",
+  "stderr": "[tool] $ {\"command\": \"ls; cat bowling.py; cat bowling_test.py\"}\n[tool] exit=0 duration=10ms\n[tool] $ {\"command\": \"cat > bowling.py << 'EOF'\\nclass BowlingGame:\\n    def __init__(self):\\n        # Completed frames; each entry is the list of roll values for that \u2026\n[tool] exit=0 duration=55ms\n",
+  "check_stdout": "",
+  "check_stderr": "...............................\n----------------------------------------------------------------------\nRan 31 tests in 0.001s\n\nOK\n",
+  "session_log_path": "eval/results/oss_polyglot_ab_improved_logs/poly_bowling.onesh.t0.session.jsonl"
+}

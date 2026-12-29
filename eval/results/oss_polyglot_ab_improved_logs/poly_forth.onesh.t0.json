@@ -1,0 +1,29 @@
+{
+  "metrics": {
+    "task": "poly_forth",
+    "slug": "forth",
+    "category": "polyglot_python",
+    "system": "onesh",
+    "trial": 0,
+    "success": true,
+    "check_exit": 0,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_sec": 14.497,
+    "requests": 3,
+    "tool_calls": 2,
+    "usage_reported": true,
+    "cache_reported": true,
+    "prompt_tokens_total": 11496,
+    "miss_input_tokens": 4584,
+    "cache_hit_tokens": 6912,
+    "output_tokens": 2139,
+    "cost_usd": 0.00199174,
+    "final_answer_preview": "All 54 tests pass.\n\n`forth.py` contains:\n- `StackUnderflowError` (custom exception with `.message` and proper `args`), raised with `\"Insufficient number of items in stack\"` for any underflowing builtin.\n- Builtins `+`, `-`, `*`, `/` (floor integer division, `ZeroDivisionError(\"divide by zero\")`), plus `dup`, `drop`, `swap`, `over` \u2014 case-insensitive via lowercasing all input.\n- Numbers recognized as optionally-signed digit strings; everything else is treated as a word.\n- Definitions `: name body"
+  },
+  "stdout": "{\n  \"final_answer\": \"All 54 tests pass.\\n\\n`forth.py` contains:\\n- `StackUnderflowError` (custom exception with `.message` and proper `args`), raised with `\\\"Insufficient number of items in stack\\\"` for any underflowing builtin.\\n- Builtins `+`, `-`, `*`, `/` (floor integer division, `ZeroDivisionError(\\\"divide by zero\\\")`), plus `dup`, `drop`, `swap`, `over` \u2014 case-insensitive via lowercasing all input.\\n- Numbers recognized as optionally-signed digit strings; everything else is treated as a word.\\n- Definitions `: name body ;` are **compiled at definition time** (user words expanded recursively into existing definitions, builtins kept as calls), which handles redefinition, mutual shadowing (`: foo foo 1 + ;`), and overriding builtins (`: swap dup ;`, `: + * ;`).\\n- Errors: `ValueError(\\\"illegal operation\\\")` when a definition's name is a number or the syntax is malformed, `ValueError(\\\"undefined operation\\\")` for unknown words.\",\n  \"model\": \"opencode-go/deepseek-v4.1-flash\",\n  \"session_id\": \"20261228-143159-9641214b\",\n  \"stats\": {\n    \"cache_hit_tokens\": 6912,\n    \"cache_miss_tokens\": 4584,\n    \"compactions\": 0,\n    \"estimated_cost_usd\": 0.001991736,\n    \"input_tokens\": 11496,\n    \"last_duration_ms\": 2717,\n    \"last_gen_tps\": 99.00625690099373,\n    \"last_input_tokens\": 6118,\n    \"last_output_tokens\": 269,\n    \"output_tokens\": 2139,\n    \"requests\": 3,\n    \"usage_missing_responses\": 0\n  }\n}\n",
+  "stderr": "[tool] $ {\"command\": \"ls; cat forth.py; cat forth_test.py\"}\n[tool] exit=0 duration=10ms\n[tool] $ {\"command\": \"cat > forth.py <<'EOF'\\n\\\"\\\"\\\"A very basic evaluator for a small subset of Forth.\\\"\\\"\\\"\\n\\n\\nclass StackUnderflowError(Exception):\\n    \\\"\\\"\\\"Excep\u2026\n[tool] exit=0 duration=82ms\n",
+  "check_stdout": "",
+  "check_stderr": "......................................................\n----------------------------------------------------------------------\nRan 54 tests in 0.001s\n\nOK\n",
+  "session_log_path": "eval/results/oss_polyglot_ab_improved_logs/poly_forth.onesh.t0.session.jsonl"
+}

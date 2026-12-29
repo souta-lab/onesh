@@ -1,0 +1,29 @@
+{
+  "metrics": {
+    "task": "poly_forth",
+    "slug": "forth",
+    "category": "polyglot_python",
+    "system": "onesh",
+    "trial": 1,
+    "success": true,
+    "check_exit": 0,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_sec": 22.259,
+    "requests": 4,
+    "tool_calls": 3,
+    "usage_reported": true,
+    "cache_reported": true,
+    "prompt_tokens_total": 37684,
+    "miss_input_tokens": 15924,
+    "cache_hit_tokens": 21760,
+    "output_tokens": 3511,
+    "cost_usd": 0.00456048,
+    "final_answer_preview": "All 54 tests pass.\n\nImplementation in `forth.py`:\n- `StackUnderflowError` with message `\"Insufficient number of items in stack\"`.\n- A `Forth` interpreter class holding the stack and a case-insensitive word dictionary (`words`).\n- Built-ins: `+ - * /` (using `//` integer division, raising `ZeroDivisionError(\"divide by zero\")` on zero divisor), `dup`, `drop`, `swap`, `over` \u2014 each checking stack depth first.\n- Number tokens matched by `-?\\d+`; anything else is a word.\n- `: name body ;` definitions"
+  },
+  "stdout": "{\n  \"final_answer\": \"All 54 tests pass.\\n\\nImplementation in `forth.py`:\\n- `StackUnderflowError` with message `\\\"Insufficient number of items in stack\\\"`.\\n- A `Forth` interpreter class holding the stack and a case-insensitive word dictionary (`words`).\\n- Built-ins: `+ - * /` (using `//` integer division, raising `ZeroDivisionError(\\\"divide by zero\\\")` on zero divisor), `dup`, `drop`, `swap`, `over` \u2014 each checking stack depth first.\\n- Number tokens matched by `-?\\\\d+`; anything else is a word.\\n- `: name body ;` definitions are compiled by snapshotting any currently-defined user words (so redefinition later doesn't affect existing callers, while a word redefining itself uses its previous definition); numbers are stored as ints, other tokens resolved at execution time so built-ins can be overridden.\\n- Errors: `ValueError(\\\"illegal operation\\\")` when trying to define a number as a word, `ValueError(\\\"undefined operation\\\")` for unknown words.\\n\\nVerified with `python3 -m unittest discover -s . -p '*_test.py'` \u2192 `Ran 54 tests ... OK`.\",\n  \"model\": \"opencode-go/deepseek-v4.1-flash\",\n  \"session_id\": \"20261228-142613-7ad5ec2e\",\n  \"stats\": {\n    \"cache_hit_tokens\": 21760,\n    \"cache_miss_tokens\": 15924,\n    \"compactions\": 0,\n    \"estimated_cost_usd\": 0.00456048,\n    \"input_tokens\": 37684,\n    \"last_duration_ms\": 2890,\n    \"last_gen_tps\": 102.07612456747404,\n    \"last_input_tokens\": 16724,\n    \"last_output_tokens\": 295,\n    \"output_tokens\": 3511,\n    \"requests\": 4,\n    \"usage_missing_responses\": 0\n  }\n}\n",
+  "stderr": "[tool] $ {\"command\": \"ls -la; cat forth.py; echo ---; cat forth_test.py\"}\n[tool] exit=0 duration=4ms\n[tool] $ {\"command\": \"cat > forth.py <<'EOF'\\nimport re\\n\\nNUMBER_RE = re.compile(r\\\"-?\\\\d+\\\")\\n\\n\\nclass StackUnderflowError(Exception):\\n    \\\"\\\"\\\"Exception raised whe\u2026\n[tool] exit=1 duration=114ms truncated=true artifact=/tmp/onesh-oss-onesh-forth-llk4echw/onesh/cache/onesh/artifacts/20261228-142613-7ad5ec2e/000006-stderr.txt\n[tool] $ {\"command\": \"cat > forth.py <<'EOF'\\nimport re\\n\\nNUMBER_RE = re.compile(r\\\"-?\\\\d+\\\")\\n\\n\\nclass StackUnderflowError(Exception):\\n    \\\"\\\"\\\"Exception raised whe\u2026\n[tool] exit=0 duration=73ms\n",
+  "check_stdout": "",
+  "check_stderr": "......................................................\n----------------------------------------------------------------------\nRan 54 tests in 0.001s\n\nOK\n",
+  "session_log_path": "eval/results/oss_polyglot_ab_baseline_logs/poly_forth.onesh.t1.session.jsonl"
+}

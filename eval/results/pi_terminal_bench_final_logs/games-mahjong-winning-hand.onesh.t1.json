@@ -1,0 +1,31 @@
+{
+  "metrics": {
+    "task": "games-mahjong-winning-hand",
+    "category": "terminal-bench",
+    "system": "onesh",
+    "trial": 1,
+    "success": true,
+    "check_exit": 0,
+    "exit_code": 0,
+    "timed_out": false,
+    "changed_files": true,
+    "elapsed_sec": 12.451,
+    "requests": 4,
+    "tool_calls": 3,
+    "usage_reported": true,
+    "cache_reported": true,
+    "prompt_tokens_total": 7262,
+    "miss_input_tokens": 1886,
+    "cache_hit_tokens": 5376,
+    "output_tokens": 1905,
+    "cost_usd": 0.00144203,
+    "final_answer_preview": "All 8 hands processed; results written to `/tmp/ptb-onesh-games-mahjong-winning-hand-_wcv192c/ws/result.txt`:\n\n```\nhand_001.json: { \"Winning hand - Standard\", \"Winning hand - Seven Pairs\" }\nhand_002.json: { \"Winning hand - Thirteen Orphans\" }\nhand_003.json: { \"Not a winning hand\" }\nhand_004.json: { \"Winning hand - Seven Pairs\" }\nhand_005.json: { \"Winning hand - Standard\", \"Winning hand - Seven Pairs\" }\nhand_006.json: { \"Winning hand - Standard\" }\nhand_007.json: { \"Winning hand - Standard\", \"Winn",
+    "check_stdout_tail": "OK: all 8 hands classified correctly\n",
+    "check_stderr_tail": ""
+  },
+  "stdout": "{\n  \"final_answer\": \"All 8 hands processed; results written to `/tmp/ptb-onesh-games-mahjong-winning-hand-_wcv192c/ws/result.txt`:\\n\\n```\\nhand_001.json: { \\\"Winning hand - Standard\\\", \\\"Winning hand - Seven Pairs\\\" }\\nhand_002.json: { \\\"Winning hand - Thirteen Orphans\\\" }\\nhand_003.json: { \\\"Not a winning hand\\\" }\\nhand_004.json: { \\\"Winning hand - Seven Pairs\\\" }\\nhand_005.json: { \\\"Winning hand - Standard\\\", \\\"Winning hand - Seven Pairs\\\" }\\nhand_006.json: { \\\"Winning hand - Standard\\\" }\\nhand_007.json: { \\\"Winning hand - Standard\\\", \\\"Winning hand - Seven Pairs\\\" }\\nhand_008.json: { \\\"Winning hand - Seven Pairs\\\" }\\n```\\n\\nLogic (in `solve.py`): for each hand, try all 34 possible draws and test standard (pair + 4 sets, recursive backtracking over pungs/chows), seven distinct pairs, and thirteen orphans; list all matching patterns. Output matches the given examples (hand_002, hand_003, hand_005).\",\n  \"model\": \"opencode-go/deepseek-v4.1-flash\",\n  \"session_id\": \"20261229-050351-f491bc53\",\n  \"stats\": {\n    \"cache_hit_tokens\": 5376,\n    \"cache_miss_tokens\": 1886,\n    \"compactions\": 0,\n    \"estimated_cost_usd\": 0.001442028,\n    \"input_tokens\": 7262,\n    \"last_duration_ms\": 3179,\n    \"last_gen_tps\": 152.8782636049072,\n    \"last_input_tokens\": 2981,\n    \"last_output_tokens\": 486,\n    \"output_tokens\": 1905,\n    \"requests\": 4,\n    \"usage_missing_responses\": 0\n  }\n}\n",
+  "stderr": "[tool] $ {\"command\": \"cd /tmp/ptb-onesh-games-mahjong-winning-hand-_wcv192c/ws && ls | head -20 && ls | wc -l && cat hand_001.json\"}\n[tool] exit=0 duration=11ms\n[tool] $ {\"command\": \"cd /tmp/ptb-onesh-games-mahjong-winning-hand-_wcv192c/ws && cat > solve.py <<'EOF'\\nimport json, glob, os\\nfrom collections import Counter\\n\\nsuits\u2026\n[tool] exit=0 duration=31ms\n[tool] $ {\"command\": \"cd /tmp/ptb-onesh-games-mahjong-winning-hand-_wcv192c/ws && for f in hand_004.json hand_007.json hand_001.json; do echo $f; cat $f; echo; done; cat\u2026\n[tool] exit=0 duration=12ms\n",
+  "check_stdout": "OK: all 8 hands classified correctly\n",
+  "check_stderr": "",
+  "session_log_path": "eval/results/pi_terminal_bench_final_logs/games-mahjong-winning-hand.onesh.t1.session.jsonl"
+}

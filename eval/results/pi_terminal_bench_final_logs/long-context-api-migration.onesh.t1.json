@@ -1,0 +1,31 @@
+{
+  "metrics": {
+    "task": "long-context-api-migration",
+    "category": "long-context",
+    "system": "onesh",
+    "trial": 1,
+    "success": true,
+    "check_exit": 0,
+    "exit_code": 0,
+    "timed_out": false,
+    "changed_files": true,
+    "elapsed_sec": 12.775,
+    "requests": 4,
+    "tool_calls": 4,
+    "usage_reported": true,
+    "cache_reported": true,
+    "prompt_tokens_total": 19929,
+    "miss_input_tokens": 6873,
+    "cache_hit_tokens": 13056,
+    "output_tokens": 2140,
+    "cost_usd": 0.00235412,
+    "final_answer_preview": "All 4 service files migrated to the async API in `/tmp/ptb-onesh-long-context-api-migration-f858rxd9/ws`: async defs, `AsyncClient` import/instantiation, `await client.async_*` calls, `ServiceError` raises replacing error dicts, and plain data returns. `python3 test_migration.py` reports ALL CHECKS PASSED.",
+    "check_stdout_tail": "ALL CHECKS PASSED\n  - All 4 files migrated to async\n  - All imports updated to new_client\n  - All functions converted to async def\n  - All client calls use await + async methods\n  - Error handling uses ServiceError exceptions\n  - Return values are data dicts (not status wrappers)\n  - Runtime tests pass for all services\n",
+    "check_stderr_tail": ""
+  },
+  "stdout": "{\n  \"final_answer\": \"All 4 service files migrated to the async API in `/tmp/ptb-onesh-long-context-api-migration-f858rxd9/ws`: async defs, `AsyncClient` import/instantiation, `await client.async_*` calls, `ServiceError` raises replacing error dicts, and plain data returns. `python3 test_migration.py` reports ALL CHECKS PASSED.\",\n  \"model\": \"opencode-go/deepseek-v4.1-flash\",\n  \"session_id\": \"20261229-050607-5c46ab2b\",\n  \"stats\": {\n    \"cache_hit_tokens\": 13056,\n    \"cache_miss_tokens\": 6873,\n    \"compactions\": 0,\n    \"estimated_cost_usd\": 0.002354118,\n    \"input_tokens\": 19929,\n    \"last_duration_ms\": 1631,\n    \"last_gen_tps\": 53.954629061925196,\n    \"last_input_tokens\": 8453,\n    \"last_output_tokens\": 88,\n    \"output_tokens\": 2140,\n    \"requests\": 4,\n    \"usage_missing_responses\": 0\n  }\n}\n",
+  "stderr": "[tool] $ {\"command\": \"cd /tmp/ptb-onesh-long-context-api-migration-f858rxd9/ws && ls -la && cat MIGRATION_GUIDE.md\"}\n[tool] exit=0 duration=10ms\n[tool] $ {\"command\": \"cd /tmp/ptb-onesh-long-context-api-migration-f858rxd9/ws && cat old_client.py new_client.py test_migration.py\"}\n[tool] exit=0 duration=4ms\n[tool] $ {\"command\": \"cd /tmp/ptb-onesh-long-context-api-migration-f858rxd9/ws && cat user_service.py order_service.py payment_service.py notification_service.py\"}\n[tool] exit=0 duration=1ms\n[tool] $ {\"command\": \"cd /tmp/ptb-onesh-long-context-api-migration-f858rxd9/ws && cat > user_service.py <<'EOF'\\n\\\"\\\"\\\"User management service.\\\"\\\"\\\"\\n\\nfrom new_client \u2026\n[tool] exit=0 duration=116ms\n",
+  "check_stdout": "ALL CHECKS PASSED\n  - All 4 files migrated to async\n  - All imports updated to new_client\n  - All functions converted to async def\n  - All client calls use await + async methods\n  - Error handling uses ServiceError exceptions\n  - Return values are data dicts (not status wrappers)\n  - Runtime tests pass for all services\n",
+  "check_stderr": "",
+  "session_log_path": "eval/results/pi_terminal_bench_final_logs/long-context-api-migration.onesh.t1.session.jsonl"
+}

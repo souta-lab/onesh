@@ -1,0 +1,29 @@
+{
+  "metrics": {
+    "task": "poly_forth",
+    "slug": "forth",
+    "category": "polyglot_python",
+    "system": "onesh",
+    "trial": 2,
+    "success": true,
+    "check_exit": 0,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_sec": 23.16,
+    "requests": 3,
+    "tool_calls": 2,
+    "usage_reported": true,
+    "cache_reported": true,
+    "prompt_tokens_total": 11450,
+    "miss_input_tokens": 5946,
+    "cache_hit_tokens": 5504,
+    "output_tokens": 2139,
+    "cost_usd": 0.00219181,
+    "final_answer_preview": "All 54 tests pass.\n\n**Implementation (`forth.py`):**\n- `StackUnderflowError` custom exception (stores `message`, raised with `\"Insufficient number of items in stack\"`).\n- Tokenizer splits all input lines; numbers are `^-?[0-9]+$`, everything else is lowercased words (case-insensitive).\n- Built-ins: `+ - * /` (truncating integer division, `ZeroDivisionError(\"divide by zero\")`), `DUP`, `DROP`, `SWAP`, `OVER`.\n- Definitions `: name body ;` are expanded against currently known user words **at defini"
+  },
+  "stdout": "{\n  \"final_answer\": \"All 54 tests pass.\\n\\n**Implementation (`forth.py`):**\\n- `StackUnderflowError` custom exception (stores `message`, raised with `\\\"Insufficient number of items in stack\\\"`).\\n- Tokenizer splits all input lines; numbers are `^-?[0-9]+$`, everything else is lowercased words (case-insensitive).\\n- Built-ins: `+ - * /` (truncating integer division, `ZeroDivisionError(\\\"divide by zero\\\")`), `DUP`, `DROP`, `SWAP`, `OVER`.\\n- Definitions `: name body ;` are expanded against currently known user words **at definition time**, so `: foo foo 1 + ;` refers to the previous `foo`, and later redefinitions don't retroactively change earlier words. Redefining numbers raises `ValueError(\\\"illegal operation\\\")`; unknown words raise `ValueError(\\\"undefined operation\\\")`.\\n- User words may override built-ins (e.g. `: + * ;`), and expansion handles nested/multi-level definitions.\",\n  \"model\": \"opencode-go/deepseek-v4.1-flash\",\n  \"session_id\": \"20261228-142837-8a84355a\",\n  \"stats\": {\n    \"cache_hit_tokens\": 5504,\n    \"cache_miss_tokens\": 5946,\n    \"compactions\": 0,\n    \"estimated_cost_usd\": 0.002191812,\n    \"input_tokens\": 11450,\n    \"last_duration_ms\": 4641,\n    \"last_gen_tps\": 47.83451842275372,\n    \"last_input_tokens\": 6125,\n    \"last_output_tokens\": 222,\n    \"output_tokens\": 2139,\n    \"requests\": 3,\n    \"usage_missing_responses\": 0\n  }\n}\n",
+  "stderr": "[tool] $ {\"command\": \"ls -la && cat forth.py && cat forth_test.py\"}\n[tool] exit=0 duration=13ms\n[tool] $ {\"command\": \"cat > forth.py <<'EOF'\\n\\\"\\\"\\\"A very small evaluator for a subset of the Forth language.\\\"\\\"\\\"\\n\\nimport re\\n\\n\\nclass StackUnderflowError(Exceptio\u2026\n[tool] exit=0 duration=93ms\n",
+  "check_stdout": "",
+  "check_stderr": "......................................................\n----------------------------------------------------------------------\nRan 54 tests in 0.002s\n\nOK\n",
+  "session_log_path": "eval/results/oss_polyglot_ab_baseline_logs/poly_forth.onesh.t2.session.jsonl"
+}

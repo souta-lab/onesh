@@ -1,0 +1,29 @@
+{
+  "metrics": {
+    "task": "poly_poker",
+    "slug": "poker",
+    "category": "polyglot_python",
+    "system": "onesh",
+    "trial": 2,
+    "success": true,
+    "check_exit": 0,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_sec": 14.09,
+    "requests": 3,
+    "tool_calls": 2,
+    "usage_reported": true,
+    "cache_reported": true,
+    "prompt_tokens_total": 8981,
+    "miss_input_tokens": 4885,
+    "cache_hit_tokens": 4096,
+    "output_tokens": 1241,
+    "cost_usd": 0.00148964,
+    "final_answer_preview": "All 37 tests pass.\n\n`poker.py` implements:\n- Card parsing with rank mapping (`2`\u2013`10`, `J`, `Q`, `K`, `A`).\n- Hand scoring into comparable tuples: straight flush (8) > four of a kind (7) > full house (6) > flush (5) > straight (4) > three of a kind (3) > two pair (2) > one pair (1) > high card (0), each with appropriate tie-breakers (kickers ordered correctly, pairs sorted high-then-low, etc.).\n- Straight detection including the wheel `A-2-3-4-5` (high card 5), while rejecting `Q-K-A-2-3`.\n- `be"
+  },
+  "stdout": "{\n  \"final_answer\": \"All 37 tests pass.\\n\\n`poker.py` implements:\\n- Card parsing with rank mapping (`2`\u2013`10`, `J`, `Q`, `K`, `A`).\\n- Hand scoring into comparable tuples: straight flush (8) > four of a kind (7) > full house (6) > flush (5) > straight (4) > three of a kind (3) > two pair (2) > one pair (1) > high card (0), each with appropriate tie-breakers (kickers ordered correctly, pairs sorted high-then-low, etc.).\\n- Straight detection including the wheel `A-2-3-4-5` (high card 5), while rejecting `Q-K-A-2-3`.\\n- `best_hands` returns all hands sharing the maximum score, preserving order.\",\n  \"model\": \"opencode-go/deepseek-v4.1-flash\",\n  \"session_id\": \"20261228-142823-17b9c9de\",\n  \"stats\": {\n    \"cache_hit_tokens\": 4096,\n    \"cache_miss_tokens\": 4885,\n    \"compactions\": 0,\n    \"estimated_cost_usd\": 0.001489638,\n    \"input_tokens\": 8981,\n    \"last_duration_ms\": 2908,\n    \"last_gen_tps\": 78.40440165061898,\n    \"last_input_tokens\": 4764,\n    \"last_output_tokens\": 228,\n    \"output_tokens\": 1241,\n    \"requests\": 3,\n    \"usage_missing_responses\": 0\n  }\n}\n",
+  "stderr": "[tool] $ {\"command\": \"ls -la && cat poker.py && cat *_test.py\"}\n[tool] exit=0 duration=13ms\n[tool] $ {\"command\": \"cat > poker.py <<'EOF'\\nfrom collections import Counter\\n\\nRANKS = {\\n    \\\"2\\\": 2, \\\"3\\\": 3, \\\"4\\\": 4, \\\"5\\\": 5, \\\"6\\\": 6, \\\"7\\\": 7, \\\"8\\\": 8, \\\"9\u2026\n[tool] exit=0 duration=88ms\n",
+  "check_stdout": "",
+  "check_stderr": ".....................................\n----------------------------------------------------------------------\nRan 37 tests in 0.001s\n\nOK\n",
+  "session_log_path": "eval/results/oss_polyglot_ab_baseline_logs/poly_poker.onesh.t2.session.jsonl"
+}

@@ -1,0 +1,46 @@
+poly_grade_school      onesh        t0 PASS check=0 exit=0 req=3 miss=2419 out=455 cost=$0.00065 t=14.539s
+poly_wordy             onesh        t0 PASS check=0 exit=0 req=6 miss=4209 out=2765 cost=$0.00235 t=22.008s
+poly_bowling           onesh        t0 PASS check=0 exit=0 req=3 miss=4108 out=3469 cost=$0.00273 t=20.852s
+poly_tree_building     onesh        t0 PASS check=0 exit=0 req=6 miss=6414 out=2794 cost=$0.00269 t=26.055s
+poly_poker             onesh        t0 PASS check=0 exit=0 req=3 miss=3916 out=1040 cost=$0.00123 t=8.546s
+poly_forth             onesh        t0 PASS check=0 exit=0 req=5 miss=7647 out=3257 cost=$0.00315 t=30.84s
+poly_zipper            onesh        t0 PASS check=0 exit=0 req=4 miss=5260 out=1244 cost=$0.00156 t=11.631s
+poly_sgf_parsing       onesh        t0 PASS check=0 exit=0 req=5 miss=7844 out=3967 cost=$0.00360 t=31.287s
+poly_grade_school      onesh        t1 PASS check=0 exit=0 req=3 miss=2365 out=402 cost=$0.00061 t=19.823s
+poly_wordy             onesh        t1 PASS check=0 exit=0 req=4 miss=4180 out=1927 cost=$0.00181 t=14.867s
+poly_bowling           onesh        t1 PASS check=0 exit=0 req=3 miss=8224 out=3435 cost=$0.00331 t=21.574s
+poly_tree_building     onesh        t1 PASS check=0 exit=0 req=3 miss=3576 out=1109 cost=$0.00122 t=9.385s
+poly_poker             onesh        t1 PASS check=0 exit=0 req=3 miss=4236 out=1205 cost=$0.00137 t=8.968s
+poly_forth             onesh        t1 PASS check=0 exit=0 req=4 miss=15924 out=3511 cost=$0.00456 t=22.259s
+poly_zipper            onesh        t1 PASS check=0 exit=0 req=3 miss=3897 out=1186 cost=$0.00131 t=9.491s
+poly_sgf_parsing       onesh        t1 PASS check=0 exit=0 req=6 miss=6118 out=3624 cost=$0.00316 t=38.412s
+poly_grade_school      onesh        t2 PASS check=0 exit=0 req=3 miss=2622 out=403 cost=$0.00065 t=5.875s
+poly_wordy             onesh        t2 PASS check=0 exit=0 req=3 miss=2688 out=1504 cost=$0.00132 t=11.24s
+poly_bowling           onesh        t2 PASS check=0 exit=0 req=3 miss=8437 out=3956 cost=$0.00366 t=32.322s
+poly_tree_building     onesh        t2 PASS check=0 exit=0 req=3 miss=3445 out=1023 cost=$0.00114 t=9.024s
+poly_poker             onesh        t2 PASS check=0 exit=0 req=3 miss=4885 out=1241 cost=$0.00149 t=14.09s
+poly_forth             onesh        t2 PASS check=0 exit=0 req=3 miss=5946 out=2139 cost=$0.00219 t=23.16s
+poly_zipper            onesh        t2 PASS check=0 exit=0 req=3 miss=4272 out=1216 cost=$0.00138 t=20.801s
+poly_sgf_parsing       onesh        t2 PASS check=0 exit=0 req=8 miss=8311 out=4939 cost=$0.00433 t=58.089s
+{
+  "onesh": {
+    "runs": 24,
+    "successes": 24,
+    "success_rate": 1.0,
+    "miss_input_tokens": 130943,
+    "cache_hit_tokens": 243968,
+    "prompt_tokens_total": 374911,
+    "output_tokens": 51811,
+    "cache_hit_rate": 0.6507,
+    "cost_usd_total": 0.05145996,
+    "miss_per_success": 5456.0,
+    "cost_per_success_usd": 0.00214416,
+    "output_per_success": 2158.8,
+    "requests_total": 93,
+    "tool_calls_total": 75,
+    "elapsed_median_sec": 20.312,
+    "elapsed_p90_sec": 32.322,
+    "timeouts": 0,
+    "failures": []
+  }
+}

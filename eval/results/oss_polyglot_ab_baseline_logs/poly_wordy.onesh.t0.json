@@ -1,0 +1,29 @@
+{
+  "metrics": {
+    "task": "poly_wordy",
+    "slug": "wordy",
+    "category": "polyglot_python",
+    "system": "onesh",
+    "trial": 0,
+    "success": true,
+    "check_exit": 0,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_sec": 22.008,
+    "requests": 6,
+    "tool_calls": 5,
+    "usage_reported": true,
+    "cache_reported": true,
+    "prompt_tokens_total": 24433,
+    "miss_input_tokens": 4209,
+    "cache_hit_tokens": 20224,
+    "output_tokens": 2765,
+    "cost_usd": 0.00235102,
+    "final_answer_preview": "Implemented `wordy.py` and all 25 tests pass (`python3 -m unittest discover -s . -p '*_test.py'` \u2192 OK).\n\nHow it works:\n- Validates the question shape: must end with `?` and start with `What is` (else `ValueError(\"unknown operation\")` \u2014 covers non-math questions).\n- Tokenizes the body, coalescing `multiplied by` / `divided by` into single operator tokens; a dangling `multiplied`/`divided` is treated as a malformed keyword rather than an op.\n- Parses as `number (operator number)*`, evaluating stri"
+  },
+  "stdout": "{\n  \"final_answer\": \"Implemented `wordy.py` and all 25 tests pass (`python3 -m unittest discover -s . -p '*_test.py'` \u2192 OK).\\n\\nHow it works:\\n- Validates the question shape: must end with `?` and start with `What is` (else `ValueError(\\\"unknown operation\\\")` \u2014 covers non-math questions).\\n- Tokenizes the body, coalescing `multiplied by` / `divided by` into single operator tokens; a dangling `multiplied`/`divided` is treated as a malformed keyword rather than an op.\\n- Parses as `number (operator number)*`, evaluating strictly left-to-right with integer arithmetic (supporting negative and large numbers).\\n- Error classification:\\n  - A token that is neither a number nor a known operator word \u2192 `ValueError(\\\"unknown operation\\\")` (e.g. `52 cubed`).\\n  - Well-known words/numbers out of sequence (e.g. `1 plus plus 2`, `1 plus 2 1`, `plus 1 2`, `1 2 plus`, `1 plus?`, `7 plus multiplied by -2?`, or an empty body for `What is?`) \u2192 `ValueError(\\\"syntax error\\\")`.\\n\\nAlso spot-checked extra cases (unknown ops, missing `by`, missing `?`, empty operands, `3 plus 2 multiplied by 3` \u2192 15) behave as expected.\",\n  \"model\": \"opencode-go/deepseek-v4.1-flash\",\n  \"session_id\": \"20261228-142226-fc70b566\",\n  \"stats\": {\n    \"cache_hit_tokens\": 20224,\n    \"cache_miss_tokens\": 4209,\n    \"compactions\": 0,\n    \"estimated_cost_usd\": 0.002351022,\n    \"input_tokens\": 24433,\n    \"last_duration_ms\": 3105,\n    \"last_gen_tps\": 97.26247987117553,\n    \"last_input_tokens\": 6303,\n    \"last_output_tokens\": 302,\n    \"output_tokens\": 2765,\n    \"requests\": 6,\n    \"usage_missing_responses\": 0\n  }\n}\n",
+  "stderr": "[tool] $ {\"command\": \"ls -la && cat wordy.py 2>/dev/null; cat wordy_test.py 2>/dev/null\"}\n[tool] exit=0 duration=15ms\n[tool] $ {\"command\": \"cat > wordy.py <<'EOF'\\n\\\"\\\"\\\"Parse and evaluate simple math word problems.\\\"\\\"\\\"\\n\\nOPERATIONS = {\\n    \\\"plus\\\": lambda x, y: x + y,\\n    \\\"minus\u2026\n[tool] exit=1 duration=55ms\n[tool] $ {\"command\": \"python3 - <<'EOF'\\nimport re\\nsrc = open('wordy.py').read()\\nold = '''    stripped = question.strip()\\n    if not stripped.startswith(PREFIX):\\n   \u2026\n[tool] exit=0 duration=103ms\n[tool] $ {\"command\": \"python3 -c \\\"\\nfrom wordy import answer\\nfor q in ['What is 5?','What is 3 plus 2 multiplied by 3?','What is 0 divided by 5?','What is 5 divided by\u2026\n[tool] exit=1 duration=68ms\n[tool] $ {\"command\": \"python3 -c \\\"\\nfrom wordy import answer\\nfor q in ['What is 1 divided 2?','What is 2 multiplied 3?','what is 5?','What is 5','What is -0?','What is\u2026\n[tool] exit=0 duration=42ms\n",
+  "check_stdout": "",
+  "check_stderr": ".........................\n----------------------------------------------------------------------\nRan 25 tests in 0.001s\n\nOK\n",
+  "session_log_path": "eval/results/oss_polyglot_ab_baseline_logs/poly_wordy.onesh.t0.session.jsonl"
+}

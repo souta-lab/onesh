@@ -1,0 +1,29 @@
+{
+  "metrics": {
+    "task": "poly_rest_api",
+    "slug": "rest-api",
+    "category": "polyglot_python",
+    "system": "onesh",
+    "trial": 0,
+    "success": true,
+    "check_exit": 0,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_sec": 25.557,
+    "requests": 7,
+    "tool_calls": 7,
+    "usage_reported": true,
+    "cache_reported": true,
+    "prompt_tokens_total": 34018,
+    "miss_input_tokens": 5858,
+    "cache_hit_tokens": 28160,
+    "output_tokens": 3802,
+    "cost_usd": 0.00324438,
+    "final_answer_preview": "All 9 tests pass.\n\n**Implementation** (`rest_api.py`):\n- `RestAPI(database)` loads the initial user records into an internal dict keyed by name (deep-ish copy so input isn't mutated).\n- `get(\"/users\", payload)`: returns all users sorted by name, or just the requested subset (sorted by name) when a `{\"users\": [...]}` payload is supplied.\n- `post(\"/add\", payload)`: creates and returns a new user object with empty `owes`/`owed_by` and `balance: 0.0`.\n- `post(\"/iou\", payload)`: nets the new loan aga"
+  },
+  "stdout": "{\n  \"final_answer\": \"All 9 tests pass.\\n\\n**Implementation** (`rest_api.py`):\\n- `RestAPI(database)` loads the initial user records into an internal dict keyed by name (deep-ish copy so input isn't mutated).\\n- `get(\\\"/users\\\", payload)`: returns all users sorted by name, or just the requested subset (sorted by name) when a `{\\\"users\\\": [...]}` payload is supplied.\\n- `post(\\\"/add\\\", payload)`: creates and returns a new user object with empty `owes`/`owed_by` and `balance: 0.0`.\\n- `post(\\\"/iou\\\", payload)`: nets the new loan against any existing debt between lender and borrower. It computes the net amount the borrower owes the lender (`owed_by \u2212 owes + amount`), clears both directions of the prior debt pair, records the remaining debt in the correct direction (or nothing at net zero), recomputes both balances as `sum(owed_by) \u2212 sum(owes)`, and returns both user objects sorted by name. A `_clean` helper rounds away float noise and normalizes `0.0`.\\n\\nVerified with `python3 -m unittest discover -s . -p '*_test.py'` \u2192 `Ran 9 tests ... OK`.\",\n  \"model\": \"opencode-go/deepseek-v4.1-flash\",\n  \"session_id\": \"20261228-144638-64b3083c\",\n  \"stats\": {\n    \"cache_hit_tokens\": 28160,\n    \"cache_miss_tokens\": 5858,\n    \"compactions\": 0,\n    \"estimated_cost_usd\": 0.00324438,\n    \"input_tokens\": 34018,\n    \"last_duration_ms\": 2709,\n    \"last_gen_tps\": 103.35917312661499,\n    \"last_input_tokens\": 8494,\n    \"last_output_tokens\": 280,\n    \"output_tokens\": 3802,\n    \"requests\": 7,\n    \"usage_missing_responses\": 0\n  }\n}\n",
+  "stderr": "[tool] $ {\"command\": \"ls && cat rest_api.py\"}\n[tool] exit=0 duration=7ms\n[tool] $ {\"command\": \"ls; cat *_test.py | head -100\"}\n[tool] exit=0 duration=7ms\n[tool] $ {\"command\": \"sed -n 100,400p rest_api_test.py\"}\n[tool] exit=0 duration=4ms\n[tool] $ {\"command\": \"cat > rest_api.py <<'EOF'\\nimport json\\n\\n\\ndef _clean(value):\\n    \\\"\\\"\\\"Normalize floats so tiny floating point noise does not leak out.\\\"\\\"\\\"\\n \u2026\n[tool] exit=0 duration=96ms\n[tool] $ {\"command\": \"python3 - <<'EOF'\\nimport re\\ns = open('rest_api.py').read()\\ns = s.replace('''    def _set_debt(self, debtor, creditor, amount):\\n        \\\"\\\"\\\"Ma\u2026\n[tool] exit=0 duration=106ms\n[tool] $ {\"command\": \"python3 -m unittest discover -s . -p '*_test.py' 2>&1 | head -30\"}\n[tool] exit=0 duration=85ms\n[tool] $ {\"command\": \"python3 - <<'EOF'\\ns = open('rest_api.py').read()\\ns = s.replace('''        amount = _clean(amount)\\n        if amount <= 0:\\n            debtor[\\\"\u2026\n[tool] exit=0 duration=108ms\n",
+  "check_stdout": "",
+  "check_stderr": ".........\n----------------------------------------------------------------------\nRan 9 tests in 0.001s\n\nOK\n",
+  "session_log_path": "eval/results/oss_polyglot_hard_logs/poly_rest_api.onesh.t0.session.jsonl"
+}

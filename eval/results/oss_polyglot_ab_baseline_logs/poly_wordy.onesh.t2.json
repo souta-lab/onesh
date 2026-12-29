@@ -1,0 +1,29 @@
+{
+  "metrics": {
+    "task": "poly_wordy",
+    "slug": "wordy",
+    "category": "polyglot_python",
+    "system": "onesh",
+    "trial": 2,
+    "success": true,
+    "check_exit": 0,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_sec": 11.24,
+    "requests": 3,
+    "tool_calls": 2,
+    "usage_reported": true,
+    "cache_reported": true,
+    "prompt_tokens_total": 7808,
+    "miss_input_tokens": 2688,
+    "cache_hit_tokens": 5120,
+    "output_tokens": 1504,
+    "cost_usd": 0.00132096,
+    "final_answer_preview": "Implemented `wordy.py`:\n\n- Parses `\"What is ...?\"` problems, tokenizing integers (including negatives) and operators (`plus`, `minus`, `multiplied by`, `divided by`).\n- Raises `ValueError(\"unknown operation\")` for non-math questions or unrecognized words.\n- Raises `ValueError(\"syntax error\")` for malformed expressions (missing operands, empty questions, consecutive operators/numbers, prefix/postfix forms).\n- Evaluates left-to-right ignoring operator precedence.\n\nVerified: all 25 tests pass with "
+  },
+  "stdout": "{\n  \"final_answer\": \"Implemented `wordy.py`:\\n\\n- Parses `\\\"What is ...?\\\"` problems, tokenizing integers (including negatives) and operators (`plus`, `minus`, `multiplied by`, `divided by`).\\n- Raises `ValueError(\\\"unknown operation\\\")` for non-math questions or unrecognized words.\\n- Raises `ValueError(\\\"syntax error\\\")` for malformed expressions (missing operands, empty questions, consecutive operators/numbers, prefix/postfix forms).\\n- Evaluates left-to-right ignoring operator precedence.\\n\\nVerified: all 25 tests pass with `python3 -m unittest discover -s . -p '*_test.py'`.\",\n  \"model\": \"opencode-go/deepseek-v4.1-flash\",\n  \"session_id\": \"20261228-142730-884b4ffc\",\n  \"stats\": {\n    \"cache_hit_tokens\": 5120,\n    \"cache_miss_tokens\": 2688,\n    \"compactions\": 0,\n    \"estimated_cost_usd\": 0.00132096,\n    \"input_tokens\": 7808,\n    \"last_duration_ms\": 1925,\n    \"last_gen_tps\": 94.54545454545455,\n    \"last_input_tokens\": 3925,\n    \"last_output_tokens\": 182,\n    \"output_tokens\": 1504,\n    \"requests\": 3,\n    \"usage_missing_responses\": 0\n  }\n}\n",
+  "stderr": "[tool] $ {\"command\": \"ls -la && cat wordy.py 2>/dev/null; cat *_test.py 2>/dev/null\"}\n[tool] exit=0 duration=14ms\n[tool] $ {\"command\": \"cat > wordy.py << 'EOF'\\nimport re\\n\\nNUMBER_RE = re.compile(r\\\"^-?\\\\d+$\\\")\\n\\n\\ndef _tokenize(text):\\n    \\\"\\\"\\\"Split the problem text into number\u2026\n[tool] exit=0 duration=60ms\n",
+  "check_stdout": "",
+  "check_stderr": ".........................\n----------------------------------------------------------------------\nRan 25 tests in 0.001s\n\nOK\n",
+  "session_log_path": "eval/results/oss_polyglot_ab_baseline_logs/poly_wordy.onesh.t2.session.jsonl"
+}

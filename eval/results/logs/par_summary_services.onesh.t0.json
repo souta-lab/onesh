@@ -1,0 +1,38 @@
+{
+  "task": "par_summary_services",
+  "system": "onesh",
+  "trial": 0,
+  "metrics": {
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_sec": 7.229,
+    "requests": 4,
+    "prompt_tokens_total": 3105,
+    "miss_input_tokens": 1569,
+    "cache_hit_tokens": 1536,
+    "output_tokens": 481,
+    "cost_usd": 0.00052856,
+    "cache_reported": true,
+    "usage_reported": true,
+    "tool_calls": 3,
+    "used_agent_cli": false,
+    "used_instructions_cli": false,
+    "goal_status": null,
+    "judge_error": null,
+    "final_answer": "Done. `services/` contained exactly three services, each with a single `README.md` holding owner, port, and status metadata.\n\n**Written `SUMMARY.md`** (exactly 3 lines, alphabetical service order):\n\n```\nauth: Alice, port 8081, stable\nbilling: Bob, port 8082, beta\nsearch: Carol, port 8083, stable\n```\n\nVerified: file has exactly 3 lines (`wc -l`), plain ASCII, no trailing whitespace or extra blank lines (checked with `cat -A`), and no other config files existed under `services/` that could have overridden the README values.",
+    "cache_hit_rate": 0.49468599033816424,
+    "args": [
+      "/home/s0u7a/projects/onesh/target/release/onesh",
+      "-C",
+      "/tmp/onesh-eval-par_summary_services-onesh-0-se7plrec/ws",
+      "-p",
+      "Inspect all services under services/ (auth, billing, search). Write SUMMARY.md with exactly three lines in alphabetical service order, each formatted as `<service>: <owner>, port <port>, <status>`. Delegating independent investigations in parallel with child agents is encouraged if your tooling supports it.",
+      "--json"
+    ]
+  },
+  "stdout": "{\n  \"final_answer\": \"Done. `services/` contained exactly three services, each with a single `README.md` holding owner, port, and status metadata.\\n\\n**Written `SUMMARY.md`** (exactly 3 lines, alphabetical service order):\\n\\n```\\nauth: Alice, port 8081, stable\\nbilling: Bob, port 8082, beta\\nsearch: Carol, port 8083, stable\\n```\\n\\nVerified: file has exactly 3 lines (`wc -l`), plain ASCII, no trailing whitespace or extra blank lines (checked with `cat -A`), and no other config files existed under `services/` that could have overridden the README values.\",\n  \"model\": \"opencode-go/deepseek-v4.1-flash\",\n  \"session_id\": \"20261228-121742-dac0cc8c\",\n  \"stats\": {\n    \"cache_hit_tokens\": 1536,\n    \"cache_miss_tokens\": 1569,\n    \"compactions\": 0,\n    \"estimated_cost_usd\": 0.000528558,\n    \"input_tokens\": 3105,\n    \"last_duration_ms\": 1891,\n    \"last_gen_tps\": 73.50608143839239,\n    \"last_input_tokens\": 1099,\n    \"last_output_tokens\": 139,\n    \"output_tokens\": 481,\n    \"requests\": 4,\n    \"usage_missing_responses\": 0\n  }\n}\n",
+  "stderr": "[tool] $ {\"command\": \"ls -la; echo \\\"---\\\"; find services -type f | head -50\"}\n[tool] exit=0 duration=14ms\n[tool] $ {\"command\": \"for f in services/auth/README.md services/billing/README.md services/search/README.md; do echo \\\"=== $f ===\\\"; cat \\\"$f\\\"; done; echo \\\"=== all fil\u2026\n[tool] exit=0 duration=4ms\n[tool] $ {\"command\": \"printf '%s\\\\n' \\\"auth: Alice, port 8081, stable\\\" \\\"billing: Bob, port 8082, beta\\\" \\\"search: Carol, port 8083, stable\\\" > SUMMARY.md\\necho \\\"--- l\u2026\n[tool] exit=0 duration=6ms\n",
+  "check_exit": 0,
+  "check_stdout": "",
+  "check_stderr": ""
+}

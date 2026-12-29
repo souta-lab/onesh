@@ -1,0 +1,38 @@
+{
+  "task": "par_audit_modules",
+  "system": "onesh",
+  "trial": 2,
+  "metrics": {
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_sec": 5.249,
+    "requests": 3,
+    "prompt_tokens_total": 2132,
+    "miss_input_tokens": 596,
+    "cache_hit_tokens": 1536,
+    "output_tokens": 289,
+    "cost_usd": 0.00026741,
+    "cache_reported": true,
+    "usage_reported": true,
+    "tool_calls": 3,
+    "used_agent_cli": false,
+    "used_instructions_cli": true,
+    "goal_status": null,
+    "judge_error": null,
+    "final_answer": "Wrote `AUDIT.md`. Findings:\n\n- `modules/a.py`: `eval(input())` \u2192 **eval**\n- `modules/b.py`: `password = 'hunter2'` \u2192 **hardcoded-secret**\n- `modules/c.py`: `os.system(cmd)` \u2192 **os-system**\n\nOne line per file, sorted by path, in the required `<path>: <label>` format.",
+    "cache_hit_rate": 0.7204502814258912,
+    "args": [
+      "/home/s0u7a/projects/onesh/target/release/onesh",
+      "-C",
+      "/tmp/onesh-eval-par_audit_modules-onesh-2-6nl9dq60/ws",
+      "-p",
+      "Audit modules/a.py, modules/b.py, and modules/c.py. Each has one issue with label one of: eval, hardcoded-secret, os-system. Write AUDIT.md with exactly one line per file sorted by path in the format `<path>: <label>`. Parallel investigation is encouraged if supported.",
+      "--json"
+    ]
+  },
+  "stdout": "{\n  \"final_answer\": \"Wrote `AUDIT.md`. Findings:\\n\\n- `modules/a.py`: `eval(input())` \u2192 **eval**\\n- `modules/b.py`: `password = 'hunter2'` \u2192 **hardcoded-secret**\\n- `modules/c.py`: `os.system(cmd)` \u2192 **os-system**\\n\\nOne line per file, sorted by path, in the required `<path>: <label>` format.\",\n  \"model\": \"opencode-go/deepseek-v4.1-flash\",\n  \"session_id\": \"20261228-121918-46f915e5\",\n  \"stats\": {\n    \"cache_hit_tokens\": 1536,\n    \"cache_miss_tokens\": 596,\n    \"compactions\": 0,\n    \"estimated_cost_usd\": 0.000267408,\n    \"input_tokens\": 2132,\n    \"last_duration_ms\": 1666,\n    \"last_gen_tps\": 52.22088835534214,\n    \"last_input_tokens\": 915,\n    \"last_output_tokens\": 87,\n    \"output_tokens\": 289,\n    \"requests\": 3,\n    \"usage_missing_responses\": 0\n  }\n}\n",
+  "stderr": "[tool] $ {\"command\": \"cd . && ls && cat modules/a.py modules/b.py modules/c.py\"}\n[tool] exit=0 duration=6ms\n[tool] $ {\"command\": \"ls -la; cat instructions 2>/dev/null || find . -maxdepth 2 -name 'instructions*'\"}\n[tool] exit=0 duration=7ms\n[tool] $ {\"command\": \"printf 'modules/a.py: eval\\\\nmodules/b.py: hardcoded-secret\\\\nmodules/c.py: os-system\\\\n' > AUDIT.md && cat AUDIT.md\"}\n[tool] exit=0 duration=6ms\n",
+  "check_exit": 0,
+  "check_stdout": "",
+  "check_stderr": ""
+}

@@ -1,0 +1,29 @@
+{
+  "metrics": {
+    "task": "poly_zebra_puzzle",
+    "slug": "zebra-puzzle",
+    "category": "polyglot_python",
+    "system": "onesh",
+    "trial": 0,
+    "success": true,
+    "check_exit": 0,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_sec": 21.749,
+    "requests": 3,
+    "tool_calls": 2,
+    "usage_reported": true,
+    "cache_reported": true,
+    "prompt_tokens_total": 4320,
+    "miss_input_tokens": 2016,
+    "cache_hit_tokens": 2304,
+    "output_tokens": 1242,
+    "cost_usd": 0.00105451,
+    "final_answer_preview": "Implemented `zebra_puzzle.py` with a constraint-filtered brute-force solver:\n\n- Generates all permutations per attribute category, pre-filtering with single-category clues (Norwegian first, green right of ivory, milk in middle).\n- Nested loops over surviving candidates check cross-category clues early, pruning aggressively.\n- Verifies exactly one solution exists, then answers `drinks_water()` \u2192 \"Norwegian\" and `owns_zebra()` \u2192 \"Japanese\".\n\nBoth tests pass (`Ran 2 tests in 0.028s \u2014 OK`)."
+  },
+  "stdout": "{\n  \"final_answer\": \"Implemented `zebra_puzzle.py` with a constraint-filtered brute-force solver:\\n\\n- Generates all permutations per attribute category, pre-filtering with single-category clues (Norwegian first, green right of ivory, milk in middle).\\n- Nested loops over surviving candidates check cross-category clues early, pruning aggressively.\\n- Verifies exactly one solution exists, then answers `drinks_water()` \u2192 \\\"Norwegian\\\" and `owns_zebra()` \u2192 \\\"Japanese\\\".\\n\\nBoth tests pass (`Ran 2 tests in 0.028s \u2014 OK`).\",\n  \"model\": \"opencode-go/deepseek-v4.1-flash\",\n  \"session_id\": \"20261228-143805-0760e9fb\",\n  \"stats\": {\n    \"cache_hit_tokens\": 2304,\n    \"cache_miss_tokens\": 2016,\n    \"compactions\": 0,\n    \"estimated_cost_usd\": 0.0010545119999999999,\n    \"input_tokens\": 4320,\n    \"last_duration_ms\": 8073,\n    \"last_gen_tps\": 17.465626161278333,\n    \"last_input_tokens\": 2344,\n    \"last_output_tokens\": 141,\n    \"output_tokens\": 1242,\n    \"requests\": 3,\n    \"usage_missing_responses\": 0\n  }\n}\n",
+  "stderr": "[tool] $ {\"command\": \"ls -la && cat zebra_puzzle.py && cat *_test.py\"}\n[tool] exit=0 duration=15ms\n[tool] $ {\"command\": \"cat > zebra_puzzle.py <<'EOF'\\n\\\"\\\"\\\"Solution to the Zebra Puzzle using constraint-based brute force.\\n\\nHouses are indexed 0..4 from left to right\u2026\n[tool] exit=0 duration=115ms\n",
+  "check_stdout": "",
+  "check_stderr": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.027s\n\nOK\n",
+  "session_log_path": "eval/results/oss_polyglot_hard_logs/poly_zebra_puzzle.onesh.t0.session.jsonl"
+}

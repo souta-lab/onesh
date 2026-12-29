@@ -1,0 +1,38 @@
+{
+  "task": "exp_pyfiles",
+  "system": "onesh",
+  "trial": 2,
+  "metrics": {
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_sec": 10.98,
+    "requests": 4,
+    "prompt_tokens_total": 2581,
+    "miss_input_tokens": 1301,
+    "cache_hit_tokens": 1280,
+    "output_tokens": 336,
+    "cost_usd": 0.00040059,
+    "cache_reported": true,
+    "usage_reported": true,
+    "tool_calls": 3,
+    "used_agent_cli": false,
+    "used_instructions_cli": false,
+    "goal_status": null,
+    "judge_error": null,
+    "final_answer": "Found 6 Python files and wrote them to `pyfiles.txt`:\n\n```\npkg/__init__.py\npkg/models/item.py\npkg/models/user.py\npkg/util/a.py\npkg/util/b.py\nscripts/run.py\n```\n\nVerified with `find . -name '*.py' -type f` relative to the repo root, lexicographically sorted, one path per line.",
+    "cache_hit_rate": 0.4959318093762108,
+    "args": [
+      "/home/s0u7a/projects/onesh/target/release/onesh",
+      "-C",
+      "/tmp/onesh-eval-exp_pyfiles-onesh-2-h7nlk0xe/ws",
+      "-p",
+      "List all Python source files (*.py) in the repository, relative to the repository root, sorted lexicographically. Write one path per line to pyfiles.txt.",
+      "--json"
+    ]
+  },
+  "stdout": "{\n  \"final_answer\": \"Found 6 Python files and wrote them to `pyfiles.txt`:\\n\\n```\\npkg/__init__.py\\npkg/models/item.py\\npkg/models/user.py\\npkg/util/a.py\\npkg/util/b.py\\nscripts/run.py\\n```\\n\\nVerified with `find . -name '*.py' -type f` relative to the repo root, lexicographically sorted, one path per line.\",\n  \"model\": \"opencode-go/deepseek-v4.1-flash\",\n  \"session_id\": \"20261228-120654-0a8a98a5\",\n  \"stats\": {\n    \"cache_hit_tokens\": 1280,\n    \"cache_miss_tokens\": 1301,\n    \"compactions\": 0,\n    \"estimated_cost_usd\": 0.00040059000000000004,\n    \"input_tokens\": 2581,\n    \"last_duration_ms\": 3722,\n    \"last_gen_tps\": 33.8527673293928,\n    \"last_input_tokens\": 888,\n    \"last_output_tokens\": 126,\n    \"output_tokens\": 336,\n    \"requests\": 4,\n    \"usage_missing_responses\": 0\n  }\n}\n",
+  "stderr": "[tool] $ {\"command\": \"pwd; ls -a; git rev-parse --show-toplevel 2>/dev/null\"}\n[tool] exit=128 duration=9ms\n[tool] $ {\"command\": \"find . -name '*.py' -type f | sed 's|^\\\\./||' | sort\"}\n[tool] exit=0 duration=5ms\n[tool] $ {\"command\": \"find . -name '*.py' -type f | sed 's|^\\\\./||' | sort > pyfiles.txt; cat pyfiles.txt; ls -a\"}\n[tool] exit=0 duration=14ms\n",
+  "check_exit": 0,
+  "check_stdout": "",
+  "check_stderr": ""
+}

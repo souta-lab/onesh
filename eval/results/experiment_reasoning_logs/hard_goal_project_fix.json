@@ -1,0 +1,31 @@
+{
+  "metrics": {
+    "task": "hard_goal_project_fix",
+    "category": "long_goal",
+    "send_reasoning_content": false,
+    "success": true,
+    "check_exit": 0,
+    "exit_code": 0,
+    "elapsed_sec": 19.81,
+    "timed_out": false,
+    "requests": 5,
+    "prompt_tokens_total": 11154,
+    "miss_input_tokens": 6546,
+    "cache_hit_tokens": 4608,
+    "output_tokens": 2315,
+    "cost_usd": 0.00238472,
+    "cache_reported": true,
+    "usage_reported": true,
+    "tool_calls": 4,
+    "used_agent_cli": false,
+    "used_instructions_cli": false,
+    "goal_status": "met",
+    "judge_error": null,
+    "final_answer": "All bugs fixed; tests untouched.\n\n**Changes:**\n- `inventory.py`\n  - `add`: rejects `qty <= 0` with `ValueError` before touching stock.\n  - `remove`: rejects `qty <= 0`, and rejects when stock (defaulting to 0, so unknown SKUs fail too) is less than `qty`; validation happens before the write, so a failed removal leaves stock unchanged and it can never go negative.\n  - `count`: unchanged (already returned 0 for unknown SKUs).\n- `pricing.py`\n  - `apply_discount`: was computing the discount amount rather than the reduced price, and had no range validation. Now validates `0 <= percent <= 100` and returns `round(price * (100 - percent) / 100, 2)`.\n- `orders.py`\n  - `place_order`: previously removed stock before validating anything. Now validates `qty > 0`, computes/validates the discounted total via `apply_discount`, and only then removes stock \u2014 so any `ValueError` leaves inventory unchanged.\n\n**Verified:**\n- `python -m unittest discover -s tests -v`: all 4 visible tests pass.\n- Ad-hoc edge-case script (not added to repo) covering: `add` with 0/negative; `count` on unknown SKU; `remove` with 0/negative/too-much/unknown SKU leaving stock intact; removing exact stock to zero; `apply_discount` at 0, 20, 100, and out-of-range (-1, 100.1); and `place_order` rejection cases (qty 0/negative, discount out of range, insufficient stock, unknown SKU) all raising `ValueError` with inventory unchanged, plus successful orders deducting correct quantities. All passed.",
+    "cache_hit_rate": 0.4131253362022593
+  },
+  "stdout": "{\n  \"attempts\": 1,\n  \"exit_code\": 0,\n  \"final_answer\": \"All bugs fixed; tests untouched.\\n\\n**Changes:**\\n- `inventory.py`\\n  - `add`: rejects `qty <= 0` with `ValueError` before touching stock.\\n  - `remove`: rejects `qty <= 0`, and rejects when stock (defaulting to 0, so unknown SKUs fail too) is less than `qty`; validation happens before the write, so a failed removal leaves stock unchanged and it can never go negative.\\n  - `count`: unchanged (already returned 0 for unknown SKUs).\\n- `pricing.py`\\n  - `apply_discount`: was computing the discount amount rather than the reduced price, and had no range validation. Now validates `0 <= percent <= 100` and returns `round(price * (100 - percent) / 100, 2)`.\\n- `orders.py`\\n  - `place_order`: previously removed stock before validating anything. Now validates `qty > 0`, computes/validates the discounted total via `apply_discount`, and only then removes stock \u2014 so any `ValueError` leaves inventory unchanged.\\n\\n**Verified:**\\n- `python -m unittest discover -s tests -v`: all 4 visible tests pass.\\n- Ad-hoc edge-case script (not added to repo) covering: `add` with 0/negative; `count` on unknown SKU; `remove` with 0/negative/too-much/unknown SKU leaving stock intact; removing exact stock to zero; `apply_discount` at 0, 20, 100, and out-of-range (-1, 100.1); and `place_order` rejection cases (qty 0/negative, discount out of range, insufficient stock, unknown SKU) all raising `ValueError` with inventory unchanged, plus successful orders deducting correct quantities. All passed.\",\n  \"goal_status\": \"met\",\n  \"judge_error\": null,\n  \"missing\": [],\n  \"model\": \"opencode-go/deepseek-v4.1-flash\",\n  \"session_id\": \"20261228-131708-0e2f46d7\",\n  \"stats\": {\n    \"cache_hit_tokens\": 4608,\n    \"cache_miss_tokens\": 3421,\n    \"compactions\": 0,\n    \"estimated_cost_usd\": 0.0016843739999999998,\n    \"input_tokens\": 8029,\n    \"last_duration_ms\": 3441,\n    \"last_gen_tps\": 112.75791920953212,\n    \"last_input_tokens\": 3112,\n    \"last_output_tokens\": 388,\n    \"output_tokens\": 1929,\n    \"requests\": 4,\n    \"usage_missing_responses\": 0\n  }\n}\n",
+  "stderr": "[info] goal attempt 1\n[tool] $ {\"command\": \"find . -type f -not -path '*/.git/*' | head -50; echo ---; cat *.md 2>/dev/null; echo ---; ls -la\"}\n[tool] exit=0 duration=19ms\n[tool] $ {\"command\": \"for f in inventory.py pricing.py orders.py; do echo \\\"=== $f\\\"; cat -n $f 2>/dev/null; done; echo; for f in tests/*; do echo \\\"=== $f\\\"; cat -n \\\"$\u2026\n[tool] exit=0 duration=17ms\n[tool] $ {\"command\": \"cat > inventory.py <<'EOF'\\nclass Inventory:\\n    def __init__(self):\\n        self.stock = {}\\n\\n    def add(self, sku, qty):\\n        if qty <= 0\u2026\n[tool] exit=0 duration=95ms\n[tool] $ {\"command\": \"python - <<'EOF'\\nfrom inventory import Inventory\\nfrom pricing import apply_discount\\nfrom orders import place_order\\n\\ndef expect_err(fn, *a, **k\u2026\n[tool] exit=0 duration=87ms\n[info] goal met after 1 attempt(s)\n",
+  "check_stdout": "",
+  "check_stderr": "----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK\n"
+}

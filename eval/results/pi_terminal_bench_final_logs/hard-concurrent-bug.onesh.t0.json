@@ -1,0 +1,31 @@
+{
+  "metrics": {
+    "task": "hard-concurrent-bug",
+    "category": "hard",
+    "system": "onesh",
+    "trial": 0,
+    "success": true,
+    "check_exit": 0,
+    "exit_code": 0,
+    "timed_out": false,
+    "changed_files": true,
+    "elapsed_sec": 7.491,
+    "requests": 3,
+    "tool_calls": 2,
+    "usage_reported": true,
+    "cache_reported": true,
+    "prompt_tokens_total": 3933,
+    "miss_input_tokens": 2141,
+    "cache_hit_tokens": 1792,
+    "output_tokens": 539,
+    "cost_usd": 0.00064993,
+    "final_answer_preview": "Fixed `bank.py` by adding a per-account `threading.Lock` protecting `withdraw` and `deposit` balance checks/updates, preventing lost updates and overdrafts. All 5 tests in `test_bank.py` pass.",
+    "check_stdout_tail": "5/5 tests passed\n",
+    "check_stderr_tail": ""
+  },
+  "stdout": "{\n  \"final_answer\": \"Fixed `bank.py` by adding a per-account `threading.Lock` protecting `withdraw` and `deposit` balance checks/updates, preventing lost updates and overdrafts. All 5 tests in `test_bank.py` pass.\",\n  \"model\": \"opencode-go/deepseek-v4.1-flash\",\n  \"session_id\": \"20261229-045947-ae5a5206\",\n  \"stats\": {\n    \"cache_hit_tokens\": 1792,\n    \"cache_miss_tokens\": 2141,\n    \"compactions\": 0,\n    \"estimated_cost_usd\": 0.0006499259999999999,\n    \"input_tokens\": 3933,\n    \"last_duration_ms\": 1506,\n    \"last_gen_tps\": 55.776892430278885,\n    \"last_input_tokens\": 1889,\n    \"last_output_tokens\": 84,\n    \"output_tokens\": 539,\n    \"requests\": 3,\n    \"usage_missing_responses\": 0\n  }\n}\n",
+  "stderr": "[tool] $ {\"command\": \"cd /tmp/ptb-onesh-hard-concurrent-bug-pc5m0qcp/ws && ls -la && cat bank.py && echo '---' && cat test_bank.py 2>/dev/null || true\"}\n[tool] exit=0 duration=13ms\n[tool] $ {\"command\": \"cd /tmp/ptb-onesh-hard-concurrent-bug-pc5m0qcp/ws && cat > bank.py <<'EOF'\\nimport threading\\nimport time\\n\\n\\nclass BankAccount:\\n    def __init__\u2026\n[tool] exit=0 duration=82ms\n",
+  "check_stdout": "5/5 tests passed\n",
+  "check_stderr": "",
+  "session_log_path": "eval/results/pi_terminal_bench_final_logs/hard-concurrent-bug.onesh.t0.session.jsonl"
+}

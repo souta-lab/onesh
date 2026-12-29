@@ -1,0 +1,38 @@
+{
+  "task": "exp_todo_lines",
+  "system": "onesh",
+  "trial": 2,
+  "metrics": {
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_sec": 7.501,
+    "requests": 4,
+    "prompt_tokens_total": 2849,
+    "miss_input_tokens": 1313,
+    "cache_hit_tokens": 1536,
+    "output_tokens": 528,
+    "cost_usd": 0.00051836,
+    "cache_reported": true,
+    "usage_reported": true,
+    "tool_calls": 3,
+    "used_agent_cli": false,
+    "used_instructions_cli": false,
+    "goal_status": null,
+    "judge_error": null,
+    "final_answer": "Wrote `todos.txt`:\n\n```\nsrc/a.py:1\nsrc/a.py:3\nsrc/b.py:3\n```\n\nMethod: used `grep -Hnw 'TODO' src/a.py src/b.py` (whole-word match, so `FIXME` lines are excluded \u2014 `src/b.py:1` contains only `FIXME` and was correctly dropped), stripped the matched text, and sorted by path then line number. Verified the resulting file contents with `cat -A` (3 lines, LF-terminated, no trailing artifacts).",
+    "cache_hit_rate": 0.5391365391365391,
+    "args": [
+      "/home/s0u7a/projects/onesh/target/release/onesh",
+      "-C",
+      "/tmp/onesh-eval-exp_todo_lines-onesh-2-8ln7zsxe/ws",
+      "-p",
+      "Find every line containing the marker TODO in src/a.py and src/b.py (ignore FIXME). Write one `<relative-path>:<line-number>` per line to todos.txt, sorted by path then line number.",
+      "--json"
+    ]
+  },
+  "stdout": "{\n  \"final_answer\": \"Wrote `todos.txt`:\\n\\n```\\nsrc/a.py:1\\nsrc/a.py:3\\nsrc/b.py:3\\n```\\n\\nMethod: used `grep -Hnw 'TODO' src/a.py src/b.py` (whole-word match, so `FIXME` lines are excluded \u2014 `src/b.py:1` contains only `FIXME` and was correctly dropped), stripped the matched text, and sorted by path then line number. Verified the resulting file contents with `cat -A` (3 lines, LF-terminated, no trailing artifacts).\",\n  \"model\": \"opencode-go/deepseek-v4.1-flash\",\n  \"session_id\": \"20261228-120507-ad554c42\",\n  \"stats\": {\n    \"cache_hit_tokens\": 1536,\n    \"cache_miss_tokens\": 1313,\n    \"compactions\": 0,\n    \"estimated_cost_usd\": 0.0005183579999999999,\n    \"input_tokens\": 2849,\n    \"last_duration_ms\": 1521,\n    \"last_gen_tps\": 78.89546351084813,\n    \"last_input_tokens\": 1006,\n    \"last_output_tokens\": 120,\n    \"output_tokens\": 528,\n    \"requests\": 4,\n    \"usage_missing_responses\": 0\n  }\n}\n",
+  "stderr": "[tool] $ {\"command\": \"ls; echo ---; ls src 2>/dev/null; echo ---; cat src/a.py 2>/dev/null; echo ---; cat src/b.py 2>/dev/null\"}\n[tool] exit=0 duration=15ms\n[tool] $ {\"command\": \"grep -n 'TODO' src/a.py src/b.py; echo ---; grep -rn 'FIXME' src/ ; echo ---; grep -nw 'TODO' src/a.py src/b.py\"}\n[tool] exit=0 duration=4ms\n[tool] $ {\"command\": \"grep -Hnw 'TODO' src/a.py src/b.py | sed 's/:[^:]*$//' > /dev/null; grep -Hnw 'TODO' src/a.py src/b.py | awk -F: '{print $1\\\":\\\"$2}' | sort -t: -k1\u2026\n[tool] exit=0 duration=19ms\n",
+  "check_exit": 0,
+  "check_stdout": "",
+  "check_stderr": ""
+}

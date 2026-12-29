@@ -1,0 +1,19 @@
+{
+  "final_answer": "Done. Created `hello.txt` in `/tmp/onesh-live/ws` containing `hello` (no trailing newline, via `printf`), and `cat hello.txt` printed `hello` back, confirming the contents.",
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "session_id": "20261228-115349-82a1f0b7",
+  "stats": {
+    "cache_hit_tokens": 256,
+    "cache_miss_tokens": 676,
+    "compactions": 0,
+    "estimated_cost_usd": 0.000171168,
+    "input_tokens": 932,
+    "last_duration_ms": 2013,
+    "last_gen_tps": 29.30948832588177,
+    "last_input_tokens": 513,
+    "last_output_tokens": 59,
+    "output_tokens": 115,
+    "requests": 2,
+    "usage_missing_responses": 0
+  }
+}

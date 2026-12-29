@@ -1,0 +1,29 @@
+{
+  "metrics": {
+    "task": "poly_grade_school",
+    "slug": "grade-school",
+    "category": "polyglot_python",
+    "system": "onesh",
+    "trial": 0,
+    "success": true,
+    "check_exit": 0,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_sec": 10.431,
+    "requests": 3,
+    "tool_calls": 2,
+    "usage_reported": true,
+    "cache_reported": true,
+    "prompt_tokens_total": 6523,
+    "miss_input_tokens": 2811,
+    "cache_hit_tokens": 3712,
+    "output_tokens": 396,
+    "cost_usd": 0.00067039,
+    "final_answer_preview": "Implemented `School` in `grade_school.py`:\n\n- `add_student(name, grade)` \u2014 rejects duplicate names (across any grade), recording `True`/`False` in an `added()` log.\n- `grade(grade_number)` \u2014 returns alphabetically sorted names in that grade, or `[]`.\n- `roster()` \u2014 returns all students sorted by grade, then by name.\n\nVerified: all 20 tests pass via `python3 -m unittest discover -s . -p '*_test.py'`."
+  },
+  "stdout": "{\n  \"final_answer\": \"Implemented `School` in `grade_school.py`:\\n\\n- `add_student(name, grade)` \u2014 rejects duplicate names (across any grade), recording `True`/`False` in an `added()` log.\\n- `grade(grade_number)` \u2014 returns alphabetically sorted names in that grade, or `[]`.\\n- `roster()` \u2014 returns all students sorted by grade, then by name.\\n\\nVerified: all 20 tests pass via `python3 -m unittest discover -s . -p '*_test.py'`.\",\n  \"model\": \"opencode-go/deepseek-v4.1-flash\",\n  \"session_id\": \"20261228-135229-79bab7e5\",\n  \"stats\": {\n    \"cache_hit_tokens\": 3712,\n    \"cache_miss_tokens\": 2811,\n    \"compactions\": 0,\n    \"estimated_cost_usd\": 0.0006703859999999999,\n    \"input_tokens\": 6523,\n    \"last_duration_ms\": 4464,\n    \"last_gen_tps\": 25.089605734767023,\n    \"last_input_tokens\": 3020,\n    \"last_output_tokens\": 112,\n    \"output_tokens\": 396,\n    \"requests\": 3,\n    \"usage_missing_responses\": 0\n  }\n}\n",
+  "stderr": "[tool] $ {\"command\": \"ls && cat grade_school.py && cat grade_school_test.py 2>/dev/null || cat *_test.py\"}\n[tool] exit=0 duration=10ms\n[tool] $ {\"command\": \"cat > grade_school.py <<'EOF'\\nclass School:\\n    def __init__(self):\\n        self._grades = {}\\n        self._roster = set()\\n        self._added\u2026\n[tool] exit=0 duration=61ms\n",
+  "check_stdout": "",
+  "check_stderr": "....................\n----------------------------------------------------------------------\nRan 20 tests in 0.000s\n\nOK\n",
+  "session_log_path": "eval/results/oss_polyglot_logs/poly_grade_school.onesh.t0.session.jsonl"
+}

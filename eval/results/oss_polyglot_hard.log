@@ -1,0 +1,123 @@
+poly_zebra_puzzle      onesh        t0 PASS check=0 exit=0 req=3 miss=2016 out=1242 cost=$0.00105 t=21.749s
+poly_zebra_puzzle      omp          t0 PASS check=0 exit=0 req=4 miss=6106 out=4545 cost=$0.00378 t=30.444s
+poly_zebra_puzzle      pi           t0 PASS check=0 exit=0 req=10 miss=6559 out=2995 cost=$0.00288 t=26.308s
+poly_zebra_puzzle      pi_freehand  t0 PASS check=0 exit=0 req=3 miss=1489 out=1895 cost=$0.00137 t=13.208s
+poly_zebra_puzzle      mini         t0 PASS check=0 exit=0 req=5 miss=2217 out=4074 cost=$0.00282 t=30.378s
+poly_go_counting       omp          t0 PASS check=0 exit=0 req=4 miss=2742 out=1017 cost=$0.00116 t=9.627s
+poly_go_counting       pi           t0 PASS check=0 exit=0 req=4 miss=4984 out=988 cost=$0.00137 t=10.431s
+poly_go_counting       pi_freehand  t0 PASS check=0 exit=0 req=3 miss=4234 out=1010 cost=$0.00125 t=11.062s
+poly_go_counting       mini         t0 PASS check=0 exit=0 req=5 miss=5836 out=3783 cost=$0.00320 t=28.627s
+poly_go_counting       onesh        t0 PASS check=0 exit=0 req=3 miss=4314 out=1064 cost=$0.00130 t=8.314s
+poly_paasio            pi           t0 PASS check=0 exit=0 req=5 miss=12318 out=3765 cost=$0.00419 t=26.708s
+poly_paasio            pi_freehand  t0 PASS check=0 exit=0 req=4 miss=11365 out=3764 cost=$0.00401 t=40.724s
+poly_paasio            mini         t0 PASS check=0 exit=0 req=9 miss=16090 out=5896 cost=$0.00621 t=47.843s
+poly_paasio            onesh        t0 PASS check=0 exit=0 req=5 miss=7842 out=4008 cost=$0.00365 t=26.466s
+poly_paasio            omp          t0 PASS check=0 exit=0 req=10 miss=13459 out=5217 cost=$0.00560 t=104.324s
+poly_rest_api          pi_freehand  t0 PASS check=0 exit=0 req=3 miss=4788 out=1070 cost=$0.00137 t=10.904s
+poly_rest_api          mini         t0 PASS check=0 exit=0 req=7 miss=5673 out=9597 cost=$0.00675 t=63.405s
+poly_rest_api          onesh        t0 PASS check=0 exit=0 req=7 miss=5858 out=3802 cost=$0.00324 t=25.557s
+poly_rest_api          omp          t0 PASS check=0 exit=0 req=9 miss=4948 out=1820 cost=$0.00217 t=21.746s
+poly_rest_api          pi           t0 PASS check=0 exit=0 req=6 miss=5204 out=2552 cost=$0.00238 t=18.277s
+{
+  "mini": {
+    "runs": 4,
+    "successes": 4,
+    "success_rate": 1.0,
+    "miss_input_tokens": 29816,
+    "cache_hit_tokens": 165376,
+    "prompt_tokens_total": 195192,
+    "output_tokens": 23350,
+    "cache_hit_rate": 0.8472,
+    "cost_usd_total": 0.01897853,
+    "miss_per_success": 7454.0,
+    "cost_per_success_usd": 0.00474463,
+    "output_per_success": 5837.5,
+    "requests_total": 26,
+    "tool_calls_total": 28,
+    "elapsed_median_sec": 39.111,
+    "elapsed_p90_sec": 63.405,
+    "timeouts": 0,
+    "failures": []
+  },
+  "omp": {
+    "runs": 4,
+    "successes": 4,
+    "success_rate": 1.0,
+    "miss_input_tokens": 27255,
+    "cache_hit_tokens": 352000,
+    "prompt_tokens_total": 379255,
+    "output_tokens": 12599,
+    "cache_hit_rate": 0.9281,
+    "cost_usd_total": 0.01270364,
+    "miss_per_success": 6813.8,
+    "cost_per_success_usd": 0.00317591,
+    "output_per_success": 3149.8,
+    "requests_total": 27,
+    "tool_calls_total": 24,
+    "elapsed_median_sec": 26.095,
+    "elapsed_p90_sec": 104.324,
+    "timeouts": 0,
+    "failures": []
+  },
+  "onesh": {
+    "runs": 4,
+    "successes": 4,
+    "success_rate": 1.0,
+    "miss_input_tokens": 20030,
+    "cache_hit_tokens": 56576,
+    "prompt_tokens_total": 76606,
+    "output_tokens": 10116,
+    "cache_hit_rate": 0.7385,
+    "cost_usd_total": 0.00924382,
+    "miss_per_success": 5007.5,
+    "cost_per_success_usd": 0.00231095,
+    "output_per_success": 2529.0,
+    "requests_total": 18,
+    "tool_calls_total": 15,
+    "elapsed_median_sec": 23.653,
+    "elapsed_p90_sec": 26.466,
+    "timeouts": 0,
+    "failures": []
+  },
+  "pi": {
+    "runs": 4,
+    "successes": 4,
+    "success_rate": 1.0,
+    "miss_input_tokens": 29065,
+    "cache_hit_tokens": 96512,
+    "prompt_tokens_total": 125577,
+    "output_tokens": 10300,
+    "cache_hit_rate": 0.7685,
+    "cost_usd_total": 0.01082928,
+    "miss_per_success": 7266.2,
+    "cost_per_success_usd": 0.00270732,
+    "output_per_success": 2575.0,
+    "requests_total": 25,
+    "tool_calls_total": 22,
+    "elapsed_median_sec": 22.293,
+    "elapsed_p90_sec": 26.708,
+    "timeouts": 0,
+    "failures": []
+  },
+  "pi_freehand": {
+    "runs": 4,
+    "successes": 4,
+    "success_rate": 1.0,
+    "miss_input_tokens": 21876,
+    "cache_hit_tokens": 26112,
+    "prompt_tokens_total": 47988,
+    "output_tokens": 7739,
+    "cache_hit_rate": 0.5441,
+    "cost_usd_total": 0.00800314,
+    "miss_per_success": 5469.0,
+    "cost_per_success_usd": 0.00200079,
+    "output_per_success": 1934.8,
+    "requests_total": 13,
+    "tool_calls_total": 9,
+    "elapsed_median_sec": 12.135,
+    "elapsed_p90_sec": 40.724,
+    "timeouts": 0,
+    "failures": []
+  }
+}
+EXIT=0

@@ -1,0 +1,6 @@
+/target/
+/vendor/downloads/
+/vendor/bundles/
+__pycache__/
+*.pyc
+.pytest_cache/

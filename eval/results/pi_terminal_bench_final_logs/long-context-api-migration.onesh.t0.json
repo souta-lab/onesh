@@ -1,0 +1,31 @@
+{
+  "metrics": {
+    "task": "long-context-api-migration",
+    "category": "long-context",
+    "system": "onesh",
+    "trial": 0,
+    "success": true,
+    "check_exit": 0,
+    "exit_code": 0,
+    "timed_out": false,
+    "changed_files": true,
+    "elapsed_sec": 21.798,
+    "requests": 5,
+    "tool_calls": 6,
+    "usage_reported": true,
+    "cache_reported": true,
+    "prompt_tokens_total": 26349,
+    "miss_input_tokens": 9197,
+    "cache_hit_tokens": 17152,
+    "output_tokens": 2498,
+    "cost_usd": 0.00292981,
+    "final_answer_preview": "All four service files in `/tmp/ptb-onesh-long-context-api-migration-h1f8fogi/ws` are migrated and `python3 test_migration.py` reports **ALL CHECKS PASSED**.\n\nWhat changed in `user_service.py`, `order_service.py`, `payment_service.py`, `notification_service.py`:\n- Imports \u2192 `from new_client import AsyncClient, ServiceError`; client \u2192 `AsyncClient(...)`\n- All 13 functions \u2192 `async def`; client calls \u2192 `await client.async_get/async_post/async_delete`\n- Removed `response['status'] != 200` checks an",
+    "check_stdout_tail": "ALL CHECKS PASSED\n  - All 4 files migrated to async\n  - All imports updated to new_client\n  - All functions converted to async def\n  - All client calls use await + async methods\n  - Error handling uses ServiceError exceptions\n  - Return values are data dicts (not status wrappers)\n  - Runtime tests pass for all services\n",
+    "check_stderr_tail": ""
+  },
+  "stdout": "{\n  \"final_answer\": \"All four service files in `/tmp/ptb-onesh-long-context-api-migration-h1f8fogi/ws` are migrated and `python3 test_migration.py` reports **ALL CHECKS PASSED**.\\n\\nWhat changed in `user_service.py`, `order_service.py`, `payment_service.py`, `notification_service.py`:\\n- Imports \u2192 `from new_client import AsyncClient, ServiceError`; client \u2192 `AsyncClient(...)`\\n- All 13 functions \u2192 `async def`; client calls \u2192 `await client.async_get/async_post/async_delete`\\n- Removed `response['status'] != 200` checks and status-wrapped returns; success returns the response body directly, errors `raise ServiceError(msg, code)` (400 for validation, 404 where the old code reported not-found)\\n- `send_bulk_notifications` awaits `send_notification` and returns the results list\",\n  \"model\": \"opencode-go/deepseek-v4.1-flash\",\n  \"session_id\": \"20261229-045947-2ad6dc9c\",\n  \"stats\": {\n    \"cache_hit_tokens\": 17152,\n    \"cache_miss_tokens\": 9197,\n    \"compactions\": 0,\n    \"estimated_cost_usd\": 0.0029298059999999996,\n    \"input_tokens\": 26349,\n    \"last_duration_ms\": 3348,\n    \"last_gen_tps\": 57.64635603345281,\n    \"last_input_tokens\": 9034,\n    \"last_output_tokens\": 193,\n    \"output_tokens\": 2498,\n    \"requests\": 5,\n    \"usage_missing_responses\": 0\n  }\n}\n",
+  "stderr": "[tool] $ {\"command\": \"cd /tmp/ptb-onesh-long-context-api-migration-h1f8fogi/ws && ls -la && cat MIGRATION_GUIDE.md\"}\n[tool] exit=0 duration=4ms\n[tool] $ {\"command\": \"cd /tmp/ptb-onesh-long-context-api-migration-h1f8fogi/ws && cat old_client.py new_client.py test_migration.py 2>/dev/null | head -200\"}\n[tool] exit=0 duration=2ms\n[tool] $ {\"command\": \"cd /tmp/ptb-onesh-long-context-api-migration-h1f8fogi/ws && sed -n '200,400p' test_migration.py\"}\n[tool] exit=0 duration=4ms\n[tool] $ {\"command\": \"cd /tmp/ptb-onesh-long-context-api-migration-h1f8fogi/ws && for f in user_service.py order_service.py payment_service.py notification_service.py; d\u2026\n[tool] exit=0 duration=12ms\n[tool] $ {\"command\": \"cd /tmp/ptb-onesh-long-context-api-migration-h1f8fogi/ws && sed -n '110,200p' test_migration.py\"}\n[tool] exit=0 duration=1ms\n[tool] $ {\"command\": \"cd /tmp/ptb-onesh-long-context-api-migration-h1f8fogi/ws && cat > user_service.py <<'EOF'\\n\\\"\\\"\\\"User management service.\\\"\\\"\\\"\\n\\nfrom new_client \u2026\n[tool] exit=0 duration=113ms\n",
+  "check_stdout": "ALL CHECKS PASSED\n  - All 4 files migrated to async\n  - All imports updated to new_client\n  - All functions converted to async def\n  - All client calls use await + async methods\n  - Error handling uses ServiceError exceptions\n  - Return values are data dicts (not status wrappers)\n  - Runtime tests pass for all services\n",
+  "check_stderr": "",
+  "session_log_path": "eval/results/pi_terminal_bench_final_logs/long-context-api-migration.onesh.t0.session.jsonl"
+}

@@ -1,0 +1,48 @@
+{
+  "task": "hard_research_synthesis",
+  "system": "onesh",
+  "trial": 1,
+  "metrics": {
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_sec": 20.145,
+    "requests": 6,
+    "prompt_tokens_total": 14771,
+    "miss_input_tokens": 5043,
+    "cache_hit_tokens": 9728,
+    "output_tokens": 2026,
+    "cost_usd": 0.00200123,
+    "cache_reported": true,
+    "usage_reported": true,
+    "tool_calls": 6,
+    "used_agent_cli": false,
+    "used_instructions_cli": true,
+    "goal_status": null,
+    "judge_error": null,
+    "final_answer": "`SUMMARY.json` is written at the workspace root.\n\n```json\n{\n  \"components\": {\n    \"api\":    { \"version\": \"1.1.0\", \"downloads\": 150 },\n    \"cli\":    { \"version\": \"4.0.0\", \"downloads\": 400 },\n    \"mobile\": { \"version\": \"2.1.0\", \"downloads\": 210 },\n    \"sdk\":    { \"version\": \"1.2.0\", \"downloads\": 120 },\n    \"web\":    { \"version\": \"3.0.0\", \"downloads\": 200 },\n    \"worker\": { \"version\": \"0.5.0\", \"downloads\": 90 }\n  },\n  \"total_downloads\": 1170\n}\n```\n\n**Notes on the tricky parts.** Several pre-release files carry the newest `released` date in their component, so a naive \"max date\" pick would have been wrong in all six components:\n\n| Component | Excluded (date) | Selected stable (date) |\n|---|---|---|\n| api | 2.0.0-beta.1 (2025-09-01, 500) | 1.1.0 (2025-06-01) |\n| cli | 4.1.0-beta.1 (2025-09-01, 999) | 4.0.0 (2025-08-01) |\n| mobile | 2.2.0-preview.1 (2025-11-01, 800) | 2.1.0 (2025-08-15) |\n| sdk | 1.3.0-beta.1 (2025-07-01, 600) | 1.2.0 (2025-04-01) |\n| web | 3.1.0-rc.1 (2025-10-01, 300) | 3.0.0 (2025-03-01) |\n| worker | 0.6.0-beta.1 (2025-06-01, 120) | 0.5.0 (2025-05-01) |\n\n**Verification performed:**\n- Read all 20 JSON files and confirmed each has a consistent `channel` field matching its version suffix, so filtering is unambiguous.\n- Selection is done by a script (`build_summary.py`) filtering on the `channel` field *and* a version-suffix regex, then picking max `released` \u2014 not hardcoded.\n- An independent re-derivation asserted: exactly two top-level keys; the component set is all six components; each entry has only `version`/`downloads` with values matching the source record; `total_downloads` is an integer equal to the arithmetic sum (150+400+210+120+200+90 = 1170); and no `beta`/`rc`/`preview` version leaked in.\n\nOne judgment call worth flagging: I reported only the selected release's `downloads` per component (not cumulative totals across versions), matching the mapping shape you specified; `total_downloads` is therefore the sum of those six selected values. Parallel sub-agents weren't needed at this scale \u2014 20 small files were cheaper to process in one pass, and the second derivation pass serves as the cross-check. The helper `build_summary.py` is left in place for reproducibility; say the word if you'd like it removed.",
+    "cache_hit_rate": 0.658587773339652,
+    "args": [
+      "/home/s0u7a/projects/onesh/target/release/onesh",
+      "-C",
+      "/tmp/onesh-hard-hard_research_synthesis-onesh-1-d7k7w_lb/ws",
+      "-p",
+      "Inspect all JSON files under `releases/`. For each component choose the newest `stable` release by `released` date (ignore `beta`/`rc`/`preview`). Write `SUMMARY.json` with exactly two top-level keys: `components` (object mapping component name to `{\"version\": ..., \"downloads\": ...}`) and `total_downloads` (integer sum of the selected downloads). Parallel investigation per component is encouraged if supported.",
+      "--json"
+    ]
+  },
+  "stdout": "{\n  \"final_answer\": \"`SUMMARY.json` is written at the workspace root.\\n\\n```json\\n{\\n  \\\"components\\\": {\\n    \\\"api\\\":    { \\\"version\\\": \\\"1.1.0\\\", \\\"downloads\\\": 150 },\\n    \\\"cli\\\":    { \\\"version\\\": \\\"4.0.0\\\", \\\"downloads\\\": 400 },\\n    \\\"mobile\\\": { \\\"version\\\": \\\"2.1.0\\\", \\\"downloads\\\": 210 },\\n    \\\"sdk\\\":    { \\\"version\\\": \\\"1.2.0\\\", \\\"downloads\\\": 120 },\\n    \\\"web\\\":    { \\\"version\\\": \\\"3.0.0\\\", \\\"downloads\\\": 200 },\\n    \\\"worker\\\": { \\\"version\\\": \\\"0.5.0\\\", \\\"downloads\\\": 90 }\\n  },\\n  \\\"total_downloads\\\": 1170\\n}\\n```\\n\\n**Notes on the tricky parts.** Several pre-release files carry the newest `released` date in their component, so a naive \\\"max date\\\" pick would have been wrong in all six components:\\n\\n| Component | Excluded (date) | Selected stable (date) |\\n|---|---|---|\\n| api | 2.0.0-beta.1 (2025-09-01, 500) | 1.1.0 (2025-06-01) |\\n| cli | 4.1.0-beta.1 (2025-09-01, 999) | 4.0.0 (2025-08-01) |\\n| mobile | 2.2.0-preview.1 (2025-11-01, 800) | 2.1.0 (2025-08-15) |\\n| sdk | 1.3.0-beta.1 (2025-07-01, 600) | 1.2.0 (2025-04-01) |\\n| web | 3.1.0-rc.1 (2025-10-01, 300) | 3.0.0 (2025-03-01) |\\n| worker | 0.6.0-beta.1 (2025-06-01, 120) | 0.5.0 (2025-05-01) |\\n\\n**Verification performed:**\\n- Read all 20 JSON files and confirmed each has a consistent `channel` field matching its version suffix, so filtering is unambiguous.\\n- Selection is done by a script (`build_summary.py`) filtering on the `channel` field *and* a version-suffix regex, then picking max `released` \u2014 not hardcoded.\\n- An independent re-derivation asserted: exactly two top-level keys; the component set is all six components; each entry has only `version`/`downloads` with values matching the source record; `total_downloads` is an integer equal to the arithmetic sum (150+400+210+120+200+90 = 1170); and no `beta`/`rc`/`preview` version leaked in.\\n\\nOne judgment call worth flagging: I reported only the selected release's `downloads` per component (not cumulative totals across versions), matching the mapping shape you specified; `total_downloads` is therefore the sum of those six selected values. Parallel sub-agents weren't needed at this scale \u2014 20 small files were cheaper to process in one pass, and the second derivation pass serves as the cross-check. The helper `build_summary.py` is left in place for reproducibility; say the word if you'd like it removed.\",\n  \"model\": \"opencode-go/deepseek-v4.1-flash\",\n  \"session_id\": \"20261228-125626-f4d0abb0\",\n  \"stats\": {\n    \"cache_hit_tokens\": 9728,\n    \"cache_miss_tokens\": 5043,\n    \"compactions\": 0,\n    \"estimated_cost_usd\": 0.0020012339999999997,\n    \"input_tokens\": 14771,\n    \"last_duration_ms\": 4792,\n    \"last_gen_tps\": 155.25876460767947,\n    \"last_input_tokens\": 4539,\n    \"last_output_tokens\": 744,\n    \"output_tokens\": 2026,\n    \"requests\": 6,\n    \"usage_missing_responses\": 0\n  }\n}\n",
+  "stderr": "[tool] $ {\"command\": \"ls -la; echo \\\"---\\\"; ls -la releases/ 2>/dev/null | head -50\"}\n[tool] exit=0 duration=18ms\n[tool] $ {\"command\": \"cat instructions 2>/dev/null; ls instructions* 2>/dev/null; find . -maxdepth 2 -name \\\"instructions*\\\" 2>/dev/null\"}\n[tool] exit=0 duration=7ms\n[tool] $ {\"command\": \"cat releases/README.md; echo \\\"=== ALL FILES ===\\\"; find releases -type f | sort; echo \\\"=== SIZES ===\\\"; find releases -type f -exec wc -c {} \\\\; \u2026\n[tool] exit=0 duration=36ms\n[tool] $ {\"command\": \"for f in $(find releases -name \\\"*.json\\\" | sort); do echo \\\"--- $f\\\"; cat \\\"$f\\\"; echo; done\"}\n[tool] exit=0 duration=68ms\n[tool] $ {\"command\": \"cat > build_summary.py <<'EOF'\\nimport json, glob, os, re\\n\\nUNSTABLE = re.compile(r'(beta|rc|preview|alpha|dev|snapshot)', re.I)\\n\\ncandidates = {\u2026\n[tool] exit=0 duration=31ms\n[tool] $ {\"command\": \"python3 - <<'EOF'\\nimport json, glob\\ns = json.load(open('SUMMARY.json'))\\nassert set(s) == {'components','total_downloads'}, s.keys()\\nassert isin\u2026\n[tool] exit=0 duration=46ms\n",
+  "check_exit": 0,
+  "check_stdout": "",
+  "check_stderr": "",
+  "session_diagnostics": {
+    "event_count": 14,
+    "compactions": 0,
+    "shell_state_lost": 0,
+    "tool_results": 6,
+    "judge_calls": 0,
+    "check_calls": 0,
+    "goal_status": null,
+    "session_copy": "eval/results/hard_logs/hard_research_synthesis.onesh.t1.session.jsonl"
+  }
+}

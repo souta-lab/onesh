@@ -1,0 +1,35 @@
+{
+  "metrics": {
+    "task": "hard_research_synthesis",
+    "category": "parallel",
+    "inject": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "success": true,
+    "check_exit": 0,
+    "exit_code": 0,
+    "elapsed_sec": 25.942,
+    "timed_out": false,
+    "requests": 5,
+    "prompt_tokens_total": 12105,
+    "miss_input_tokens": 4297,
+    "cache_hit_tokens": 7808,
+    "output_tokens": 1802,
+    "cost_usd": 0.00174917,
+    "cache_reported": true,
+    "usage_reported": true,
+    "tool_calls": 5,
+    "used_agent_cli": false,
+    "used_instructions_cli": false,
+    "goal_status": null,
+    "judge_error": null,
+    "final_answer": "Done. `SUMMARY.json` is written at the workspace root.\n\n**Method**\n- Enumerated all 20 JSON files under `releases/` (6 components \u00d7 3\u20134 releases each); all parsed successfully \u2014 no unreadable/malformed files.\n- Probed files in parallel (`ThreadPoolExecutor`), then per component kept only stable releases, filtering on **both** the explicit `channel` field and a version/filename sanity check for `beta`/`rc`/`preview`/`alpha`/`dev`/`snapshot` tags, so a mislabeled pre-release couldn't slip through. Winner = max by `released` (ISO dates, so lexicographic = chronological).\n\n**Selections** (pre-releases correctly ignored, despite some being newer *and* higher-download):\n\n| component | selected | released | skipped newer pre-release |\n|---|---|---|---|\n| api | 1.1.0 (150) | 2025-06-01 | 2.0.0-beta.1 (500) |\n| cli | 4.0.0 (400) | 2025-08-01 | 4.1.0-beta.1 (999) |\n| mobile | 2.1.0 (210) | 2025-08-15 | 2.2.0-preview.1 (800) |\n| sdk | 1.2.0 (120) | 2025-04-01 | 1.3.0-beta.1 (600) |\n| web | 3.0.0 (200) | 2025-03-01 | 3.1.0-rc.1 (300) |\n| worker | 0.5.0 (90) | 2025-05-01 | 0.6.0-beta.1 (120) |\n\n**`total_downloads`: 1170** (150+400+210+120+200+90)\n\n**Verified**\n- Schema assertions: exactly the two top-level keys in order (`components`, `total_downloads`), each component value has exactly `version` (str) and `downloads` (int), total is an `int` equal to the sum of the selected downloads, and all 6 components present.\n- Independent cross-check: recomputed the whole answer with a separate `jq` pipeline (`group_by` / `max_by(.released)`); `diff` against the Python output found no differences.\n\nNote: `releases/README.md` (\"Choose newest stable release per component; ignore beta/rc/preview\") matched the task's intent, so no interpretation conflict. Earlier releases with fewer downloads (e.g. cli 3.9.0, web 2.9.0) were excluded by date, not by downloads.",
+    "cache_hit_rate": 0.6450227178851714
+  },
+  "stdout": "{\n  \"final_answer\": \"Done. `SUMMARY.json` is written at the workspace root.\\n\\n**Method**\\n- Enumerated all 20 JSON files under `releases/` (6 components \u00d7 3\u20134 releases each); all parsed successfully \u2014 no unreadable/malformed files.\\n- Probed files in parallel (`ThreadPoolExecutor`), then per component kept only stable releases, filtering on **both** the explicit `channel` field and a version/filename sanity check for `beta`/`rc`/`preview`/`alpha`/`dev`/`snapshot` tags, so a mislabeled pre-release couldn't slip through. Winner = max by `released` (ISO dates, so lexicographic = chronological).\\n\\n**Selections** (pre-releases correctly ignored, despite some being newer *and* higher-download):\\n\\n| component | selected | released | skipped newer pre-release |\\n|---|---|---|---|\\n| api | 1.1.0 (150) | 2025-06-01 | 2.0.0-beta.1 (500) |\\n| cli | 4.0.0 (400) | 2025-08-01 | 4.1.0-beta.1 (999) |\\n| mobile | 2.1.0 (210) | 2025-08-15 | 2.2.0-preview.1 (800) |\\n| sdk | 1.2.0 (120) | 2025-04-01 | 1.3.0-beta.1 (600) |\\n| web | 3.0.0 (200) | 2025-03-01 | 3.1.0-rc.1 (300) |\\n| worker | 0.5.0 (90) | 2025-05-01 | 0.6.0-beta.1 (120) |\\n\\n**`total_downloads`: 1170** (150+400+210+120+200+90)\\n\\n**Verified**\\n- Schema assertions: exactly the two top-level keys in order (`components`, `total_downloads`), each component value has exactly `version` (str) and `downloads` (int), total is an `int` equal to the sum of the selected downloads, and all 6 components present.\\n- Independent cross-check: recomputed the whole answer with a separate `jq` pipeline (`group_by` / `max_by(.released)`); `diff` against the Python output found no differences.\\n\\nNote: `releases/README.md` (\\\"Choose newest stable release per component; ignore beta/rc/preview\\\") matched the task's intent, so no interpretation conflict. Earlier releases with fewer downloads (e.g. cli 3.9.0, web 2.9.0) were excluded by date, not by downloads.\",\n  \"model\": \"opencode-go/deepseek-v4.1-flash\",\n  \"session_id\": \"20261228-132546-a222f723\",\n  \"stats\": {\n    \"cache_hit_tokens\": 7808,\n    \"cache_miss_tokens\": 4297,\n    \"compactions\": 0,\n    \"estimated_cost_usd\": 0.001749174,\n    \"input_tokens\": 12105,\n    \"last_duration_ms\": 5247,\n    \"last_gen_tps\": 114.16047265103869,\n    \"last_input_tokens\": 4191,\n    \"last_output_tokens\": 599,\n    \"output_tokens\": 1802,\n    \"requests\": 5,\n    \"usage_missing_responses\": 0\n  }\n}\n",
+  "stderr": "[tool] $ {\"command\": \"ls -la; echo \\\"---\\\"; ls -la releases/ 2>/dev/null | head -50\"}\n[tool] exit=0 duration=13ms\n[tool] $ {\"command\": \"find . -name \\\"*.json\\\" -not -path \\\"./node_modules/*\\\" | head -100; echo \\\"---count---\\\"; find . -name \\\"*.json\\\" | wc -l\"}\n[tool] exit=0 duration=10ms\n[tool] $ {\"command\": \"cat releases/README.md; echo \\\"======\\\"; for f in $(find releases -name \\\"*.json\\\" | sort); do echo \\\"### $f\\\"; cat \\\"$f\\\"; echo; done\"}\n[tool] exit=0 duration=20ms\n[tool] $ {\"command\": \"cd \\\"$PWD\\\" && cat > /tmp/solve.py <<'PY'\\nimport json, glob, os\\nfrom concurrent.futures import ThreadPoolExecutor\\n\\nfiles = sorted(glob.glob(\\\"r\u2026\n[tool] exit=0 duration=85ms\n[tool] $ {\"command\": \"cat SUMMARY.json; echo \\\"=== validation ===\\\"; python3 - <<'PY'\\nimport json\\ns=json.load(open(\\\"SUMMARY.json\\\"))\\nassert list(s.keys())==[\\\"compon\u2026\n[tool] exit=0 duration=32ms\n",
+  "check_stdout": "",
+  "check_stderr": ""
+}

@@ -1,0 +1,38 @@
+{
+  "task": "exp_todo_lines",
+  "system": "onesh",
+  "trial": 0,
+  "metrics": {
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_sec": 6.978,
+    "requests": 4,
+    "prompt_tokens_total": 2582,
+    "miss_input_tokens": 1046,
+    "cache_hit_tokens": 1536,
+    "output_tokens": 361,
+    "cost_usd": 0.00037811,
+    "cache_reported": true,
+    "usage_reported": true,
+    "tool_calls": 3,
+    "used_agent_cli": false,
+    "used_instructions_cli": false,
+    "goal_status": null,
+    "judge_error": null,
+    "final_answer": "Done. `todos.txt` contains the four... precisely three TODO lines:\n\n```\nsrc/a.py:1\nsrc/a.py:3\nsrc/b.py:3\n```\n\nVerified: src/a.py line 1 (`# TODO: validate input`), line 3 (`# TODO: handle empty`), src/b.py line 3 (`# TODO: add tests`). The `FIXME` on src/b.py:1 was ignored. Sorted by path, then line number.",
+    "cache_hit_rate": 0.5948876839659178,
+    "args": [
+      "/home/s0u7a/projects/onesh/target/release/onesh",
+      "-C",
+      "/tmp/onesh-eval-exp_todo_lines-onesh-0-buvzo7lf/ws",
+      "-p",
+      "Find every line containing the marker TODO in src/a.py and src/b.py (ignore FIXME). Write one `<relative-path>:<line-number>` per line to todos.txt, sorted by path then line number.",
+      "--json"
+    ]
+  },
+  "stdout": "{\n  \"final_answer\": \"Done. `todos.txt` contains the four... precisely three TODO lines:\\n\\n```\\nsrc/a.py:1\\nsrc/a.py:3\\nsrc/b.py:3\\n```\\n\\nVerified: src/a.py line 1 (`# TODO: validate input`), line 3 (`# TODO: handle empty`), src/b.py line 3 (`# TODO: add tests`). The `FIXME` on src/b.py:1 was ignored. Sorted by path, then line number.\",\n  \"model\": \"opencode-go/deepseek-v4.1-flash\",\n  \"session_id\": \"20261228-120434-0943fc58\",\n  \"stats\": {\n    \"cache_hit_tokens\": 1536,\n    \"cache_miss_tokens\": 1046,\n    \"compactions\": 0,\n    \"estimated_cost_usd\": 0.000378108,\n    \"input_tokens\": 2582,\n    \"last_duration_ms\": 1505,\n    \"last_gen_tps\": 68.43853820598007,\n    \"last_input_tokens\": 858,\n    \"last_output_tokens\": 103,\n    \"output_tokens\": 361,\n    \"requests\": 4,\n    \"usage_missing_responses\": 0\n  }\n}\n",
+  "stderr": "[tool] $ {\"command\": \"ls && grep -n TODO src/a.py src/b.py 2>/dev/null | head -50\"}\n[tool] exit=0 duration=10ms\n[tool] $ {\"command\": \"cat -n src/a.py; echo ---; cat -n src/b.py\"}\n[tool] exit=0 duration=3ms\n[tool] $ {\"command\": \"printf 'src/a.py:1\\\\nsrc/a.py:3\\\\nsrc/b.py:3\\\\n' > todos.txt && cat todos.txt\"}\n[tool] exit=0 duration=1ms\n",
+  "check_exit": 0,
+  "check_stdout": "",
+  "check_stderr": ""
+}

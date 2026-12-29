@@ -1,0 +1,29 @@
+{
+  "metrics": {
+    "task": "poly_bowling",
+    "slug": "bowling",
+    "category": "polyglot_python",
+    "system": "onesh",
+    "trial": 2,
+    "success": true,
+    "check_exit": 0,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_sec": 15.689,
+    "requests": 3,
+    "tool_calls": 2,
+    "usage_reported": true,
+    "cache_reported": true,
+    "prompt_tokens_total": 13534,
+    "miss_input_tokens": 5086,
+    "cache_hit_tokens": 8448,
+    "output_tokens": 2399,
+    "cost_usd": 0.00222764,
+    "final_answer_preview": "Implemented `BowlingGame` in `bowling.py` with:\n\n- `roll(pins)`: validates roll bounds (0\u201310), prevents rolls after the game ends, rejects frames totaling more than 10 pins, and handles 10th-frame spare/strike fill-ball rules.\n- `score()`: raises when the game is incomplete, otherwise computes the total including strike/spare bonuses.\n\nAll 31 tests pass."
+  },
+  "stdout": "{\n  \"final_answer\": \"Implemented `BowlingGame` in `bowling.py` with:\\n\\n- `roll(pins)`: validates roll bounds (0\u201310), prevents rolls after the game ends, rejects frames totaling more than 10 pins, and handles 10th-frame spare/strike fill-ball rules.\\n- `score()`: raises when the game is incomplete, otherwise computes the total including strike/spare bonuses.\\n\\nAll 31 tests pass.\",\n  \"model\": \"opencode-go/deepseek-v4.1-flash\",\n  \"session_id\": \"20261228-143539-b9338dc9\",\n  \"stats\": {\n    \"cache_hit_tokens\": 8448,\n    \"cache_miss_tokens\": 5086,\n    \"compactions\": 0,\n    \"estimated_cost_usd\": 0.002227644,\n    \"input_tokens\": 13534,\n    \"last_duration_ms\": 1702,\n    \"last_gen_tps\": 51.70387779083431,\n    \"last_input_tokens\": 7298,\n    \"last_output_tokens\": 88,\n    \"output_tokens\": 2399,\n    \"requests\": 3,\n    \"usage_missing_responses\": 0\n  }\n}\n",
+  "stderr": "[tool] $ {\"command\": \"ls -la && cat bowling.py && cat bowling_test.py\"}\n[tool] exit=0 duration=6ms\n[tool] $ {\"command\": \"cat > bowling.py <<'EOF'\\nclass BowlingGame:\\n    \\\"\\\"\\\"Keep track of the score of a game of bowling.\\\"\\\"\\\"\\n\\n    def __init__(self):\\n        sel\u2026\n[tool] exit=0 duration=58ms\n",
+  "check_stdout": "",
+  "check_stderr": "...............................\n----------------------------------------------------------------------\nRan 31 tests in 0.001s\n\nOK\n",
+  "session_log_path": "eval/results/oss_polyglot_ab_improved_logs/poly_bowling.onesh.t2.session.jsonl"
+}

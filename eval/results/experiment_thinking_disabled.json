@@ -1,0 +1,371 @@
+{
+  "suite": "hard",
+  "variant": "inject={\"thinking\": {\"type\": \"disabled\"}}",
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "inject": {
+    "thinking": {
+      "type": "disabled"
+    }
+  },
+  "runs": 12,
+  "successes": 11,
+  "requests": 92,
+  "prompt_tokens_total": 394711,
+  "miss_input_tokens": 72151,
+  "cache_hit_tokens": 322560,
+  "output_tokens": 34861,
+  "cost_usd": 0.03270691,
+  "elapsed_total_sec": 571.493,
+  "proxy_requests": 92,
+  "proxy_errors": 0,
+  "results": [
+    {
+      "task": "hard_trace_chain",
+      "category": "exploration",
+      "inject": {
+        "thinking": {
+          "type": "disabled"
+        }
+      },
+      "success": true,
+      "check_exit": 0,
+      "exit_code": 0,
+      "elapsed_sec": 11.036,
+      "timed_out": false,
+      "requests": 5,
+      "prompt_tokens_total": 5568,
+      "miss_input_tokens": 1856,
+      "cache_hit_tokens": 3712,
+      "output_tokens": 564,
+      "cost_usd": 0.00062794,
+      "cache_reported": true,
+      "usage_reported": true,
+      "tool_calls": 4,
+      "used_agent_cli": false,
+      "used_instructions_cli": true,
+      "goal_status": null,
+      "judge_error": null,
+      "final_answer": "**Trace:** `run_pipeline` loads `cfg/pipeline.json` \u2192 steps `[\"add3\",\"double\",\"mix\"]`; `parse_int(\"0x10\")` sees the `0x` prefix (in `core/parse.py`) \u2192 16; then `add3` \u2192 19, `double` \u2192 38, `mix` (even, so `x//2`) \u2192 19.\n\n`result.json` written: `{\"value\": 19, \"hex_decoder\": \"core.parse.parse_int\"}` \u2014 verified by executing the pipeline and re-parsing the JSON.",
+      "cache_hit_rate": 0.6666666666666666
+    },
+    {
+      "task": "hard_search_many_files",
+      "category": "exploration",
+      "inject": {
+        "thinking": {
+          "type": "disabled"
+        }
+      },
+      "success": true,
+      "check_exit": 0,
+      "exit_code": 0,
+      "elapsed_sec": 13.614,
+      "timed_out": false,
+      "requests": 6,
+      "prompt_tokens_total": 7439,
+      "miss_input_tokens": 1935,
+      "cache_hit_tokens": 5504,
+      "output_tokens": 713,
+      "cost_usd": 0.00073456,
+      "cache_reported": true,
+      "usage_reported": true,
+      "tool_calls": 6,
+      "used_agent_cli": false,
+      "used_instructions_cli": true,
+      "goal_status": null,
+      "judge_error": null,
+      "final_answer": "Repository inspected and `find.json` written at the repo root.\n\nFindings:\n- `QuotaLimiter` is defined in two places: `pkg/limits/quota.py` (`limit = 7`) and `pkg/limits/other.py` (`limit = 5`). The one matching `limit = 7` is **`pkg/limits/quota.py`**.\n- The `TODO(X-42)` is in **`pkg/workers/job.py`** (line 2: `# TODO(X-42): add retry backoff`).\n\n`find.json`:\n```json\n{\n  \"class_file\": \"pkg/limits/quota.py\",\n  \"limit\": 7,\n  \"ticket_file\": \"pkg/workers/job.py\"\n}\n```\n\nVerified the file parses as valid JSON with the expected types (`limit` is an integer).",
+      "cache_hit_rate": 0.7398843930635838
+    },
+    {
+      "task": "hard_refactor_signature",
+      "category": "multi_file_edit",
+      "inject": {
+        "thinking": {
+          "type": "disabled"
+        }
+      },
+      "success": true,
+      "check_exit": 0,
+      "exit_code": 0,
+      "elapsed_sec": 9.566,
+      "timed_out": false,
+      "requests": 4,
+      "prompt_tokens_total": 5096,
+      "miss_input_tokens": 2024,
+      "cache_hit_tokens": 3072,
+      "output_tokens": 1073,
+      "cost_usd": 0.00095662,
+      "cache_reported": true,
+      "usage_reported": true,
+      "tool_calls": 3,
+      "used_agent_cli": false,
+      "used_instructions_cli": true,
+      "goal_status": null,
+      "judge_error": null,
+      "final_answer": "Done. Refactor summary:\n\n- **`pkg/math_ops.py`**: `compute` is replaced by `scale_values(values, scale=1, include_zero=True)`; no alias remains. With `include_zero=False`, `v == 0` entries are filtered out before scaling; the default path is unchanged (`[v * scale for v in values]`).\n- **`pkg/formatting.py`**: `render(values, scale=1, include_zero=True)` forwards `include_zero` to `scale_values`.\n- **`pkg/report.py`**: `summary(values, include_zero=True)` passes it to both `scale_values` (for the total) and `render` (for the items).\n- **`app.py`**: unchanged behavior (`summary([1, 2, 3])`), default path still identical.\n- **`tests/test_report.py`**: switched to `scale_values`, added tests for `include_zero=False` at all three layers, and an assertion that `compute` no longer exists.\n\nVerification: `python3 -m unittest discover -v` \u2192 8 tests, OK; `python3 app.py` \u2192 `total=6;items=1,2,3`. `grep compute` confirms no remaining references to the old name other than the removal test.",
+      "cache_hit_rate": 0.6028257456828885
+    },
+    {
+      "task": "hard_duration_spec",
+      "category": "spec_implementation",
+      "inject": {
+        "thinking": {
+          "type": "disabled"
+        }
+      },
+      "success": false,
+      "check_exit": 0,
+      "exit_code": 124,
+      "elapsed_sec": 300.006,
+      "timed_out": true,
+      "requests": 22,
+      "prompt_tokens_total": 222208,
+      "miss_input_tokens": 20480,
+      "cache_hit_tokens": 201728,
+      "output_tokens": 11400,
+      "cost_usd": 0.01051718,
+      "cache_reported": true,
+      "usage_reported": true,
+      "tool_calls": 22,
+      "used_agent_cli": false,
+      "used_instructions_cli": false,
+      "goal_status": null,
+      "judge_error": null,
+      "final_answer": null,
+      "cache_hit_rate": 0.9078341013824884
+    },
+    {
+      "task": "hard_interval_merge",
+      "category": "spec_implementation",
+      "inject": {
+        "thinking": {
+          "type": "disabled"
+        }
+      },
+      "success": true,
+      "check_exit": 0,
+      "exit_code": 0,
+      "elapsed_sec": 41.109,
+      "timed_out": false,
+      "requests": 12,
+      "prompt_tokens_total": 37186,
+      "miss_input_tokens": 8258,
+      "cache_hit_tokens": 28928,
+      "output_tokens": 4866,
+      "cost_usd": 0.00424508,
+      "cache_reported": true,
+      "usage_reported": true,
+      "tool_calls": 11,
+      "used_agent_cli": false,
+      "used_instructions_cli": false,
+      "goal_status": null,
+      "judge_error": null,
+      "final_answer": "Implemented `merge_intervals` in `intervals.py`. Both provided tests pass, plus 55 edge-case checks and 20,000 randomized differential trials.\n\n## Implementation\n\nThe function works in three stages:\n\n1. **Validate & normalize** (eager, before merging): iterate the input once with `enumerate`, checking each item is a `list`/`tuple` of length 2, then each bound is `int`. `isinstance(v, bool)` is checked *first* because `bool` is an `int` subclass \u2014 so `True`/`False` would otherwise slip through as `1`/`0`. Errors raise `TypeError` with a message naming the offending index/bound. Valid items become fresh `(start, end)` int tuples.\n2. **Drop degenerate intervals**: keep only `start < end`, which also handles `start > end`.\n3. **Sort & sweep**: sort by `(start, end)`, then a single pass extends the last merged interval when `next_start <= current_end` (that `<=` is what makes *adjacent* half-open intervals merge), otherwise appends.\n\nNotes on the stated constraints:\n- **No input mutation**: the input is only iterated; results are built from newly-created tuples in a fresh list. The original nested lists are never sorted in place or modified.\n- **Generators/iterators accepted**: the only operation on `intervals` is iteration \u2014 no `len()`, indexing, or re-iteration.\n- Result is always a sorted `list` of `(start, end)` tuples, so lists-in \u2192 tuples-out.\n- Complexity is O(n log n) from the sort; the sweep is linear.\n\n## Verification\n\n- `python3 -m unittest test_intervals -v` \u2192 **OK**, both `test_basic` and `test_ignore_empty`.\n- **55 edge-case checks** (all passed), covering:\n  - empty list/tuple/generator, all-degenerate input, `start > end`;\n  - adjacency (`(1,3),(3,5)` \u2192 `(1,5)`) vs. a genuine 1-unit gap (`(1,3),(4,5)` stays separate), adjacency chains, an empty interval sitting between two touching ones;\n  - containment/nesting, duplicate intervals, unsorted input \u2192 sorted output;\n  - list-of-lists input, output element types (`tuple`) and container type (`list`);\n  - **non-mutation** asserted on both values and object identities;\n  - generator, iterator, and `map`-object inputs; negative bounds, zero-spanning, and 10\u00b3\u2070-scale ints; an `int` *subclass* (not `bool`) accepted;\n  - **`TypeError`** for: `bool` in either position (including inside a degenerate interval), `float`, `str`, `None`, 1- and 3-tuples, dict/set/range items, bare ints, length-2 strings, `None`/int non-iterables \u2014 with bad items placed first *and* last to confirm validation doesn't short-circuit after an early result.\n  - final invariants: no degenerate interval returned, output strictly separated (`out[i][1] < out[i+1][0]`).\n- **20,000-trial differential fuzz** against an independently written reference, mixing `tuple`/`list` items and negative coordinates. Every trial matched on exact output *and* on the union of covered integers, plus sortedness/strict-separation/type invariants.\n\nOne note on process: my first edge-case run failed on a `generator input` assertion \u2014 that turned out to be a wrong *expectation* on my part (steps of 2 make every consecutive pair adjacent, so five pairs collapse to `[(0,10)]`), not a bug in the implementation. I corrected the expectation and added a genuinely disjoint generator case alongside it.\n\nNo project rule files (`AGENTS.md`, `README`, lint/type configs) exist in the workspace, so there were no local conventions to follow; the code is stdlib-only and PEP 8-style. The only side effect in the workspace is a `__pycache__` directory from running the tests.",
+      "cache_hit_rate": 0.7779271768945302
+    },
+    {
+      "task": "hard_lru_bug",
+      "category": "bug_fix",
+      "inject": {
+        "thinking": {
+          "type": "disabled"
+        }
+      },
+      "success": true,
+      "check_exit": 0,
+      "exit_code": 0,
+      "elapsed_sec": 15.333,
+      "timed_out": false,
+      "requests": 7,
+      "prompt_tokens_total": 8812,
+      "miss_input_tokens": 2668,
+      "cache_hit_tokens": 6144,
+      "output_tokens": 1032,
+      "cost_usd": 0.00103783,
+      "cache_reported": true,
+      "usage_reported": true,
+      "tool_calls": 6,
+      "used_agent_cli": false,
+      "used_instructions_cli": false,
+      "goal_status": null,
+      "judge_error": null,
+      "final_answer": "Both bugs fixed in `lru.py` (tests untouched, API unchanged).\n\n**Bugs found in the original:**\n1. **`put` on an existing key didn't promote it.** It overwrote the value but left the `OrderedDict` ordering stale, so a key that was just updated could still be evicted as if it were the least recently used one.\n2. **No capacity validation / capacity-0 handling.** `LRUCache(-1)` was accepted (and would go on to evict from an empty dict), and `capacity == 0` stored a key instead of storing nothing.\n\n**Changes:**\n- `__init__` raises `ValueError` when `capacity < 0`.\n- `put` returns immediately when `capacity == 0`, and calls `move_to_end(key)` in the update branch so writes count as a use.\n\n**Verified:**\n- `python test_lru.py` and `python -m unittest -v test_lru` \u2014 both tests pass.\n- Spot checks: `LRUCache(2)` with `put(1,1); put(2,2); put(1,10); put(3,3)` \u2192 `get(2) == -1`, `get(1) == 10`, `get(3) == 3`; `LRUCache(0).get(any)` \u2192 `-1`; `LRUCache(-1)` \u2192 `ValueError`.",
+      "cache_hit_rate": 0.6972310485701316
+    },
+    {
+      "task": "hard_query_bug",
+      "category": "bug_fix",
+      "inject": {
+        "thinking": {
+          "type": "disabled"
+        }
+      },
+      "success": true,
+      "check_exit": 0,
+      "exit_code": 0,
+      "elapsed_sec": 10.01,
+      "timed_out": false,
+      "requests": 3,
+      "prompt_tokens_total": 2555,
+      "miss_input_tokens": 1787,
+      "cache_hit_tokens": 768,
+      "output_tokens": 517,
+      "cost_usd": 0.00058055,
+      "cache_reported": true,
+      "usage_reported": true,
+      "tool_calls": 2,
+      "used_agent_cli": false,
+      "used_instructions_cli": false,
+      "goal_status": null,
+      "judge_error": null,
+      "final_answer": "`query.py` fixed; tests pass (3/3) and the test file is untouched.\n\nChanges:\n- **`+` decoding**: switched from `unquote` to `unquote_plus` (application/x-www-form-urlencoded semantics, `%XX` UTF-8 handling identical) for both keys and values.\n- **First `=` only**: `part.split('=')` \u2192 `part.partition('=')`, so `k=v=1` yields `('k', 'v=1')` instead of raising `ValueError` for extra `=`.\n- **Segment without `=`**: `partition` returns an empty value, so `a` yields `('a', '')`.\n- **Empty input**: returns `[]` early (`''` and `'?'` both handled).\n\nAlso verified manually: order and duplicate keys preserved (`a&b=2&a=3` \u2192 `[('a',''),('b','2'),('a','3')]`), empty segments skipped (`&&`), `%E2%9C%93` \u2192 `\u2713`, `a+b` \u2192 `a b`, and `=w` \u2192 `('', 'w')`.",
+      "cache_hit_rate": 0.300587084148728
+    },
+    {
+      "task": "hard_shell_checks",
+      "category": "bug_fix",
+      "inject": {
+        "thinking": {
+          "type": "disabled"
+        }
+      },
+      "success": true,
+      "check_exit": 0,
+      "exit_code": 0,
+      "elapsed_sec": 32.298,
+      "timed_out": false,
+      "requests": 6,
+      "prompt_tokens_total": 9393,
+      "miss_input_tokens": 2865,
+      "cache_hit_tokens": 6528,
+      "output_tokens": 1501,
+      "cost_usd": 0.00134993,
+      "cache_reported": true,
+      "usage_reported": true,
+      "tool_calls": 5,
+      "used_agent_cli": false,
+      "used_instructions_cli": false,
+      "goal_status": null,
+      "judge_error": null,
+      "final_answer": "Fixed `scripts/run_checks.sh` (the test file is untouched).\n\nWhat changed:\n- **Argument count**: checks `$# -ne 2` \u2192 prints `usage: run_checks.sh <dir> <outfile>` to stderr and exits 2 (previously it fell through with `set -u` on missing args and only checked for empty strings).\n- **Discovery/sorting**: walks the tree in Python (`os.walk`), keeps every regular file whose name ends in `.py` (no other exclusions), converts to a relative POSIX path (`/` separators), and sorts by that relative path \u2014 as the spec requires (the old `find | while read` was unsorted, unquoted, and broke on spaces).\n- **Syntax check without side effects**: `compile(source, filename, \"exec\")` on the raw bytes; no imports, so no `.pyc`/`__pycache__` is ever created (verified).\n- **Output**: truncates the outfile up front, then writes `OK <relpath>` / `FAIL <relpath>` lines (UTF-8, `\\n`), quoted-free since Python handles the writing.\n- **Exit code**: 0 when all files compile (including zero files), 1 otherwise. Previously it always exited 0 and appended to a stale outfile.\n\nVerified:\n- `bash tests/test_checks.sh` \u2192 OK.\n- Mixed tree with spaces in directory/file names and nested dirs: sorted correctly, `FAIL a b/c d/bad.py`, `OK a b/good name.py`, `OK z/ok.py`, exit 1; non-`.py` file ignored.\n- No `__pycache__`/`*.pyc` anywhere under the source tree.\n- Empty directory \u2192 exit 0, empty outfile; all-good directory \u2192 exit 0; 1 and 3 arguments \u2192 usage on stderr, exit 2; pre-existing outfile is overwritten.",
+      "cache_hit_rate": 0.6949856275950176
+    },
+    {
+      "task": "hard_parallel_five_bugs",
+      "category": "parallel",
+      "inject": {
+        "thinking": {
+          "type": "disabled"
+        }
+      },
+      "success": true,
+      "check_exit": 0,
+      "exit_code": 0,
+      "elapsed_sec": 27.645,
+      "timed_out": false,
+      "requests": 8,
+      "prompt_tokens_total": 34002,
+      "miss_input_tokens": 6098,
+      "cache_hit_tokens": 27904,
+      "output_tokens": 3342,
+      "cost_usd": 0.00300361,
+      "cache_reported": true,
+      "usage_reported": true,
+      "tool_calls": 11,
+      "used_agent_cli": true,
+      "used_instructions_cli": true,
+      "goal_status": null,
+      "judge_error": null,
+      "final_answer": "All five modules are fixed and all 11 unit tests pass. Test files were left untouched (only the five implementation files were edited; `__pycache__` artifacts cleaned up).\n\n## Bugs found and fixes\n\n| Module | Bug | Fix |\n|---|---|---|\n| **m1_merge** `merge_ranges` | Overlap test used `s < out[-1][1]`, so *touching* ranges like `(1,2),(2,3)` were not merged (`test_adjacent` failed) | Use `s <= out[-1][1]` so adjacent ranges merge; also defensively normalize reversed ranges (kept tuples, sorted output) |\n| **m2_slugify** `slugify` | Substitution left leading/trailing hyphens: `' Hello, World! '` \u2192 `'hello-world-'`, `'--A  B--'` \u2192 `'-a-b-'` | Strip hyphens after substitution: `re.sub(...).strip('-')`; punctuation-only input \u2192 `''` |\n| **m3_chunk** `chunked` | Range was `range(0, len - size + 1, size)`, dropping the trailing partial chunk (`[5]` lost) | Use `range(0, len(items), size)` so the remainder is emitted; `list(items)` for any sequence, `size <= 0` still raises `ValueError` |\n| **m4_topcounts** `top_counts` | Sorted only by count desc, so equal counts came out in insertion order \u2192 `[('b',2),('a',2)]` instead of word-ascending tie-break | Sort key `(-count, word)` (deterministic count-desc, word-asc); `n <= 0` \u2192 `[]` |\n| **m5_balanced** `is_balanced` | Closing bracket just popped the stack without checking the match, so `'([)]'` was accepted | Pop and compare against the expected opener (`pairs[ch]`); return `False` on empty stack or mismatch; end state `not stack` catches unclosed |\n\n## Verification\n\n- `python3 -m unittest` in each module dir: m1 2/2 OK, m2 2/2 OK, m3 2/2 OK, m4 2/2 OK, m5 3/3 OK.\n- Ran a separate throwaway edge-case script (deleted afterward) covering 37 cases, all passing: empty inputs (`merge_ranges([])`, `chunked([])`, `top_counts([], \u2026)`, `slugify('')`, `is_balanced('')`), ties (`('a',2),('b',2)`; all-equal counts alphabetical), punctuation (`'--A  B--'`, all-punctuation \u2192 `''`), chunk sizes larger than the input / size 1 / `size<=0` raising, and bracket cases (`')('`, `') ]'`, `'({}'`, `'{[(])}'`, non-bracket text ignored).\n\nNote: no child-agent tooling was available in this environment (`which` found no agent CLI), so I applied the five independent fixes directly rather than delegating.",
+      "cache_hit_rate": 0.8206576083759779
+    },
+    {
+      "task": "hard_research_synthesis",
+      "category": "parallel",
+      "inject": {
+        "thinking": {
+          "type": "disabled"
+        }
+      },
+      "success": true,
+      "check_exit": 0,
+      "exit_code": 0,
+      "elapsed_sec": 25.942,
+      "timed_out": false,
+      "requests": 5,
+      "prompt_tokens_total": 12105,
+      "miss_input_tokens": 4297,
+      "cache_hit_tokens": 7808,
+      "output_tokens": 1802,
+      "cost_usd": 0.00174917,
+      "cache_reported": true,
+      "usage_reported": true,
+      "tool_calls": 5,
+      "used_agent_cli": false,
+      "used_instructions_cli": false,
+      "goal_status": null,
+      "judge_error": null,
+      "final_answer": "Done. `SUMMARY.json` is written at the workspace root.\n\n**Method**\n- Enumerated all 20 JSON files under `releases/` (6 components \u00d7 3\u20134 releases each); all parsed successfully \u2014 no unreadable/malformed files.\n- Probed files in parallel (`ThreadPoolExecutor`), then per component kept only stable releases, filtering on **both** the explicit `channel` field and a version/filename sanity check for `beta`/`rc`/`preview`/`alpha`/`dev`/`snapshot` tags, so a mislabeled pre-release couldn't slip through. Winner = max by `released` (ISO dates, so lexicographic = chronological).\n\n**Selections** (pre-releases correctly ignored, despite some being newer *and* higher-download):\n\n| component | selected | released | skipped newer pre-release |\n|---|---|---|---|\n| api | 1.1.0 (150) | 2025-06-01 | 2.0.0-beta.1 (500) |\n| cli | 4.0.0 (400) | 2025-08-01 | 4.1.0-beta.1 (999) |\n| mobile | 2.1.0 (210) | 2025-08-15 | 2.2.0-preview.1 (800) |\n| sdk | 1.2.0 (120) | 2025-04-01 | 1.3.0-beta.1 (600) |\n| web | 3.0.0 (200) | 2025-03-01 | 3.1.0-rc.1 (300) |\n| worker | 0.5.0 (90) | 2025-05-01 | 0.6.0-beta.1 (120) |\n\n**`total_downloads`: 1170** (150+400+210+120+200+90)\n\n**Verified**\n- Schema assertions: exactly the two top-level keys in order (`components`, `total_downloads`), each component value has exactly `version` (str) and `downloads` (int), total is an `int` equal to the sum of the selected downloads, and all 6 components present.\n- Independent cross-check: recomputed the whole answer with a separate `jq` pipeline (`group_by` / `max_by(.released)`); `diff` against the Python output found no differences.\n\nNote: `releases/README.md` (\"Choose newest stable release per component; ignore beta/rc/preview\") matched the task's intent, so no interpretation conflict. Earlier releases with fewer downloads (e.g. cli 3.9.0, web 2.9.0) were excluded by date, not by downloads.",
+      "cache_hit_rate": 0.6450227178851714
+    },
+    {
+      "task": "hard_goal_taskstore",
+      "category": "long_goal",
+      "inject": {
+        "thinking": {
+          "type": "disabled"
+        }
+      },
+      "success": true,
+      "check_exit": 0,
+      "exit_code": 0,
+      "elapsed_sec": 63.516,
+      "timed_out": false,
+      "requests": 8,
+      "prompt_tokens_total": 38973,
+      "miss_input_tokens": 14013,
+      "cache_hit_tokens": 24960,
+      "output_tokens": 6591,
+      "cost_usd": 0.00613143,
+      "cache_reported": true,
+      "usage_reported": true,
+      "tool_calls": 6,
+      "used_agent_cli": false,
+      "used_instructions_cli": true,
+      "goal_status": "met",
+      "judge_error": null,
+      "final_answer": "Done. The `taskstore` package, CLI and tests are in place and verified.\n\n## Files\n- `taskstore/__init__.py` \u2014 exports `TaskStore` (`__all__ = [\"TaskStore\"]`).\n- `taskstore/store.py` \u2014 defines `TaskStore`.\n- `tasks.py` \u2014 CLI (executable, `argparse`-based).\n- `tests/test_store.py` \u2014 10 unittest methods (8 store + 3 CLI checks merged into fewer methods as listed below: 7 store, 3 CLI).\n- `README.md` \u2014 usage for library and CLI.\n- `.gitignore` \u2014 ignores `__pycache__/`, `*.pyc`, `tasks.json`.\n\n## Implementation notes\n- **JSON format**: `{\"version\": 1, \"next_id\": N, \"tasks\": [{\"id\",\"title\",\"done\"}, ...]}`. `next_id` is persisted, and on load it's set to `max(next_id, max_id + 1, 1)` so ids are strictly increasing and never reused \u2014 even after removing the highest id and reloading.\n- **Lazy file creation**: `__init__` only reads if the file exists (no creation); `list()` never writes. `_save()` does `mkdir(parents=True, exist_ok=True)` and writes atomically via `tempfile.mkstemp` + `os.replace` in the target directory.\n- **`add`**: rejects non-`str` (incl. `None`, ints, `bool` via non-str check), and `not title.strip()` with `ValueError`; title is stored verbatim (not stripped) after validation.\n- **`list`**: returns `[deepcopy(task) for id in sorted]`, so mutating dicts/entries doesn't affect the store.\n- **`done`/`remove`**: raise `KeyError(task_id)` for missing ids; `done` is idempotent (still persists). Ids are coerced to int (bool rejected).\n- **CLI**: `TASKSTORE_FILE` env var or default `tasks.json`; `add` joins title words and prints the id; `list` prints compact JSON array; `done`/`remove` take a positive-int id; bad/missing id, unknown command, empty `add`, `ValueError`/`KeyError`/`OSError` all exit nonzero with a message on stderr (argparse errors \u2192 exit 2, runtime errors \u2192 exit 1).\n\n## Verification\n- `python3 -m unittest discover -s tests` \u2192 **Ran 10 tests, OK** (tests cover: no-file-until-mutation, add/list + defensive copies, bad titles, persistence/done idempotence across instances, nested parent-dir creation, remove + never-reuse across reload, missing-id `KeyError`s, CLI round trip, CLI error cases, default `tasks.json`).\n- Manual CLI sanity in a temp dir: `list` before any write printed `[]` and created no file; `add \"  spaced  title  \"` \u2192 `1`; whitespace-only `add` \u2192 rc 1 + stderr; ids 1,2,3 then `done 2`, `remove 3`, `add four` \u2192 `4`; `list` shows the expected JSON; `done 1x`, `remove 0`, `frobnicate` \u2192 rc 2 with stderr usage; default `tasks.json` created when env var unset.\n- Manual API sanity script: defensive-copy mutation, id monotonicity across instances, `KeyError`/`ValueError` on missing ids and bad titles (including `True`), all passed.",
+      "cache_hit_rate": 0.6404433838811485
+    },
+    {
+      "task": "hard_goal_project_fix",
+      "category": "long_goal",
+      "inject": {
+        "thinking": {
+          "type": "disabled"
+        }
+      },
+      "success": true,
+      "check_exit": 0,
+      "exit_code": 0,
+      "elapsed_sec": 21.418,
+      "timed_out": false,
+      "requests": 6,
+      "prompt_tokens_total": 11374,
+      "miss_input_tokens": 5870,
+      "cache_hit_tokens": 5504,
+      "output_tokens": 1460,
+      "cost_usd": 0.00177301,
+      "cache_reported": true,
+      "usage_reported": true,
+      "tool_calls": 4,
+      "used_agent_cli": false,
+      "used_instructions_cli": false,
+      "goal_status": "met",
+      "judge_error": null,
+      "final_answer": "Fixed the bugs in all three modules; tests are untouched.\n\nChanges:\n- `inventory.py`: `add` rejects `qty <= 0`; `remove` rejects `qty <= 0` and insufficient/unknown stock before mutating, so failed removals leave stock unchanged and stock never goes negative; `count` already returned 0 for unknown SKUs.\n- `pricing.py`: `apply_discount` now validates `0 <= percent <= 100` and returns `price * (100 - percent) / 100` rounded to 2 decimals (previously returned the discounted portion instead of the reduced price).\n- `orders.py`: `place_order` validates `qty > 0` and the discount before calling `inv.remove`, so validation failures leave inventory untouched; returns the discounted total.\n\nVerified:\n- Existing suite: `python -m unittest discover -v` \u2192 4 tests OK.\n- Extra checks in `/tmp/verify_extra.py` (outside the repo): unknown SKU count/removal, zero/negative qty for add/remove, removal of exactly all stock, remove-too-much leaves stock unchanged, discount bounds (0, 100, out of range), and `place_order` failures (bad qty, bad discount, insufficient stock, unknown SKU) leaving inventory unchanged \u2014 all passed.",
+      "cache_hit_rate": 0.4839106734657992
+    }
+  ]
+}

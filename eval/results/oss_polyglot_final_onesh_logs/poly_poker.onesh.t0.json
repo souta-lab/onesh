@@ -1,0 +1,29 @@
+{
+  "metrics": {
+    "task": "poly_poker",
+    "slug": "poker",
+    "category": "polyglot_python",
+    "system": "onesh",
+    "trial": 0,
+    "success": true,
+    "check_exit": 0,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_sec": 12.216,
+    "requests": 3,
+    "tool_calls": 2,
+    "usage_reported": true,
+    "cache_reported": true,
+    "prompt_tokens_total": 9404,
+    "miss_input_tokens": 5820,
+    "cache_hit_tokens": 3584,
+    "output_tokens": 1260,
+    "cost_usd": 0.00163975,
+    "final_answer_preview": "Implemented `best_hands` in `poker.py`. It parses each hand into ranks/suits, computes a ranking tuple of `(category, tiebreakers)` covering straight flush through high card (including ace-low wheel straights and ace-high straights, flushing, pairs, trips, full houses, quads, and kicker ordering), then returns all hands sharing the maximum score so ties yield multiple winners.\n\nAll 37 tests pass via `python3 -m unittest discover -s . -p '*_test.py'`. Tests were left unmodified."
+  },
+  "stdout": "{\n  \"final_answer\": \"Implemented `best_hands` in `poker.py`. It parses each hand into ranks/suits, computes a ranking tuple of `(category, tiebreakers)` covering straight flush through high card (including ace-low wheel straights and ace-high straights, flushing, pairs, trips, full houses, quads, and kicker ordering), then returns all hands sharing the maximum score so ties yield multiple winners.\\n\\nAll 37 tests pass via `python3 -m unittest discover -s . -p '*_test.py'`. Tests were left unmodified.\",\n  \"model\": \"opencode-go/deepseek-v4.1-flash\",\n  \"session_id\": \"20261228-144848-04d7685c\",\n  \"stats\": {\n    \"cache_hit_tokens\": 3584,\n    \"cache_miss_tokens\": 5820,\n    \"compactions\": 0,\n    \"estimated_cost_usd\": 0.001639752,\n    \"input_tokens\": 9404,\n    \"last_duration_ms\": 2996,\n    \"last_gen_tps\": 39.0520694259012,\n    \"last_input_tokens\": 5032,\n    \"last_output_tokens\": 117,\n    \"output_tokens\": 1260,\n    \"requests\": 3,\n    \"usage_missing_responses\": 0\n  }\n}\n",
+  "stderr": "[tool] $ {\"command\": \"ls -la && cat poker.py && cat *_test.py\"}\n[tool] exit=0 duration=14ms\n[tool] $ {\"command\": \"cat > poker.py <<'EOF'\\nfrom collections import Counter\\n\\nRANK_VALUES = {\\n    **{str(n): n for n in range(2, 11)},\\n    \\\"J\\\": 11,\\n    \\\"Q\\\": 12\u2026\n[tool] exit=0 duration=60ms\n",
+  "check_stdout": "",
+  "check_stderr": ".....................................\n----------------------------------------------------------------------\nRan 37 tests in 0.001s\n\nOK\n",
+  "session_log_path": "eval/results/oss_polyglot_final_onesh_logs/poly_poker.onesh.t0.session.jsonl"
+}

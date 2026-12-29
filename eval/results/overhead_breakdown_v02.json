@@ -1,0 +1,23 @@
+{
+  "date_utc": "2026-12-28",
+  "provider": "opencode-go",
+  "endpoint": "https://opencode.ai/inference/go/openai/v1",
+  "model": "deepseek-v4.1-flash",
+  "method": "direct Chat Completions requests (stream=false), same trivial user prompt 'Reply OK'; provider-reported prompt_tokens",
+  "raw_measurements": {
+    "user_only": 32,
+    "old_system_only_delta_from_user": 63,
+    "new_system_only_delta_from_user": 99,
+    "old_system_plus_bash_tool_total": 385,
+    "new_system_plus_bash_tool_total": 445
+  },
+  "derivation": {
+    "note": "Provider tool-use framing token count is not separable per tool schema with this single-request probe; holding the previously measured 235-token framing constant (overhead_breakdown.json) gives the System+Bash estimate below.",
+    "old_system_plus_bash_estimate": 118,
+    "new_system_plus_bash_estimate": 178,
+    "target": 200,
+    "within_target": true,
+    "delta_vs_old_total_system_plus_tools": 60
+  },
+  "caveat": "new_system_plus_bash_estimate is derived using the prior provider framing constant; raw token counts above are directly measured."
+}

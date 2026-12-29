@@ -1,0 +1,30 @@
+{
+  "metrics": {
+    "task": "long-context-code-review-fix",
+    "category": "long-context",
+    "system": "onesh",
+    "trial": 0,
+    "success": true,
+    "check_exit": 0,
+    "exit_code": 0,
+    "timed_out": false,
+    "changed_files": true,
+    "elapsed_sec": 30.005,
+    "requests": 7,
+    "tool_calls": 6,
+    "usage_reported": true,
+    "cache_reported": true,
+    "prompt_tokens_total": 40529,
+    "miss_input_tokens": 10833,
+    "cache_hit_tokens": 29696,
+    "output_tokens": 3048,
+    "cost_usd": 0.00354284,
+    "final_answer_preview": "All 6 bugs in `/tmp/ptb-onesh-long-context-code-review-fix-os5noj7r/ws/task_scheduler.py` are fixed and `python3 test_scheduler.py` reports `ALL 6 BUGS FIXED - ALL CHECKS PASSED`.\n\nFixes applied:\n\n1. **Off-by-one (`get_task_by_index`)** \u2014 now indexes `self.execution_order[index - 1]` to convert the documented 1-based index to 0-based.\n2. **Wrong variable (`get_tasks_in_priority_range`)** \u2014 filters on `task.priority` instead of `task.duration` (priority filter, sorted by priority ascending).\n3. *",
+    "check_stdout_tail": "ALL 6 BUGS FIXED - ALL CHECKS PASSED\n  - Bug 1: Off-by-one in get_task_by_index fixed\n  - Bug 2: Wrong variable in get_tasks_in_priority_range fixed\n  - Bug 3: Wrong comparison in reschedule_task fixed\n  - Bug 4: Missing edge case in find_critical_path fixed\n  - Bug 5: Wrong accumulator in get_utilization_report fixed\n  - Bug 6: Wrong sort order in get_ready_tasks fixed\n  - Integration test passed\n",
+    "check_stderr_tail": ""
+  },
+  "stdout": "{\n  \"final_answer\": \"All 6 bugs in `/tmp/ptb-onesh-long-context-code-review-fix-os5noj7r/ws/task_scheduler.py` are fixed and `python3 test_scheduler.py` reports `ALL 6 BUGS FIXED - ALL CHECKS PASSED`.\\n\\nFixes applied:\\n\\n1. **Off-by-one (`get_task_by_index`)** \u2014 now indexes `self.execution_order[index - 1]` to convert the documented 1-based index to 0-based.\\n2. **Wrong variable (`get_tasks_in_priority_range`)** \u2014 filters on `task.priority` instead of `task.duration` (priority filter, sorted by priority ascending).\\n3. **Wrong comparison (`reschedule_task`)** \u2014 now returns `False` when `task.completed` is True (previously it returned `False` for *unfinished* tasks, blocking all valid reschedules).\\n4. **Missing edge case (`find_critical_path`)** \u2014 `get_chain_duration` now checks `task_name not in self.tasks` (and cycle membership) *before* dereferencing `self.tasks[task_name]`, so a dangling dependency like `'NONEXISTENT'` yields `(0, [])` instead of a `KeyError`. Also passes a copy of `visited` down each branch so the longest-chain computation isn't polluted across siblings.\\n5. **Wrong accumulator (`get_utilization_report`)** \u2014 accumulates `task.duration` rather than `task.priority` (30+20+10 = 60 min, 100.0% utilization).\\n6. **Wrong sort key (`get_ready_tasks`)** \u2014 `ready.sort(key=lambda t: t.priority)` so priority 1 (highest) runs first.\\n\\nExtra verification beyond the test suite: critical path returns `['P','Q','R']` with a dangling dep present, cycles don't recurse infinitely (`['B','A']`), dependent lookup returns `{'Q','S','R'}`, `reset()` fully clears state (including a clean utilization report), out-of-range indexes return `None`, and a task with an unsatisfiable dependency simply never gets scheduled (empty order, zeroed report) without crashing.\",\n  \"model\": \"opencode-go/deepseek-v4.1-flash\",\n  \"session_id\": \"20261229-034248-eb027a3c\",\n  \"stats\": {\n    \"cache_hit_tokens\": 29696,\n    \"cache_miss_tokens\": 10833,\n    \"compactions\": 0,\n    \"estimated_cost_usd\": 0.0035428379999999995,\n    \"input_tokens\": 40529,\n    \"last_duration_ms\": 6074,\n    \"last_gen_tps\": 87.42179782680277,\n    \"last_input_tokens\": 9856,\n    \"last_output_tokens\": 531,\n    \"output_tokens\": 3048,\n    \"requests\": 7,\n    \"usage_missing_responses\": 0\n  }\n}\n",
+  "stderr": "[tool] $ {\"command\": \"cd /tmp/ptb-onesh-long-context-code-review-fix-os5noj7r/ws && ls -la && wc -l *\"}\n[tool] exit=0 duration=13ms\n[tool] $ {\"command\": \"cd /tmp/ptb-onesh-long-context-code-review-fix-os5noj7r/ws && cat -n task_scheduler.py\"}\n[tool] exit=0 duration=4ms\n[tool] $ {\"command\": \"cd /tmp/ptb-onesh-long-context-code-review-fix-os5noj7r/ws && cat -n test_scheduler.py\"}\n[tool] exit=0 duration=1ms\n[tool] $ {\"command\": \"cd /tmp/ptb-onesh-long-context-code-review-fix-os5noj7r/ws && python3 - <<'EOF'\\nsrc = open('task_scheduler.py').read()\\n\\n# Bug 6: sort by priorit\u2026\n[tool] exit=0 duration=71ms\n[tool] $ {\"command\": \"cd /tmp/ptb-onesh-long-context-code-review-fix-os5noj7r/ws && grep -n \\\"BUG\\\" task_scheduler.py; python3 - <<'EOF'\\nfrom task_scheduler import Task\u2026\n[tool] exit=1 duration=51ms\n[tool] $ {\"command\": \"cd /tmp/ptb-onesh-long-context-code-review-fix-os5noj7r/ws && python3 - <<'EOF'\\nfrom task_scheduler import TaskScheduler\\ns = TaskScheduler()\\ns.a\u2026\n[tool] exit=0 duration=46ms\n",
+  "check_stdout": "ALL 6 BUGS FIXED - ALL CHECKS PASSED\n  - Bug 1: Off-by-one in get_task_by_index fixed\n  - Bug 2: Wrong variable in get_tasks_in_priority_range fixed\n  - Bug 3: Wrong comparison in reschedule_task fixed\n  - Bug 4: Missing edge case in find_critical_path fixed\n  - Bug 5: Wrong accumulator in get_utilization_report fixed\n  - Bug 6: Wrong sort order in get_ready_tasks fixed\n  - Integration test passed\n",
+  "check_stderr": ""
+}

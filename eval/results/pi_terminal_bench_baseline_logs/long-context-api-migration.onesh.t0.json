@@ -1,0 +1,30 @@
+{
+  "metrics": {
+    "task": "long-context-api-migration",
+    "category": "long-context",
+    "system": "onesh",
+    "trial": 0,
+    "success": true,
+    "check_exit": 0,
+    "exit_code": 0,
+    "timed_out": false,
+    "changed_files": true,
+    "elapsed_sec": 22.923,
+    "requests": 6,
+    "tool_calls": 6,
+    "usage_reported": true,
+    "cache_reported": true,
+    "prompt_tokens_total": 41050,
+    "miss_input_tokens": 9818,
+    "cache_hit_tokens": 31232,
+    "output_tokens": 3869,
+    "cost_usd": 0.0038878,
+    "final_answer_preview": "All 4 service files migrated and verified.\n\nWhat changed in each of `user_service.py`, `order_service.py`, `payment_service.py`, `notification_service.py`:\n- Imports switched to `from new_client import AsyncClient, ServiceError`; instantiation to `client = AsyncClient('http://api.example.com')`. No `old_client`/`SyncClient` references remain.\n- Every function converted to `async def`, and all 13 expected functions are present.\n- All client calls now `await client.async_get(...)` / `async_post(..",
+    "check_stdout_tail": "ALL CHECKS PASSED\n  - All 4 files migrated to async\n  - All imports updated to new_client\n  - All functions converted to async def\n  - All client calls use await + async methods\n  - Error handling uses ServiceError exceptions\n  - Return values are data dicts (not status wrappers)\n  - Runtime tests pass for all services\n",
+    "check_stderr_tail": ""
+  },
+  "stdout": "{\n  \"final_answer\": \"All 4 service files migrated and verified.\\n\\nWhat changed in each of `user_service.py`, `order_service.py`, `payment_service.py`, `notification_service.py`:\\n- Imports switched to `from new_client import AsyncClient, ServiceError`; instantiation to `client = AsyncClient('http://api.example.com')`. No `old_client`/`SyncClient` references remain.\\n- Every function converted to `async def`, and all 13 expected functions are present.\\n- All client calls now `await client.async_get(...)` / `async_post(...)` / `async_delete(...)`, wrapped in `try/except ServiceError: raise` per the guide.\\n- Validation and error-dict returns replaced with `raise ServiceError(msg, code)`; success returns the raw data directly instead of `{'status': 200, 'data': ...}`.\\n- `send_bulk_notifications` now `await`s `send_notification` (since it's async) and returns the list of results directly.\\n\\nVerification: `python3 test_migration.py` prints `ALL CHECKS PASSED` (static AST/pattern checks plus runtime tests). I also ran an extra end-to-end sanity script covering create/get/update/delete, order status updates, payment processing/refund, notification send/get/bulk, and 404/400 error propagation \u2014 all behaved correctly. No files outside the workspace were touched.\",\n  \"model\": \"opencode-go/deepseek-v4.1-flash\",\n  \"session_id\": \"20261229-034126-27fef01a\",\n  \"stats\": {\n    \"cache_hit_tokens\": 31232,\n    \"cache_miss_tokens\": 9818,\n    \"compactions\": 0,\n    \"estimated_cost_usd\": 0.0038877960000000002,\n    \"input_tokens\": 41050,\n    \"last_duration_ms\": 2879,\n    \"last_gen_tps\": 102.81347690170197,\n    \"last_input_tokens\": 11022,\n    \"last_output_tokens\": 296,\n    \"output_tokens\": 3869,\n    \"requests\": 6,\n    \"usage_missing_responses\": 0\n  }\n}\n",
+  "stderr": "[tool] $ {\"command\": \"cd /tmp/ptb-onesh-long-context-api-migration-zohumxrf/ws && ls -la && cat MIGRATION_GUIDE.md\"}\n[tool] exit=0 duration=8ms\n[tool] $ {\"command\": \"cd /tmp/ptb-onesh-long-context-api-migration-zohumxrf/ws && cat old_client.py new_client.py test_migration.py\"}\n[tool] exit=0 duration=2ms\n[tool] $ {\"command\": \"cd /tmp/ptb-onesh-long-context-api-migration-zohumxrf/ws && for f in user_service.py order_service.py payment_service.py notification_service.py; d\u2026\n[tool] exit=0 duration=12ms\n[tool] $ {\"command\": \"cd /tmp/ptb-onesh-long-context-api-migration-zohumxrf/ws && cat > user_service.py <<'EOF'\\n\\\"\\\"\\\"User management service.\\\"\\\"\\\"\\n\\nfrom new_client \u2026\n[tool] exit=0 duration=115ms\n[tool] $ {\"command\": \"cd /tmp/ptb-onesh-long-context-api-migration-zohumxrf/ws && python3 - <<'EOF'\\nimport asyncio\\nfrom new_client import ServiceError\\nimport user_ser\u2026\n[tool] exit=1 duration=102ms\n[tool] $ {\"command\": \"cd /tmp/ptb-onesh-long-context-api-migration-zohumxrf/ws && python3 - <<'EOF'\\nimport asyncio\\nfrom new_client import ServiceError\\nimport user_ser\u2026\n[tool] exit=0 duration=139ms\n",
+  "check_stdout": "ALL CHECKS PASSED\n  - All 4 files migrated to async\n  - All imports updated to new_client\n  - All functions converted to async def\n  - All client calls use await + async methods\n  - Error handling uses ServiceError exceptions\n  - Return values are data dicts (not status wrappers)\n  - Runtime tests pass for all services\n",
+  "check_stderr": ""
+}

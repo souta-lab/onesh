@@ -1,0 +1,38 @@
+{
+  "task": "bug_shell_greet",
+  "system": "onesh",
+  "trial": 2,
+  "metrics": {
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_sec": 5.753,
+    "requests": 3,
+    "prompt_tokens_total": 2141,
+    "miss_input_tokens": 1373,
+    "cache_hit_tokens": 768,
+    "output_tokens": 257,
+    "cost_usd": 0.00036245,
+    "cache_reported": true,
+    "usage_reported": true,
+    "tool_calls": 2,
+    "used_agent_cli": false,
+    "used_instructions_cli": false,
+    "goal_status": null,
+    "judge_error": null,
+    "final_answer": "Fixed. `scripts/greet.sh` printed `hello ${1}` instead of the expected `Hello, ${1}` (the test expects `Hello, World`).\n\n- Changed the output line to `echo \"Hello, ${1}\"`, leaving the missing-argument failure path intact.\n- Ran `bash tests/test_greet.sh` \u2192 outputs `OK`, exit code 0.",
+    "cache_hit_rate": 0.3587108827650631,
+    "args": [
+      "/home/s0u7a/projects/onesh/target/release/onesh",
+      "-C",
+      "/tmp/onesh-eval-bug_shell_greet-onesh-2-w5_i7shi/ws",
+      "-p",
+      "Run tests/test_greet.sh. Fix scripts/greet.sh so the test passes without editing the test file.",
+      "--json"
+    ]
+  },
+  "stdout": "{\n  \"final_answer\": \"Fixed. `scripts/greet.sh` printed `hello ${1}` instead of the expected `Hello, ${1}` (the test expects `Hello, World`).\\n\\n- Changed the output line to `echo \\\"Hello, ${1}\\\"`, leaving the missing-argument failure path intact.\\n- Ran `bash tests/test_greet.sh` \u2192 outputs `OK`, exit code 0.\",\n  \"model\": \"opencode-go/deepseek-v4.1-flash\",\n  \"session_id\": \"20261228-121627-2768138c\",\n  \"stats\": {\n    \"cache_hit_tokens\": 768,\n    \"cache_miss_tokens\": 1373,\n    \"compactions\": 0,\n    \"estimated_cost_usd\": 0.00036245399999999996,\n    \"input_tokens\": 2141,\n    \"last_duration_ms\": 1766,\n    \"last_gen_tps\": 52.661381653454136,\n    \"last_input_tokens\": 972,\n    \"last_output_tokens\": 93,\n    \"output_tokens\": 257,\n    \"requests\": 3,\n    \"usage_missing_responses\": 0\n  }\n}\n",
+  "stderr": "[tool] $ {\"command\": \"ls -la; cat scripts/greet.sh; cat tests/test_greet.sh\"}\n[tool] exit=0 duration=10ms\n[tool] $ {\"command\": \"cd /tmp/onesh-eval-bug_shell_greet-onesh-2-w5_i7shi/ws && sed -i 's|echo \\\"hello ${1}\\\"|echo \\\"Hello, ${1}\\\"|' scripts/greet.sh && cat scripts/gree\u2026\n[tool] exit=0 duration=9ms\n",
+  "check_exit": 0,
+  "check_stdout": "OK\n",
+  "check_stderr": ""
+}

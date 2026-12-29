@@ -1,0 +1,29 @@
+{
+  "metrics": {
+    "task": "poly_poker",
+    "slug": "poker",
+    "category": "polyglot_python",
+    "system": "onesh",
+    "trial": 0,
+    "success": true,
+    "check_exit": 0,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_sec": 36.255,
+    "requests": 5,
+    "tool_calls": 4,
+    "usage_reported": true,
+    "cache_reported": true,
+    "prompt_tokens_total": 18642,
+    "miss_input_tokens": 5714,
+    "cache_hit_tokens": 12928,
+    "output_tokens": 1216,
+    "cost_usd": 0.00162548,
+    "final_answer_preview": "Done. `poker.py` now implements `best_hands` by scoring each hand into a comparable tuple (category rank + tie-break card ranks), with correct handling of ace-low straights (A-2-3-4-5) and ace-high straights, flushes, and all other poker hands. All 37 tests pass, and tests were left untouched."
+  },
+  "stdout": "{\n  \"final_answer\": \"Done. `poker.py` now implements `best_hands` by scoring each hand into a comparable tuple (category rank + tie-break card ranks), with correct handling of ace-low straights (A-2-3-4-5) and ace-high straights, flushes, and all other poker hands. All 37 tests pass, and tests were left untouched.\",\n  \"model\": \"opencode-go/deepseek-v4.1-flash\",\n  \"session_id\": \"20261228-143123-ddf3b424\",\n  \"stats\": {\n    \"cache_hit_tokens\": 12928,\n    \"cache_miss_tokens\": 5714,\n    \"compactions\": 0,\n    \"estimated_cost_usd\": 0.001625484,\n    \"input_tokens\": 18642,\n    \"last_duration_ms\": 6187,\n    \"last_gen_tps\": 12.930337805075157,\n    \"last_input_tokens\": 5418,\n    \"last_output_tokens\": 80,\n    \"output_tokens\": 1216,\n    \"requests\": 5,\n    \"usage_missing_responses\": 0\n  }\n}\n",
+  "stderr": "[tool] $ {\"command\": \"ls -la; cat poker.py; cat *_test.py 2>/dev/null | head -200\"}\n[tool] exit=0 duration=10ms\n[tool] $ {\"command\": \"tail -30 poker_test.py\"}\n[tool] exit=0 duration=4ms\n[tool] $ {\"command\": \"cat > poker.py <<'EOF'\\nfrom collections import Counter\\n\\nRANK_VALUES = {\\n    \\\"2\\\": 2, \\\"3\\\": 3, \\\"4\\\": 4, \\\"5\\\": 5, \\\"6\\\": 6, \\\"7\\\": 7, \\\"8\\\": \u2026\n[tool] exit=0 duration=61ms\n[tool] $ {\"command\": \"python3 -m unittest discover -s . -p '*_test.py' 2>&1 | tail -3; head -5 poker.py\"}\n[tool] exit=0 duration=68ms\n",
+  "check_stdout": "",
+  "check_stderr": ".....................................\n----------------------------------------------------------------------\nRan 37 tests in 0.001s\n\nOK\n",
+  "session_log_path": "eval/results/oss_polyglot_ab_improved_logs/poly_poker.onesh.t0.session.jsonl"
+}

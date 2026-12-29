@@ -1,0 +1,29 @@
+{
+  "metrics": {
+    "task": "poly_wordy",
+    "slug": "wordy",
+    "category": "polyglot_python",
+    "system": "onesh",
+    "trial": 1,
+    "success": true,
+    "check_exit": 0,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_sec": 14.867,
+    "requests": 4,
+    "tool_calls": 4,
+    "usage_reported": true,
+    "cache_reported": true,
+    "prompt_tokens_total": 11604,
+    "miss_input_tokens": 4180,
+    "cache_hit_tokens": 7424,
+    "output_tokens": 1927,
+    "cost_usd": 0.00180547,
+    "final_answer_preview": "All 25 tests pass.\n\n**Implementation** (`wordy.py`):\n- **Validation**: the question must begin with `What is`; otherwise `ValueError(\"unknown operation\")`. A trailing `?` is stripped, and an empty problem (`\"What is?\"`) is a `ValueError(\"syntax error\")`.\n- **Tokenizing**: splits on whitespace and glues the two-word operations `multiplied by` / `divided by` into single tokens, so `plus`, `minus`, `multiplied by`, `divided by` are recognized.\n- **Parsing**: expects the strict alternation `number ("
+  },
+  "stdout": "{\n  \"final_answer\": \"All 25 tests pass.\\n\\n**Implementation** (`wordy.py`):\\n- **Validation**: the question must begin with `What is`; otherwise `ValueError(\\\"unknown operation\\\")`. A trailing `?` is stripped, and an empty problem (`\\\"What is?\\\"`) is a `ValueError(\\\"syntax error\\\")`.\\n- **Tokenizing**: splits on whitespace and glues the two-word operations `multiplied by` / `divided by` into single tokens, so `plus`, `minus`, `multiplied by`, `divided by` are recognized.\\n- **Parsing**: expects the strict alternation `number (op number)*`, evaluating strictly **left to right** (so `3 plus 2 multiplied by 3` \u2192 15).\\n  - Unknown words where an operator is expected (e.g. `cubed`, or a whole non-math question) \u2192 `ValueError(\\\"unknown operation\\\")`.\\n  - Structural problems \u2014 a known operator in a number slot, two numbers in a row, prefix/postfix notation, or a missing operand (`1 plus`, `7 plus multiplied by -2`) \u2192 `ValueError(\\\"syntax error\\\")`.\\n- **Arithmetic**: integer `+`, `-`, `*`, and exact `/` (guards against zero division and non-integer results).\\n\\n**Verified** with `python3 -m unittest discover -s . -p '*_test.py'` \u2014 25 tests, all OK. Tests were not modified.\",\n  \"model\": \"opencode-go/deepseek-v4.1-flash\",\n  \"session_id\": \"20261228-142518-7aca0c72\",\n  \"stats\": {\n    \"cache_hit_tokens\": 7424,\n    \"cache_miss_tokens\": 4180,\n    \"compactions\": 0,\n    \"estimated_cost_usd\": 0.0018054720000000002,\n    \"input_tokens\": 11604,\n    \"last_duration_ms\": 2672,\n    \"last_gen_tps\": 116.39221556886227,\n    \"last_input_tokens\": 4946,\n    \"last_output_tokens\": 311,\n    \"output_tokens\": 1927,\n    \"requests\": 4,\n    \"usage_missing_responses\": 0\n  }\n}\n",
+  "stderr": "[tool] $ {\"command\": \"cd . && ls -la && cat wordy.py 2>/dev/null; echo \\\"---\\\"; cat *_test.py 2>/dev/null | head -100\"}\n[tool] exit=0 duration=16ms\n[tool] $ {\"command\": \"ls -a; cat instructions* 2>/dev/null; cat .exercism/* 2>/dev/null\"}\n[tool] exit=1 duration=10ms\n[tool] $ {\"command\": \"sed -n 100,200p wordy_test.py\"}\n[tool] exit=0 duration=6ms\n[tool] $ {\"command\": \"cat > wordy.py <<'EOF'\\n\\\"\\\"\\\"Parse and evaluate simple math word problems, left to right.\\\"\\\"\\\"\\n\\nPREFIX = \\\"What is\\\"\\nTWO_WORD_OPS = (\\\"multipl\u2026\n[tool] exit=0 duration=70ms\n",
+  "check_stdout": "",
+  "check_stderr": ".........................\n----------------------------------------------------------------------\nRan 25 tests in 0.001s\n\nOK\n",
+  "session_log_path": "eval/results/oss_polyglot_ab_baseline_logs/poly_wordy.onesh.t1.session.jsonl"
+}

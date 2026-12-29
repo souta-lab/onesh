@@ -1,0 +1,35 @@
+{
+  "metrics": {
+    "task": "hard_lru_bug",
+    "category": "bug_fix",
+    "inject": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "success": true,
+    "check_exit": 0,
+    "exit_code": 0,
+    "elapsed_sec": 15.333,
+    "timed_out": false,
+    "requests": 7,
+    "prompt_tokens_total": 8812,
+    "miss_input_tokens": 2668,
+    "cache_hit_tokens": 6144,
+    "output_tokens": 1032,
+    "cost_usd": 0.00103783,
+    "cache_reported": true,
+    "usage_reported": true,
+    "tool_calls": 6,
+    "used_agent_cli": false,
+    "used_instructions_cli": false,
+    "goal_status": null,
+    "judge_error": null,
+    "final_answer": "Both bugs fixed in `lru.py` (tests untouched, API unchanged).\n\n**Bugs found in the original:**\n1. **`put` on an existing key didn't promote it.** It overwrote the value but left the `OrderedDict` ordering stale, so a key that was just updated could still be evicted as if it were the least recently used one.\n2. **No capacity validation / capacity-0 handling.** `LRUCache(-1)` was accepted (and would go on to evict from an empty dict), and `capacity == 0` stored a key instead of storing nothing.\n\n**Changes:**\n- `__init__` raises `ValueError` when `capacity < 0`.\n- `put` returns immediately when `capacity == 0`, and calls `move_to_end(key)` in the update branch so writes count as a use.\n\n**Verified:**\n- `python test_lru.py` and `python -m unittest -v test_lru` \u2014 both tests pass.\n- Spot checks: `LRUCache(2)` with `put(1,1); put(2,2); put(1,10); put(3,3)` \u2192 `get(2) == -1`, `get(1) == 10`, `get(3) == 3`; `LRUCache(0).get(any)` \u2192 `-1`; `LRUCache(-1)` \u2192 `ValueError`.",
+    "cache_hit_rate": 0.6972310485701316
+  },
+  "stdout": "{\n  \"final_answer\": \"Both bugs fixed in `lru.py` (tests untouched, API unchanged).\\n\\n**Bugs found in the original:**\\n1. **`put` on an existing key didn't promote it.** It overwrote the value but left the `OrderedDict` ordering stale, so a key that was just updated could still be evicted as if it were the least recently used one.\\n2. **No capacity validation / capacity-0 handling.** `LRUCache(-1)` was accepted (and would go on to evict from an empty dict), and `capacity == 0` stored a key instead of storing nothing.\\n\\n**Changes:**\\n- `__init__` raises `ValueError` when `capacity < 0`.\\n- `put` returns immediately when `capacity == 0`, and calls `move_to_end(key)` in the update branch so writes count as a use.\\n\\n**Verified:**\\n- `python test_lru.py` and `python -m unittest -v test_lru` \u2014 both tests pass.\\n- Spot checks: `LRUCache(2)` with `put(1,1); put(2,2); put(1,10); put(3,3)` \u2192 `get(2) == -1`, `get(1) == 10`, `get(3) == 3`; `LRUCache(0).get(any)` \u2192 `-1`; `LRUCache(-1)` \u2192 `ValueError`.\",\n  \"model\": \"opencode-go/deepseek-v4.1-flash\",\n  \"session_id\": \"20261228-132420-1006fa62\",\n  \"stats\": {\n    \"cache_hit_tokens\": 6144,\n    \"cache_miss_tokens\": 2668,\n    \"compactions\": 0,\n    \"estimated_cost_usd\": 0.0010378319999999998,\n    \"input_tokens\": 8812,\n    \"last_duration_ms\": 3207,\n    \"last_gen_tps\": 95.41627689429373,\n    \"last_input_tokens\": 1995,\n    \"last_output_tokens\": 306,\n    \"output_tokens\": 1032,\n    \"requests\": 7,\n    \"usage_missing_responses\": 0\n  }\n}\n",
+  "stderr": "[tool] $ {\"command\": \"ls -la && find . -maxdepth 2 -name \\\"*.md\\\" -o -maxdepth 2 -name \\\"lru.py\\\" -o -maxdepth 2 -name \\\"test_lru.py\\\" | head -50\"}\n[tool] exit=0 duration=5ms\n[tool] $ {\"command\": \"cat lru.py; echo ---; cat test_lru.py; echo ---; python test_lru.py\"}\n[tool] exit=0 duration=75ms\n[tool] $ {\"command\": \"python test_lru.py 2>&1 | tail -20\"}\n[tool] exit=0 duration=47ms\n[tool] $ {\"command\": \"python -c \\\"\\nfrom lru import LRUCache\\nc=LRUCache(2); c.put(1,1); c.put(2,2); c.put(1,10); c.put(3,3)\\nprint(c.get(2), c.get(1), c.get(3))\\n\\\"\"}\n[tool] exit=0 duration=37ms\n[tool] $ {\"command\": \"cat > lru.py <<'EOF'\\nfrom collections import OrderedDict\\n\\n\\nclass LRUCache:\\n    def __init__(self, capacity):\\n        if capacity < 0:\\n      \u2026\n[tool] exit=0 duration=67ms\n[tool] $ {\"command\": \"python -m unittest -v test_lru 2>&1 | tail -10; git status 2>/dev/null | head\"}\n[tool] exit=0 duration=84ms\n",
+  "check_stdout": "",
+  "check_stderr": "----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n"
+}

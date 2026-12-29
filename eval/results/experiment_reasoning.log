@@ -1,0 +1,28 @@
+hard_trace_chain               PASS check=0 req=5 miss=2924 out=1125 cost=0.00112435 t=14.54s
+hard_search_many_files         PASS check=0 req=4 miss=1859 out=525 cost=0.00059846 t=7.506s
+hard_refactor_signature        PASS check=0 req=6 miss=3166 out=1534 cost=0.00141757 t=18.271s
+hard_duration_spec             PASS check=0 req=12 miss=7073 out=6931 cost=0.00531478 t=63.994s
+hard_interval_merge            PASS check=0 req=6 miss=4290 out=3705 cost=0.00290567 t=24.995s
+hard_lru_bug                   PASS check=0 req=7 miss=5508 out=2779 cost=0.00251971 t=38.82s
+hard_query_bug                 PASS check=0 req=3 miss=1742 out=560 cost=0.00060037 t=7.053s
+hard_shell_checks              PASS check=0 req=8 miss=4452 out=2932 cost=0.00246386 t=24.525s
+hard_parallel_five_bugs        PASS check=0 req=7 miss=4765 out=2358 cost=0.00216334 t=23.295s
+hard_research_synthesis        PASS check=0 req=5 miss=3226 out=1102 cost=0.00116584 t=23.814s
+hard_goal_taskstore            PASS check=0 req=7 miss=10805 out=10841 cost=0.0081745 t=72.506s
+hard_goal_project_fix          PASS check=0 req=5 miss=6546 out=2315 cost=0.00238472 t=19.81s
+{
+  "suite": "hard",
+  "variant": "send_reasoning_content=false",
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "send_reasoning_content": false,
+  "runs": 12,
+  "successes": 12,
+  "requests": 75,
+  "prompt_tokens_total": 174884,
+  "miss_input_tokens": 56356,
+  "cache_hit_tokens": 118528,
+  "output_tokens": 36707,
+  "cost_usd": 0.03083317,
+  "elapsed_total_sec": 339.129
+}
+EXIT=0

@@ -1,0 +1,29 @@
+{
+  "metrics": {
+    "task": "poly_forth",
+    "slug": "forth",
+    "category": "polyglot_python",
+    "system": "onesh",
+    "trial": 0,
+    "success": true,
+    "check_exit": 0,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_sec": 18.596,
+    "requests": 3,
+    "tool_calls": 2,
+    "usage_reported": true,
+    "cache_reported": true,
+    "prompt_tokens_total": 11399,
+    "miss_input_tokens": 6023,
+    "cache_hit_tokens": 5376,
+    "output_tokens": 1922,
+    "cost_usd": 0.00207278,
+    "final_answer_preview": "All 54 tests pass. `forth.py` implements:\n\n- `StackUnderflowError` with the required message, plus `ZeroDivisionError(\"divide by zero\")` and `ValueError` for `\"illegal operation\"` / `\"undefined operation\"`.\n- Tokenizing across all input lines, case-insensitive words, integers (including negative).\n- Built-ins: `+ - * /` (truncating integer division), `dup`, `drop`, `swap`, `over`.\n- `: name ... ;` definitions, with bodies expanded at definition time so later redefinitions (including of built-ins"
+  },
+  "stdout": "{\n  \"final_answer\": \"All 54 tests pass. `forth.py` implements:\\n\\n- `StackUnderflowError` with the required message, plus `ZeroDivisionError(\\\"divide by zero\\\")` and `ValueError` for `\\\"illegal operation\\\"` / `\\\"undefined operation\\\"`.\\n- Tokenizing across all input lines, case-insensitive words, integers (including negative).\\n- Built-ins: `+ - * /` (truncating integer division), `dup`, `drop`, `swap`, `over`.\\n- `: name ... ;` definitions, with bodies expanded at definition time so later redefinitions (including of built-ins or the word itself) don't affect earlier definitions; numbers cannot be redefined.\",\n  \"model\": \"opencode-go/deepseek-v4.1-flash\",\n  \"session_id\": \"20261228-144900-565db53f\",\n  \"stats\": {\n    \"cache_hit_tokens\": 5376,\n    \"cache_miss_tokens\": 6023,\n    \"compactions\": 0,\n    \"estimated_cost_usd\": 0.0020727780000000004,\n    \"input_tokens\": 11399,\n    \"last_duration_ms\": 2131,\n    \"last_gen_tps\": 68.51243547630222,\n    \"last_input_tokens\": 6022,\n    \"last_output_tokens\": 146,\n    \"output_tokens\": 1922,\n    \"requests\": 3,\n    \"usage_missing_responses\": 0\n  }\n}\n",
+  "stderr": "[tool] $ {\"command\": \"ls; cat forth.py; cat *_test.py\"}\n[tool] exit=0 duration=10ms\n[tool] $ {\"command\": \"cat > forth.py <<'EOF'\\n\\\"\\\"\\\"A tiny evaluator for a small subset of Forth.\\\"\\\"\\\"\\n\\nimport re\\n\\n_NUMBER_RE = re.compile(r\\\"^-?\\\\d+$\\\")\\n\\n\\nclass\u2026\n[tool] exit=0 duration=84ms\n",
+  "check_stdout": "",
+  "check_stderr": "......................................................\n----------------------------------------------------------------------\nRan 54 tests in 0.001s\n\nOK\n",
+  "session_log_path": "eval/results/oss_polyglot_final_onesh_logs/poly_forth.onesh.t0.session.jsonl"
+}

@@ -1,0 +1,29 @@
+{
+  "metrics": {
+    "task": "poly_bowling",
+    "slug": "bowling",
+    "category": "polyglot_python",
+    "system": "onesh",
+    "trial": 0,
+    "success": true,
+    "check_exit": 0,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_sec": 34.569,
+    "requests": 8,
+    "tool_calls": 8,
+    "usage_reported": true,
+    "cache_reported": true,
+    "prompt_tokens_total": 50906,
+    "miss_input_tokens": 10458,
+    "cache_hit_tokens": 40448,
+    "output_tokens": 5404,
+    "cost_usd": 0.00493244,
+    "final_answer_preview": "All 31 tests pass.\n\n**Implementation** (`bowling.py` \u2014 `BowlingGame` with `roll(pins)` and `score()`):\n\n- Rolls are stored per-frame in `self._frames`, using helpers `_frame_is_complete` (knows when a frame is done, including the tenth frame's 1\u20133 roll rules) and `_is_game_over`.\n- `roll` validates each roll: integer, 0\u201310 pins, game not already over, and frame constraints \u2014 no more than 10 pins across two rolls of a frame, no bonus ball after an open tenth frame, and the second bonus ball after"
+  },
+  "stdout": "{\n  \"final_answer\": \"All 31 tests pass.\\n\\n**Implementation** (`bowling.py` \u2014 `BowlingGame` with `roll(pins)` and `score()`):\\n\\n- Rolls are stored per-frame in `self._frames`, using helpers `_frame_is_complete` (knows when a frame is done, including the tenth frame's 1\u20133 roll rules) and `_is_game_over`.\\n- `roll` validates each roll: integer, 0\u201310 pins, game not already over, and frame constraints \u2014 no more than 10 pins across two rolls of a frame, no bonus ball after an open tenth frame, and the second bonus ball after a tenth-frame strike may not exceed the remaining pins unless the first bonus was itself a strike. Every failure raises a `ValueError` with a descriptive message.\\n- `score` requires a finished 10-frame game, flattens the rolls, and adds 10 + next two rolls for strikes, 10 + next roll for spares, and the plain sum for open frames, with the tenth frame adding just its own roll total.\\n\\n**Verified:** `python3 -m unittest discover -s . -p '*_test.py'` \u2192 `Ran 31 tests ... OK`, plus an extra randomized cross-check of 5,000 generated games against an independent reference scorer and manual spot-checks of error paths (`ValueError` messages) and the perfect 300 game.\",\n  \"model\": \"opencode-go/deepseek-v4.1-flash\",\n  \"session_id\": \"20261228-135636-d459c568\",\n  \"stats\": {\n    \"cache_hit_tokens\": 40448,\n    \"cache_miss_tokens\": 10458,\n    \"compactions\": 0,\n    \"estimated_cost_usd\": 0.004932444,\n    \"input_tokens\": 50906,\n    \"last_duration_ms\": 3548,\n    \"last_gen_tps\": 108.5118376550169,\n    \"last_input_tokens\": 9779,\n    \"last_output_tokens\": 385,\n    \"output_tokens\": 5404,\n    \"requests\": 8,\n    \"usage_missing_responses\": 0\n  }\n}\n",
+  "stderr": "[tool] $ {\"command\": \"ls -la && cat bowling.py 2>/dev/null; cat *_test.py 2>/dev/null | head -50\"}\n[tool] exit=0 duration=11ms\n[tool] $ {\"command\": \"ls; find . -name \\\"*test*\\\"\"}\n[tool] exit=0 duration=5ms\n[tool] $ {\"command\": \"cat bowling_test.py\"}\n[tool] exit=0 duration=1ms\n[tool] $ {\"command\": \"cat > bowling.py << 'EOF'\\nclass BowlingGame:\\n    \\\"\\\"\\\"Keep track of the score of a ten-pin bowling game.\\\"\\\"\\\"\\n\\n    MAX_PINS = 10\\n    TOTAL_F\u2026\n[tool] exit=0 duration=65ms\n[tool] $ {\"command\": \"python3 - << 'EOF'\\nimport re\\ns = open('bowling.py').read()\\ns = s.replace(\\\"\\\"\\\"        if self._frames and self._frame_is_complete(\\n           \u2026\n[tool] exit=0 duration=106ms\n[tool] $ {\"command\": \"python3 - << 'EOF'\\nimport random\\nfrom bowling import BowlingGame\\n\\ndef ref(rolls):\\n    # classic two-array reference on flattened rolls\\n    fr\u2026\n[tool] exit=0 duration=126ms\n[tool] $ {\"command\": \"python3 - << 'EOF'\\ns=open('bowling.py').read()\\ns=s.replace(\\\"\\\"\\\"        if len(frame) == 1:\\n            if index < self.TOTAL_FRAMES - 1 or fra\u2026\n[tool] exit=0 duration=71ms\n[tool] $ {\"command\": \"python3 - << 'EOF'\\ns=open('bowling.py').read()\\ns=s.replace(\\\"\\\"\\\"        if len(frame) == 1:\\n            if frame[0] + pins > self.MAX_PINS:\\n  \u2026\n[tool] exit=0 duration=83ms\n",
+  "check_stdout": "",
+  "check_stderr": "...............................\n----------------------------------------------------------------------\nRan 31 tests in 0.001s\n\nOK\n",
+  "session_log_path": "eval/results/oss_polyglot_logs/poly_bowling.onesh.t0.session.jsonl"
+}

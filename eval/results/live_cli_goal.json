@@ -1,0 +1,24 @@
+{
+  "attempts": 1,
+  "exit_code": 0,
+  "final_answer": "Done.\n\n- Created `answer.txt` in the working directory (`/tmp/onesh-live-goal/ws`) containing `42` followed by a newline.\n- Verified with `cat answer.txt`, which printed `42`, and with `od -c answer.txt`, which confirmed the exact bytes are `4 2 \\n` (3 bytes total, no trailing whitespace or extra content).",
+  "goal_status": "met",
+  "judge_error": null,
+  "missing": [],
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "session_id": "20261228-115401-c67d79ef",
+  "stats": {
+    "cache_hit_tokens": 768,
+    "cache_miss_tokens": 216,
+    "compactions": 0,
+    "estimated_cost_usd": 0.00012170400000000001,
+    "input_tokens": 984,
+    "last_duration_ms": 7932,
+    "last_gen_tps": 10.716086737266767,
+    "last_input_tokens": 551,
+    "last_output_tokens": 85,
+    "output_tokens": 145,
+    "requests": 2,
+    "usage_missing_responses": 0
+  }
+}

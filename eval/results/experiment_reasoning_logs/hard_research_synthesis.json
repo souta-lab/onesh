@@ -1,0 +1,31 @@
+{
+  "metrics": {
+    "task": "hard_research_synthesis",
+    "category": "parallel",
+    "send_reasoning_content": false,
+    "success": true,
+    "check_exit": 0,
+    "exit_code": 0,
+    "elapsed_sec": 23.814,
+    "timed_out": false,
+    "requests": 5,
+    "prompt_tokens_total": 10138,
+    "miss_input_tokens": 3226,
+    "cache_hit_tokens": 6912,
+    "output_tokens": 1102,
+    "cost_usd": 0.00116584,
+    "cache_reported": true,
+    "usage_reported": true,
+    "tool_calls": 4,
+    "used_agent_cli": false,
+    "used_instructions_cli": false,
+    "goal_status": null,
+    "judge_error": null,
+    "final_answer": "Done. I scanned every JSON file under `releases/` (6 components \u00d7 3\u20134 releases each, plus `README.md`), filtered to `stable` releases only (excluding `beta` / `rc` / `preview` \u2014 and their versions), and picked the latest by `released` date per component.\n\n**`SUMMARY.json` written at workspace root:**\n\n| component | version | released | downloads |\n|---|---|---|---|\n| api | 1.1.0 | 2025-06-01 | 150 |\n| cli | 4.0.0 | 2025-08-01 | 400 |\n| mobile | 2.1.0 | 2025-08-15 | 210 |\n| sdk | 1.2.0 | 2025-04-01 | 120 |\n| web | 3.0.0 | 2025-03-01 | 200 |\n| worker | 0.5.0 | 2025-05-01 | 90 |\n\n`total_downloads`: **1170**\n\nExcluded prereleases (notably higher-download traps): api 2.0.0-beta.1 (500), cli 4.1.0-beta.1 (999), mobile 2.2.0-preview.1 (800), sdk 1.3.0-beta.1 (600), web 3.1.0-rc.1 (300), worker 0.6.0-beta.1 (120).\n\nVerified the file has exactly the two top-level keys and that `total_downloads` equals the sum of the selected components' downloads.",
+    "cache_hit_rate": 0.6817912803314263
+  },
+  "stdout": "{\n  \"final_answer\": \"Done. I scanned every JSON file under `releases/` (6 components \u00d7 3\u20134 releases each, plus `README.md`), filtered to `stable` releases only (excluding `beta` / `rc` / `preview` \u2014 and their versions), and picked the latest by `released` date per component.\\n\\n**`SUMMARY.json` written at workspace root:**\\n\\n| component | version | released | downloads |\\n|---|---|---|---|\\n| api | 1.1.0 | 2025-06-01 | 150 |\\n| cli | 4.0.0 | 2025-08-01 | 400 |\\n| mobile | 2.1.0 | 2025-08-15 | 210 |\\n| sdk | 1.2.0 | 2025-04-01 | 120 |\\n| web | 3.0.0 | 2025-03-01 | 200 |\\n| worker | 0.5.0 | 2025-05-01 | 90 |\\n\\n`total_downloads`: **1170**\\n\\nExcluded prereleases (notably higher-download traps): api 2.0.0-beta.1 (500), cli 4.1.0-beta.1 (999), mobile 2.2.0-preview.1 (800), sdk 1.3.0-beta.1 (600), web 3.1.0-rc.1 (300), worker 0.6.0-beta.1 (120).\\n\\nVerified the file has exactly the two top-level keys and that `total_downloads` equals the sum of the selected components' downloads.\",\n  \"model\": \"opencode-go/deepseek-v4.1-flash\",\n  \"session_id\": \"20261228-131531-58eb6e7b\",\n  \"stats\": {\n    \"cache_hit_tokens\": 6912,\n    \"cache_miss_tokens\": 3226,\n    \"compactions\": 0,\n    \"estimated_cost_usd\": 0.0011658359999999997,\n    \"input_tokens\": 10138,\n    \"last_duration_ms\": 3205,\n    \"last_gen_tps\": 110.14040561622464,\n    \"last_input_tokens\": 3270,\n    \"last_output_tokens\": 353,\n    \"output_tokens\": 1102,\n    \"requests\": 5,\n    \"usage_missing_responses\": 0\n  }\n}\n",
+  "stderr": "[tool] $ {\"command\": \"pwd && ls -la && find releases -type f | head -100\"}\n[tool] exit=0 duration=10ms\n[tool] $ {\"command\": \"cat releases/README.md; echo \\\"====\\\"; for f in $(find releases -name '*.json' | sort); do echo \\\"--- $f\\\"; cat \\\"$f\\\"; echo; done\"}\n[tool] exit=0 duration=22ms\n[tool] $ {\"command\": \"python3 - <<'EOF'\\nimport json, glob, os\\nfrom collections import defaultdict\\n\\nbest = {}\\nfor path in glob.glob('releases/**/*.json', recursive=T\u2026\n[tool] exit=0 duration=60ms\n[tool] $ {\"command\": \"python3 -c \\\"\\nimport json\\nd=json.load(open('SUMMARY.json'))\\nassert set(d)=={'components','total_downloads'}\\nassert d['total_downloads']==sum(v[\u2026\n[tool] exit=0 duration=51ms\n",
+  "check_stdout": "",
+  "check_stderr": ""
+}

@@ -1,0 +1,228 @@
+[1/48] hard_trace_chain trial=0 onesh PASS check=0 exit=0 20.395s req=4 miss=1465 hit=2432 tools=3 comp=0 agent=False instr=False
+[2/48] hard_trace_chain trial=0 omp PASS check=0 exit=0 16.0s req=5 miss=1550 hit=50944 tools=4 comp=None agent=None instr=None
+[3/48] hard_trace_chain trial=1 omp PASS check=0 exit=0 9.289s req=5 miss=1463 hit=51456 tools=10 comp=None agent=None instr=None
+[4/48] hard_trace_chain trial=1 onesh PASS check=0 exit=0 7.142s req=4 miss=1688 hit=2304 tools=5 comp=0 agent=False instr=False
+[5/48] hard_search_many_files trial=0 omp PASS check=0 exit=0 7.028s req=4 miss=10801 hit=30208 tools=4 comp=None agent=None instr=None
+[6/48] hard_search_many_files trial=0 onesh PASS check=0 exit=0 11.292s req=5 miss=2127 hit=5120 tools=6 comp=0 agent=False instr=False
+[7/48] hard_search_many_files trial=1 onesh PASS check=0 exit=0 14.606s req=4 miss=1970 hit=1536 tools=3 comp=0 agent=False instr=False
+[8/48] hard_search_many_files trial=1 omp PASS check=0 exit=0 8.544s req=5 miss=1406 hit=50176 tools=6 comp=None agent=None instr=None
+[9/48] hard_refactor_signature trial=0 onesh PASS check=0 exit=0 15.964s req=4 miss=2137 hit=2560 tools=3 comp=0 agent=False instr=False
+[10/48] hard_refactor_signature trial=0 omp PASS check=0 exit=0 9.997s req=4 miss=2125 hit=40448 tools=3 comp=None agent=None instr=None
+[11/48] hard_refactor_signature trial=1 omp PASS check=0 exit=0 9.743s req=3 miss=2113 hit=30464 tools=3 comp=None agent=None instr=None
+[12/48] hard_refactor_signature trial=1 onesh FAIL check=1 exit=0 15.469s req=6 miss=3795 hit=7168 tools=6 comp=0 agent=False instr=True
+[13/48] hard_duration_spec trial=0 omp PASS check=0 exit=0 18.232s req=4 miss=3026 hit=41984 tools=4 comp=None agent=None instr=None
+[14/48] hard_duration_spec trial=0 onesh PASS check=0 exit=0 48.885s req=10 miss=5563 hit=20480 tools=9 comp=0 agent=False instr=False
+[15/48] hard_duration_spec trial=1 onesh PASS check=0 exit=0 47.786s req=10 miss=7131 hit=22784 tools=10 comp=0 agent=False instr=True
+[16/48] hard_duration_spec trial=1 omp PASS check=0 exit=0 25.685s req=7 miss=1990 hit=79360 tools=6 comp=None agent=None instr=None
+[17/48] hard_interval_merge trial=0 onesh PASS check=0 exit=0 19.718s req=5 miss=3273 hit=5376 tools=5 comp=0 agent=False instr=True
+[18/48] hard_interval_merge trial=0 omp PASS check=0 exit=0 10.72s req=4 miss=1712 hit=40448 tools=4 comp=None agent=None instr=None
+[19/48] hard_interval_merge trial=1 omp PASS check=0 exit=0 11.326s req=4 miss=2019 hit=40704 tools=5 comp=None agent=None instr=None
+[20/48] hard_interval_merge trial=1 onesh PASS check=0 exit=0 12.088s req=4 miss=1958 hit=2816 tools=4 comp=0 agent=False instr=True
+[21/48] hard_lru_bug trial=0 omp PASS check=0 exit=0 9.397s req=4 miss=1758 hit=40960 tools=3 comp=None agent=None instr=None
+[22/48] hard_lru_bug trial=0 onesh PASS check=0 exit=0 30.432s req=7 miss=3752 hit=7936 tools=6 comp=0 agent=False instr=False
+[23/48] hard_lru_bug trial=1 onesh PASS check=0 exit=0 16.41s req=6 miss=3375 hit=5376 tools=6 comp=0 agent=False instr=False
+[24/48] hard_lru_bug trial=1 omp PASS check=0 exit=0 8.989s req=4 miss=1699 hit=41216 tools=3 comp=None agent=None instr=None
+[25/48] hard_query_bug trial=0 onesh PASS check=0 exit=0 20.209s req=7 miss=4245 hit=9216 tools=7 comp=0 agent=False instr=False
+[26/48] hard_query_bug trial=0 omp PASS check=0 exit=0 11.484s req=5 miss=1915 hit=51456 tools=4 comp=None agent=None instr=None
+[27/48] hard_query_bug trial=1 omp PASS check=0 exit=0 13.118s req=5 miss=1848 hit=51712 tools=6 comp=None agent=None instr=None
+[28/48] hard_query_bug trial=1 onesh PASS check=0 exit=0 11.186s req=5 miss=2411 hit=3584 tools=5 comp=0 agent=False instr=False
+[29/48] hard_shell_checks trial=0 omp PASS check=0 exit=0 19.816s req=5 miss=1904 hit=54528 tools=4 comp=None agent=None instr=None
+[30/48] hard_shell_checks trial=0 onesh PASS check=0 exit=0 20.149s req=6 miss=3301 hit=5632 tools=5 comp=0 agent=False instr=False
+[31/48] hard_shell_checks trial=1 onesh PASS check=0 exit=0 22.207s req=5 miss=2468 hit=4352 tools=4 comp=0 agent=False instr=False
+[32/48] hard_shell_checks trial=1 omp PASS check=0 exit=0 16.751s req=5 miss=3115 hit=52480 tools=4 comp=None agent=None instr=None
+[33/48] hard_parallel_five_bugs trial=0 onesh PASS check=0 exit=0 23.824s req=8 miss=6346 hit=15616 tools=7 comp=0 agent=True instr=False
+[34/48] hard_parallel_five_bugs trial=0 omp PASS check=0 exit=0 26.026s req=5 miss=4267 hit=54016 tools=14 comp=None agent=None instr=None
+[35/48] hard_parallel_five_bugs trial=1 omp PASS check=0 exit=0 14.463s req=5 miss=3845 hit=54016 tools=6 comp=None agent=None instr=None
+[36/48] hard_parallel_five_bugs trial=1 onesh PASS check=0 exit=0 23.124s req=6 miss=6095 hit=8832 tools=5 comp=0 agent=False instr=True
+[37/48] hard_research_synthesis trial=0 omp PASS check=0 exit=0 19.119s req=6 miss=2792 hit=64256 tools=5 comp=None agent=None instr=None
+[38/48] hard_research_synthesis trial=0 onesh PASS check=0 exit=0 46.854s req=8 miss=6088 hit=20992 tools=10 comp=0 agent=False instr=True
+[39/48] hard_research_synthesis trial=1 onesh PASS check=0 exit=0 20.145s req=6 miss=5043 hit=9728 tools=6 comp=0 agent=False instr=True
+[40/48] hard_research_synthesis trial=1 omp PASS check=0 exit=0 8.583s req=4 miss=3029 hit=41984 tools=3 comp=None agent=None instr=None
+[41/48] hard_goal_taskstore trial=0 onesh PASS check=0 exit=0 82.69s req=9 miss=12324 hit=26880 tools=7 comp=0 agent=False instr=False
+[42/48] hard_goal_taskstore trial=0 omp PASS check=0 exit=0 23.433s req=5 miss=2459 hit=60416 tools=10 comp=None agent=None instr=None
+[43/48] hard_goal_taskstore trial=1 omp PASS check=0 exit=0 59.655s req=4 miss=8020 hit=41088 tools=7 comp=None agent=None instr=None
+[44/48] hard_goal_taskstore trial=1 onesh PASS check=0 exit=0 134.328s req=17 miss=20886 hit=116480 tools=16 comp=0 agent=False instr=True
+[45/48] hard_goal_project_fix trial=0 omp PASS check=0 exit=0 9.82s req=3 miss=2695 hit=30464 tools=2 comp=None agent=None instr=None
+[46/48] hard_goal_project_fix trial=0 onesh PASS check=0 exit=0 20.129s req=6 miss=6820 hit=5632 tools=4 comp=0 agent=False instr=False
+[47/48] hard_goal_project_fix trial=1 onesh PASS check=0 exit=0 52.593s req=8 miss=9311 hit=13056 tools=7 comp=0 agent=False instr=True
+[48/48] hard_goal_project_fix trial=1 omp PASS check=0 exit=0 11.219s req=4 miss=1930 hit=42496 tools=4 comp=None agent=None instr=None
+{
+  "systems": {
+    "omp": {
+      "runs": 24,
+      "successes": 24,
+      "success_rate": 1.0,
+      "usage_reported_runs": 24,
+      "cache_reported_runs": 24,
+      "prompt_tokens_total": 1206761,
+      "miss_input_tokens": 69481,
+      "cache_hit_tokens": 1137280,
+      "output_tokens": 34234,
+      "cache_hit_rate": 0.9424,
+      "cost_usd_total": 0.034374,
+      "miss_input_per_success": 2895.0,
+      "cost_per_success_usd": 0.001432,
+      "elapsed_median_sec": 11.405,
+      "elapsed_p90_sec": 23.433,
+      "timeouts": 0,
+      "check_failures": 0,
+      "process_failures": 0
+    },
+    "onesh": {
+      "runs": 24,
+      "successes": 23,
+      "success_rate": 0.9583,
+      "usage_reported_runs": 24,
+      "cache_reported_runs": 24,
+      "prompt_tokens_total": 449460,
+      "miss_input_tokens": 123572,
+      "cache_hit_tokens": 325888,
+      "output_tokens": 82781,
+      "cache_hit_rate": 0.7251,
+      "cost_usd_total": 0.069182,
+      "miss_input_per_success": 5372.7,
+      "cost_per_success_usd": 0.003008,
+      "elapsed_median_sec": 20.179,
+      "elapsed_p90_sec": 48.885,
+      "timeouts": 0,
+      "check_failures": 1,
+      "process_failures": 0
+    }
+  },
+  "categories": {
+    "bug_fix": {
+      "omp": {
+        "runs": 6,
+        "successes": 6,
+        "success_rate": 1.0,
+        "miss_input_tokens": 12239,
+        "cache_hit_tokens": 292352,
+        "cache_hit_rate": 0.9598,
+        "cost_usd_total": 0.006829,
+        "elapsed_median_sec": 12.301
+      },
+      "onesh": {
+        "runs": 6,
+        "successes": 6,
+        "success_rate": 1.0,
+        "miss_input_tokens": 19552,
+        "cache_hit_tokens": 36096,
+        "cache_hit_rate": 0.6486,
+        "cost_usd_total": 0.009799,
+        "elapsed_median_sec": 20.179
+      }
+    },
+    "exploration": {
+      "omp": {
+        "runs": 4,
+        "successes": 4,
+        "success_rate": 1.0,
+        "miss_input_tokens": 15220,
+        "cache_hit_tokens": 182784,
+        "cache_hit_rate": 0.9231,
+        "cost_usd_total": 0.004045,
+        "elapsed_median_sec": 8.916
+      },
+      "onesh": {
+        "runs": 4,
+        "successes": 4,
+        "success_rate": 1.0,
+        "miss_input_tokens": 7250,
+        "cache_hit_tokens": 11392,
+        "cache_hit_rate": 0.6111,
+        "cost_usd_total": 0.002689,
+        "elapsed_median_sec": 12.949
+      }
+    },
+    "long_goal": {
+      "omp": {
+        "runs": 4,
+        "successes": 4,
+        "success_rate": 1.0,
+        "miss_input_tokens": 15104,
+        "cache_hit_tokens": 174464,
+        "cache_hit_rate": 0.9203,
+        "cost_usd_total": 0.008833,
+        "elapsed_median_sec": 17.326
+      },
+      "onesh": {
+        "runs": 4,
+        "successes": 4,
+        "success_rate": 1.0,
+        "miss_input_tokens": 49341,
+        "cache_hit_tokens": 162048,
+        "cache_hit_rate": 0.7666,
+        "cost_usd_total": 0.030441,
+        "elapsed_median_sec": 67.642
+      }
+    },
+    "multi_file_edit": {
+      "omp": {
+        "runs": 2,
+        "successes": 2,
+        "success_rate": 1.0,
+        "miss_input_tokens": 4238,
+        "cache_hit_tokens": 70912,
+        "cache_hit_rate": 0.9436,
+        "cost_usd_total": 0.002209,
+        "elapsed_median_sec": 9.87
+      },
+      "onesh": {
+        "runs": 2,
+        "successes": 1,
+        "success_rate": 0.5,
+        "miss_input_tokens": 5932,
+        "cache_hit_tokens": 9728,
+        "cache_hit_rate": 0.6212,
+        "cost_usd_total": 0.003321,
+        "elapsed_median_sec": 15.716
+      }
+    },
+    "parallel": {
+      "omp": {
+        "runs": 4,
+        "successes": 4,
+        "success_rate": 1.0,
+        "miss_input_tokens": 13933,
+        "cache_hit_tokens": 214272,
+        "cache_hit_rate": 0.9389,
+        "cost_usd_total": 0.005667,
+        "elapsed_median_sec": 16.791
+      },
+      "onesh": {
+        "runs": 4,
+        "successes": 4,
+        "success_rate": 1.0,
+        "miss_input_tokens": 23572,
+        "cache_hit_tokens": 55168,
+        "cache_hit_rate": 0.7006,
+        "cost_usd_total": 0.010144,
+        "elapsed_median_sec": 23.474
+      }
+    },
+    "spec_implementation": {
+      "omp": {
+        "runs": 4,
+        "successes": 4,
+        "success_rate": 1.0,
+        "miss_input_tokens": 8747,
+        "cache_hit_tokens": 202496,
+        "cache_hit_rate": 0.9586,
+        "cost_usd_total": 0.006792,
+        "elapsed_median_sec": 14.779
+      },
+      "onesh": {
+        "runs": 4,
+        "successes": 4,
+        "success_rate": 1.0,
+        "miss_input_tokens": 17925,
+        "cache_hit_tokens": 51456,
+        "cache_hit_rate": 0.7416,
+        "cost_usd_total": 0.012788,
+        "elapsed_median_sec": 33.752
+      }
+    }
+  },
+  "runs": 48
+}
+EXIT=0

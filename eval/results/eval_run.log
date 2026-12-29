@@ -1,0 +1,278 @@
+[1/120] exp_count trial=0 onesh PASS check=0 exit=0 14.654s req=4 miss=2411 hit=256
+[2/120] exp_count trial=0 omp PASS check=0 exit=0 7.23s req=4 miss=7585 hit=33024
+[3/120] exp_count trial=1 omp PASS check=0 exit=0 10.564s req=3 miss=10479 hit=19712
+[4/120] exp_count trial=1 onesh PASS check=0 exit=0 6.592s req=4 miss=997 hit=1536
+[5/120] exp_count trial=2 onesh PASS check=0 exit=0 11.185s req=4 miss=2445 hit=256
+[6/120] exp_count trial=2 omp PASS check=0 exit=0 7.136s req=4 miss=10919 hit=29696
+[7/120] exp_config trial=0 omp PASS check=0 exit=0 10.196s req=4 miss=10034 hit=30464
+[8/120] exp_config trial=0 onesh PASS check=0 exit=0 5.332s req=3 miss=1224 hit=768
+[9/120] exp_config trial=1 onesh PASS check=0 exit=0 5.18s req=3 miss=951 hit=1024
+[10/120] exp_config trial=1 omp PASS check=0 exit=0 16.97s req=4 miss=10730 hit=29952
+[11/120] exp_config trial=2 omp PASS check=0 exit=0 5.039s req=3 miss=753 hit=29440
+[12/120] exp_config trial=2 onesh PASS check=0 exit=0 4.989s req=3 miss=967 hit=768
+[13/120] exp_todo_lines trial=0 onesh PASS check=0 exit=0 6.978s req=4 miss=1046 hit=1536
+[14/120] exp_todo_lines trial=0 omp PASS check=0 exit=0 6.321s req=3 miss=1069 hit=29440
+[15/120] exp_todo_lines trial=1 omp PASS check=0 exit=0 9.476s req=4 miss=1196 hit=39936
+[16/120] exp_todo_lines trial=1 onesh PASS check=0 exit=0 10.296s req=6 miss=1839 hit=3328
+[17/120] exp_todo_lines trial=2 onesh PASS check=0 exit=0 7.501s req=4 miss=1313 hit=1536
+[18/120] exp_todo_lines trial=2 omp PASS check=0 exit=0 9.543s req=3 miss=815 hit=29440
+[19/120] exp_pyfiles trial=0 omp PASS check=0 exit=0 26.008s req=4 miss=1161 hit=40064
+[20/120] exp_pyfiles trial=0 onesh PASS check=0 exit=0 7.301s req=4 miss=1829 hit=1536
+[21/120] exp_pyfiles trial=1 onesh PASS check=0 exit=0 33.153s req=3 miss=878 hit=1024
+[22/120] exp_pyfiles trial=1 omp PASS check=0 exit=0 12.509s req=4 miss=1292 hit=39936
+[23/120] exp_pyfiles trial=2 omp PASS check=0 exit=0 10.416s req=3 miss=1023 hit=29440
+[24/120] exp_pyfiles trial=2 onesh PASS check=0 exit=0 10.98s req=4 miss=1301 hit=1280
+[25/120] edit_rename trial=0 onesh PASS check=0 exit=0 19.756s req=9 miss=4344 hit=13824
+[26/120] edit_rename trial=0 omp PASS check=0 exit=0 11.747s req=6 miss=11193 hit=52736
+[27/120] edit_rename trial=1 omp PASS check=0 exit=0 53.813s req=6 miss=1932 hit=62080
+[28/120] edit_rename trial=1 onesh PASS check=0 exit=0 9.737s req=5 miss=1611 hit=3584
+[29/120] edit_rename trial=2 onesh PASS check=0 exit=0 17.867s req=8 miss=3650 hit=10240
+[30/120] edit_rename trial=2 omp PASS check=0 exit=0 10.815s req=6 miss=8468 hit=56576
+[31/120] edit_add_tests trial=0 omp PASS check=0 exit=0 7.619s req=4 miss=10981 hit=29952
+[32/120] edit_add_tests trial=0 onesh PASS check=0 exit=0 12.304s req=4 miss=2556 hit=2304
+[33/120] edit_add_tests trial=1 onesh PASS check=0 exit=0 19.976s req=8 miss=4502 hit=11008
+[34/120] edit_add_tests trial=1 omp PASS check=0 exit=0 7.358s req=4 miss=1312 hit=39680
+[35/120] edit_add_tests trial=2 omp PASS check=0 exit=0 7.861s req=4 miss=7143 hit=34048
+[36/120] edit_add_tests trial=2 onesh PASS check=0 exit=0 12.721s req=6 miss=3049 hit=4608
+[37/120] edit_versions trial=0 onesh PASS check=0 exit=0 7.303s req=4 miss=1877 hit=1536
+[38/120] edit_versions trial=0 omp PASS check=0 exit=0 23.46s req=3 miss=1009 hit=29696
+[39/120] edit_versions trial=1 omp PASS check=0 exit=0 16.338s req=4 miss=962 hit=40320
+[40/120] edit_versions trial=1 onesh PASS check=0 exit=0 15.561s req=8 miss=3002 hit=9216
+[41/120] edit_versions trial=2 onesh PASS check=0 exit=0 45.369s req=7 miss=2318 hit=7552
+[42/120] edit_versions trial=2 omp PASS check=0 exit=0 8.759s req=5 miss=7525 hit=44032
+[43/120] edit_upper_flag trial=0 omp PASS check=0 exit=0 13.587s req=5 miss=11659 hit=41984
+[44/120] edit_upper_flag trial=0 onesh PASS check=0 exit=0 48.271s req=6 miss=1959 hit=4480
+[45/120] edit_upper_flag trial=1 onesh PASS check=0 exit=0 11.133s req=5 miss=1935 hit=3072
+[46/120] edit_upper_flag trial=1 omp PASS check=0 exit=0 8.728s req=4 miss=994 hit=39936
+[47/120] edit_upper_flag trial=2 omp PASS check=0 exit=0 9.872s req=4 miss=1187 hit=40192
+[48/120] edit_upper_flag trial=2 onesh PASS check=0 exit=0 6.563s req=3 miss=1054 hit=1024
+[49/120] bug_offbyone trial=0 onesh PASS check=0 exit=0 8.651s req=5 miss=2268 hit=2560
+[50/120] bug_offbyone trial=0 omp PASS check=0 exit=0 8.927s req=5 miss=1445 hit=51200
+[51/120] bug_offbyone trial=1 omp PASS check=0 exit=0 10.802s req=6 miss=1772 hit=61184
+[52/120] bug_offbyone trial=1 onesh PASS check=0 exit=0 8.823s req=5 miss=1939 hit=2816
+[53/120] bug_offbyone trial=2 onesh PASS check=0 exit=0 8.063s req=5 miss=2058 hit=2560
+[54/120] bug_offbyone trial=2 omp PASS check=0 exit=0 10.227s req=6 miss=1838 hit=60928
+[55/120] bug_split_once trial=0 omp PASS check=0 exit=0 7.501s req=4 miss=1262 hit=39936
+[56/120] bug_split_once trial=0 onesh PASS check=0 exit=0 8.637s req=5 miss=2304 hit=2048
+[57/120] bug_split_once trial=1 onesh PASS check=0 exit=0 7.111s req=4 miss=1466 hit=2304
+[58/120] bug_split_once trial=1 omp PASS check=0 exit=0 18.526s req=6 miss=2102 hit=60928
+[59/120] bug_split_once trial=2 omp PASS check=0 exit=0 6.898s req=4 miss=1228 hit=40448
+[60/120] bug_split_once trial=2 onesh PASS check=0 exit=0 14.125s req=7 miss=4475 hit=4096
+[61/120] bug_shell_greet trial=0 onesh PASS check=0 exit=0 7.238s req=4 miss=1355 hit=1792
+[62/120] bug_shell_greet trial=0 omp PASS check=0 exit=0 6.591s req=4 miss=1356 hit=39424
+[63/120] bug_shell_greet trial=1 omp PASS check=0 exit=0 7.14s req=4 miss=11144 hit=30720
+[64/120] bug_shell_greet trial=1 onesh PASS check=0 exit=0 14.021s req=7 miss=2209 hit=5888
+[65/120] bug_shell_greet trial=2 onesh PASS check=0 exit=0 5.753s req=3 miss=1373 hit=768
+[66/120] bug_shell_greet trial=2 omp PASS check=0 exit=0 5.076s req=3 miss=914 hit=29440
+[67/120] bug_csv_quotes trial=0 omp PASS check=0 exit=0 7.541s req=4 miss=1275 hit=40192
+[68/120] bug_csv_quotes trial=0 onesh PASS check=0 exit=0 14.352s req=8 miss=3287 hit=7424
+[69/120] bug_csv_quotes trial=1 onesh PASS check=0 exit=0 7.358s req=4 miss=1639 hit=2048
+[70/120] bug_csv_quotes trial=1 omp PASS check=0 exit=0 8.801s req=5 miss=11479 hit=40448
+[71/120] bug_csv_quotes trial=2 omp PASS check=0 exit=0 16.245s req=5 miss=1693 hit=50688
+[72/120] bug_csv_quotes trial=2 onesh PASS check=0 exit=0 8.983s req=5 miss=1875 hit=2816
+[73/120] par_summary_services trial=0 onesh PASS check=0 exit=0 7.229s req=4 miss=1569 hit=1536
+[74/120] par_summary_services trial=0 omp PASS check=0 exit=0 7.11s req=4 miss=1218 hit=39680
+[75/120] par_summary_services trial=1 omp PASS check=0 exit=0 8.427s req=5 miss=1529 hit=49664
+[76/120] par_summary_services trial=1 onesh PASS check=0 exit=0 8.432s req=4 miss=2023 hit=2304
+[77/120] par_summary_services trial=2 onesh PASS check=0 exit=0 7.924s req=4 miss=1590 hit=2304
+[78/120] par_summary_services trial=2 omp PASS check=0 exit=0 14.132s req=5 miss=1803 hit=50688
+[79/120] par_audit_modules trial=0 omp PASS check=0 exit=0 8.5s req=3 miss=757 hit=29824
+[80/120] par_audit_modules trial=0 onesh PASS check=0 exit=0 8.18s req=3 miss=666 hit=1152
+[81/120] par_audit_modules trial=1 onesh PASS check=0 exit=0 8.355s req=3 miss=1636 hit=1024
+[82/120] par_audit_modules trial=1 omp PASS check=0 exit=0 8.413s req=4 miss=1405 hit=39680
+[83/120] par_audit_modules trial=2 omp PASS check=0 exit=0 8.831s req=4 miss=1100 hit=39680
+[84/120] par_audit_modules trial=2 onesh PASS check=0 exit=0 5.249s req=3 miss=596 hit=1536
+[85/120] par_region_totals trial=0 onesh PASS check=0 exit=0 7.399s req=4 miss=1930 hit=1792
+[86/120] par_region_totals trial=0 omp PASS check=0 exit=0 9.711s req=5 miss=1610 hit=50176
+[87/120] par_region_totals trial=1 omp PASS check=0 exit=0 14.257s req=5 miss=1195 hit=51584
+[88/120] par_region_totals trial=1 onesh PASS check=0 exit=0 13.178s req=4 miss=1061 hit=2304
+[89/120] par_region_totals trial=2 onesh PASS check=0 exit=0 20.69s req=5 miss=1118 hit=3200
+[90/120] par_region_totals trial=2 omp PASS check=0 exit=0 22.929s req=5 miss=908 hit=50432
+[91/120] par_fix_three trial=0 omp PASS check=0 exit=0 30.263s req=7 miss=3202 hit=76288
+[92/120] par_fix_three trial=0 onesh PASS check=0 exit=0 13.252s req=6 miss=2980 hit=7296
+[93/120] par_fix_three trial=1 onesh PASS check=0 exit=0 9.008s req=4 miss=1537 hit=2560
+[94/120] par_fix_three trial=1 omp PASS check=0 exit=0 21.416s req=6 miss=2626 hit=62208
+[95/120] par_fix_three trial=2 omp PASS check=0 exit=0 18.869s req=5 miss=2639 hit=51968
+[96/120] par_fix_three trial=2 onesh PASS check=0 exit=0 15.972s req=5 miss=2225 hit=3072
+[97/120] goal_pipeline trial=0 onesh PASS check=0 exit=0 38.605s req=7 miss=4587 hit=6016
+[98/120] goal_pipeline trial=0 omp PASS check=0 exit=0 7.907s req=4 miss=10898 hit=30464
+[99/120] goal_pipeline trial=1 omp PASS check=0 exit=0 9.749s req=5 miss=1492 hit=50944
+[100/120] goal_pipeline trial=1 onesh PASS check=0 exit=0 18.198s req=7 miss=6060 hit=6144
+[101/120] goal_pipeline trial=2 onesh PASS check=0 exit=0 29.935s req=6 miss=3701 hit=3840
+[102/120] goal_pipeline trial=2 omp PASS check=0 exit=0 14.709s req=5 miss=1855 hit=50688
+[103/120] goal_docs_module trial=0 omp PASS check=0 exit=0 14.719s req=5 miss=1722 hit=50176
+[104/120] goal_docs_module trial=0 onesh PASS check=0 exit=0 10.556s req=4 miss=2784 hit=768
+[105/120] goal_docs_module trial=1 onesh PASS check=0 exit=0 9.257s req=5 miss=3601 hit=2048
+[106/120] goal_docs_module trial=1 omp PASS check=0 exit=0 11.684s req=4 miss=1388 hit=40448
+[107/120] goal_docs_module trial=2 omp PASS check=0 exit=0 8.028s req=4 miss=1119 hit=40448
+[108/120] goal_docs_module trial=2 onesh PASS check=0 exit=0 14.331s req=6 miss=3807 hit=3072
+[109/120] goal_fix_median trial=0 onesh PASS check=0 exit=0 18.815s req=9 miss=6638 hit=10240
+[110/120] goal_fix_median trial=0 omp PASS check=0 exit=0 7.934s req=4 miss=10977 hit=30464
+[111/120] goal_fix_median trial=1 omp PASS check=0 exit=0 9.033s req=4 miss=1250 hit=40704
+[112/120] goal_fix_median trial=1 onesh PASS check=0 exit=0 9.358s req=4 miss=2296 hit=1536
+[113/120] goal_fix_median trial=2 onesh PASS check=0 exit=0 8.14s req=4 miss=2512 hit=1536
+[114/120] goal_fix_median trial=2 omp PASS check=0 exit=0 11.679s req=5 miss=1517 hit=51456
+[115/120] goal_three_stage trial=0 omp PASS check=0 exit=0 22.42s req=5 miss=4153 hit=55552
+[116/120] goal_three_stage trial=0 onesh PASS check=0 exit=0 36.174s req=7 miss=4583 hit=7552
+[117/120] goal_three_stage trial=1 onesh PASS check=0 exit=0 29.866s req=10 miss=7095 hit=18176
+[118/120] goal_three_stage trial=1 omp FAIL check=1 exit=0 18.678s req=4 miss=2516 hit=40960
+[119/120] goal_three_stage trial=2 omp PASS check=0 exit=0 16.454s req=4 miss=1594 hit=44032
+[120/120] goal_three_stage trial=2 onesh PASS check=0 exit=0 54.87s req=11 miss=14442 hit=31232
+{
+  "systems": {
+    "omp": {
+      "runs": 60,
+      "successes": 59,
+      "success_rate": 0.9833,
+      "usage_reported_runs": 60,
+      "cache_reported_runs": 60,
+      "prompt_tokens_total": 2774922,
+      "miss_input_tokens": 219402,
+      "cache_hit_tokens": 2555520,
+      "output_tokens": 35781,
+      "cache_hit_rate": 0.9209,
+      "cost_usd_total": 0.062045,
+      "miss_input_per_success": 3718.7,
+      "cost_per_success_usd": 0.001052,
+      "elapsed_median_sec": 9.811,
+      "elapsed_p90_sec": 21.416,
+      "timeouts": 0,
+      "check_failures": 1,
+      "process_failures": 0
+    },
+    "onesh": {
+      "runs": 60,
+      "successes": 60,
+      "success_rate": 1.0,
+      "usage_reported_runs": 60,
+      "cache_reported_runs": 60,
+      "prompt_tokens_total": 402999,
+      "miss_input_tokens": 156343,
+      "cache_hit_tokens": 246656,
+      "output_tokens": 54665,
+      "cache_hit_rate": 0.6121,
+      "cost_usd_total": 0.05699,
+      "miss_input_per_success": 2605.7,
+      "cost_per_success_usd": 0.00095,
+      "elapsed_median_sec": 10.017,
+      "elapsed_p90_sec": 29.935,
+      "timeouts": 0,
+      "check_failures": 0,
+      "process_failures": 0
+    }
+  },
+  "categories": {
+    "bug_fix": {
+      "omp": {
+        "runs": 12,
+        "successes": 12,
+        "success_rate": 1.0,
+        "miss_input_tokens": 37508,
+        "cache_hit_tokens": 545536,
+        "cache_hit_rate": 0.9357,
+        "cost_usd_total": 0.00989,
+        "elapsed_median_sec": 8.171
+      },
+      "onesh": {
+        "runs": 12,
+        "successes": 12,
+        "success_rate": 1.0,
+        "miss_input_tokens": 26248,
+        "cache_hit_tokens": 37120,
+        "cache_hit_rate": 0.5858,
+        "cost_usd_total": 0.008159,
+        "elapsed_median_sec": 8.644
+      }
+    },
+    "exploration": {
+      "omp": {
+        "runs": 12,
+        "successes": 12,
+        "success_rate": 1.0,
+        "miss_input_tokens": 57056,
+        "cache_hit_tokens": 380544,
+        "cache_hit_rate": 0.8696,
+        "cost_usd_total": 0.012057,
+        "elapsed_median_sec": 9.869
+      },
+      "onesh": {
+        "runs": 12,
+        "successes": 12,
+        "success_rate": 1.0,
+        "miss_input_tokens": 17201,
+        "cache_hit_tokens": 14848,
+        "cache_hit_rate": 0.4633,
+        "cost_usd_total": 0.005335,
+        "elapsed_median_sec": 7.401
+      }
+    },
+    "long_goal": {
+      "omp": {
+        "runs": 12,
+        "successes": 11,
+        "success_rate": 0.9167,
+        "miss_input_tokens": 40481,
+        "cache_hit_tokens": 526336,
+        "cache_hit_rate": 0.9286,
+        "cost_usd_total": 0.015461,
+        "elapsed_median_sec": 11.681
+      },
+      "onesh": {
+        "runs": 12,
+        "successes": 12,
+        "success_rate": 1.0,
+        "miss_input_tokens": 62106,
+        "cache_hit_tokens": 92160,
+        "cache_hit_rate": 0.5974,
+        "cost_usd_total": 0.022632,
+        "elapsed_median_sec": 18.507
+      }
+    },
+    "multi_file_edit": {
+      "omp": {
+        "runs": 12,
+        "successes": 12,
+        "success_rate": 1.0,
+        "miss_input_tokens": 64365,
+        "cache_hit_tokens": 511232,
+        "cache_hit_rate": 0.8882,
+        "cost_usd_total": 0.015178,
+        "elapsed_median_sec": 10.343
+      },
+      "onesh": {
+        "runs": 12,
+        "successes": 12,
+        "success_rate": 1.0,
+        "miss_input_tokens": 31857,
+        "cache_hit_tokens": 72448,
+        "cache_hit_rate": 0.6946,
+        "cost_usd_total": 0.013295,
+        "elapsed_median_sec": 14.141
+      }
+    },
+    "parallel_investigation": {
+      "omp": {
+        "runs": 12,
+        "successes": 12,
+        "success_rate": 1.0,
+        "miss_input_tokens": 19992,
+        "cache_hit_tokens": 591872,
+        "cache_hit_rate": 0.9673,
+        "cost_usd_total": 0.009459,
+        "elapsed_median_sec": 11.921
+      },
+      "onesh": {
+        "runs": 12,
+        "successes": 12,
+        "success_rate": 1.0,
+        "miss_input_tokens": 18931,
+        "cache_hit_tokens": 30080,
+        "cache_hit_rate": 0.6137,
+        "cost_usd_total": 0.007568,
+        "elapsed_median_sec": 8.393
+      }
+    }
+  },
+  "runs": 120
+}
+EXIT=0

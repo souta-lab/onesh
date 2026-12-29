@@ -1,0 +1,20 @@
+{
+  "date_utc": "2026-12-29",
+  "provider": "opencode-go",
+  "endpoint": "https://opencode.ai/inference/go/openai/v1",
+  "model": "deepseek-v4.1-flash",
+  "method": "OneSH CLI first-request prompt_tokens for trivial user prompt 'Reply OK' (same probe as v02 totals), with thinking/reasoning_effort/max_tokens configured",
+  "raw_measurements": {
+    "user_only_reply_ok": 32,
+    "onesh_cli_first_request_reply_ok": 461,
+    "v02_onesh_cli_first_request_reply_ok": 445,
+    "delta_vs_v02": 16
+  },
+  "derivation": {
+    "note": "v02 System+Bash estimate was 178 tokens (derived by holding provider framing 235 tokens constant). The current prompt/tool request is +16 prompt tokens vs v02, giving 194 tokens.",
+    "system_plus_bash_estimate": 194,
+    "target": 200,
+    "within_target": true
+  },
+  "caveat": "Derived relative to v02; raw CLI prompt_tokens above is directly measured. Provider tool framing is not separable without a no-tool direct request."
+}

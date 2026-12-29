@@ -1,0 +1,21 @@
+{
+  "date_utc": "2026-12-28",
+  "provider": "opencode-go",
+  "endpoint": "https://opencode.ai/inference/go/openai/v1",
+  "model": "deepseek-v4.1-flash",
+  "method": "direct OpenAI-compatible Chat Completions requests (stream=false), prompt 'Reply with exactly: OK'; provider-reported prompt_tokens",
+  "cases": [
+    {"case": "user_only", "prompt_tokens": 35},
+    {"case": "user_plus_onesh_system_prompt", "prompt_tokens": 98},
+    {"case": "user_plus_system_plus_minimal_dummy_tool", "prompt_tokens": 333},
+    {"case": "user_plus_system_plus_onesh_bash_tool", "prompt_tokens": 388}
+  ],
+  "derived": {
+    "system_prompt_tokens": 63,
+    "onesh_bash_definition_additional_tokens": 55,
+    "system_plus_bash_definition_tokens": 118,
+    "provider_tool_use_framing_tokens": 235,
+    "onesh_cli_first_request_tokens_trivial_probe": 389
+  },
+  "note": "System + Bash definition is 118 tokens (target <=200); the remaining ~235 tokens are provider-side tool-use framing when any tools are present. CLI probe includes stream_options and user prompt."
+}

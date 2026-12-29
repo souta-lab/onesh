@@ -1,0 +1,69 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test (Linux x86_64)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends tmux
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@1.100.1
+        with:
+          components: rustfmt, clippy
+
+      - name: Cache Cargo artifacts
+        uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: linux-x86_64
+
+      - name: Fetch pinned CLI bundles
+        run: ./scripts/fetch-bundles.sh
+
+      - name: Check formatting
+        run: cargo fmt -- --check
+
+      - name: Lint
+        run: cargo clippy --all-targets -- -D warnings
+
+      - name: Run test suite
+        run: cargo test -- --test-threads=1
+        env:
+          RUST_BACKTRACE: "1"
+
+      - name: Build release binary
+        run: cargo build --release
+
+      - name: Smoke test release binary
+        run: |
+          ./target/release/onesh --version
+          ./target/release/onesh --version --verbose
+          ./target/release/onesh search --help
+
+      - name: Upload release binary
+        uses: actions/upload-artifact@v4
+        with:
+          name: onesh-x86_64-unknown-linux-gnu
+          path: target/release/onesh
+          if-no-files-found: error

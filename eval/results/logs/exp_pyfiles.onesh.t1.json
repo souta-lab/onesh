@@ -1,0 +1,38 @@
+{
+  "task": "exp_pyfiles",
+  "system": "onesh",
+  "trial": 1,
+  "metrics": {
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_sec": 33.153,
+    "requests": 3,
+    "prompt_tokens_total": 1902,
+    "miss_input_tokens": 878,
+    "cache_hit_tokens": 1024,
+    "output_tokens": 197,
+    "cost_usd": 0.00025297,
+    "cache_reported": true,
+    "usage_reported": true,
+    "tool_calls": 2,
+    "used_agent_cli": false,
+    "used_instructions_cli": false,
+    "goal_status": null,
+    "judge_error": null,
+    "final_answer": "Wrote `pyfiles.txt` with 6 Python files, sorted lexicographically:\n\n```\npkg/__init__.py\npkg/models/item.py\npkg/models/user.py\npkg/util/a.py\npkg/util/b.py\nscripts/run.py\n```",
+    "cache_hit_rate": 0.5383806519453207,
+    "args": [
+      "/home/s0u7a/projects/onesh/target/release/onesh",
+      "-C",
+      "/tmp/onesh-eval-exp_pyfiles-onesh-1-mrhg1rhr/ws",
+      "-p",
+      "List all Python source files (*.py) in the repository, relative to the repository root, sorted lexicographically. Write one path per line to pyfiles.txt.",
+      "--json"
+    ]
+  },
+  "stdout": "{\n  \"final_answer\": \"Wrote `pyfiles.txt` with 6 Python files, sorted lexicographically:\\n\\n```\\npkg/__init__.py\\npkg/models/item.py\\npkg/models/user.py\\npkg/util/a.py\\npkg/util/b.py\\nscripts/run.py\\n```\",\n  \"model\": \"opencode-go/deepseek-v4.1-flash\",\n  \"session_id\": \"20261228-120557-97da4455\",\n  \"stats\": {\n    \"cache_hit_tokens\": 1024,\n    \"cache_miss_tokens\": 878,\n    \"compactions\": 0,\n    \"estimated_cost_usd\": 0.00025297199999999996,\n    \"input_tokens\": 1902,\n    \"last_duration_ms\": 6387,\n    \"last_gen_tps\": 9.237513699702522,\n    \"last_input_tokens\": 823,\n    \"last_output_tokens\": 59,\n    \"output_tokens\": 197,\n    \"requests\": 3,\n    \"usage_missing_responses\": 0\n  }\n}\n",
+  "stderr": "[tool] $ {\"command\": \"ls -la; git rev-parse --show-toplevel 2>/dev/null\"}\n[tool] exit=128 duration=4ms\n[tool] $ {\"command\": \"find . -name '*.py' -type f | sed 's|^\\\\./||' | LC_ALL=C sort > pyfiles.txt; cat pyfiles.txt\"}\n[tool] exit=0 duration=4ms\n",
+  "check_exit": 0,
+  "check_stdout": "",
+  "check_stderr": ""
+}

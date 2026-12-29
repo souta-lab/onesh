@@ -1,0 +1,38 @@
+{
+  "task": "bug_split_once",
+  "system": "onesh",
+  "trial": 2,
+  "metrics": {
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_sec": 14.125,
+    "requests": 7,
+    "prompt_tokens_total": 8571,
+    "miss_input_tokens": 4475,
+    "cache_hit_tokens": 4096,
+    "output_tokens": 991,
+    "cost_usd": 0.00127814,
+    "cache_reported": true,
+    "usage_reported": true,
+    "tool_calls": 6,
+    "used_agent_cli": false,
+    "used_instructions_cli": false,
+    "goal_status": null,
+    "judge_error": null,
+    "final_answer": "Fixed and verified.\n\n**The bug:** `parseline.py` had `line.split('=')`, which splits on *every* `=` occurrence. For input `'a=b=c'` that produces 3 elements, so the two-target unpacking `key, value = ...` raised `ValueError: too many values to unpack (expected 2, got 3)`.\n\n**The fix:** `line.split('=', 1)` \u2014 the `maxsplit=1` argument restricts the split to the first `=` only, so everything after it (including any further `=`) stays in the value:\n\n```python\ndef parse_kv(line):\n    key, value = line.split('=', 1)\n    return key.strip(), value.strip()\n```\n\n**Verification:**\n- Before: 3 tests run, 1 error (`test_equals_in_value`), `FAILED (errors=1)`.\n- After: all 3 tests pass (`test_equals_in_value`, `test_simple`, `test_spaces_and_empty`) via both `python3 -m unittest` and direct `python3 test_parseline.py` \u2014 `OK`.\n- Extra spot-checks confirm only the first `=` splits: `'a=b=c=d'` \u2192 `('a', 'b=c=d')` and `'k=  x = y  '` \u2192 `('k', 'x = y')`, while whitespace stripping and the empty-value case still behave as before.",
+    "cache_hit_rate": 0.4778905611947264,
+    "args": [
+      "/home/s0u7a/projects/onesh/target/release/onesh",
+      "-C",
+      "/tmp/onesh-eval-bug_split_once-onesh-2-sp9weg0i/ws",
+      "-p",
+      "Run test_parseline.py, find and fix the parsing bug in parseline.py so that only the first '=' separates key and value, then verify the tests pass.",
+      "--json"
+    ]
+  },
+  "stdout": "{\n  \"final_answer\": \"Fixed and verified.\\n\\n**The bug:** `parseline.py` had `line.split('=')`, which splits on *every* `=` occurrence. For input `'a=b=c'` that produces 3 elements, so the two-target unpacking `key, value = ...` raised `ValueError: too many values to unpack (expected 2, got 3)`.\\n\\n**The fix:** `line.split('=', 1)` \u2014 the `maxsplit=1` argument restricts the split to the first `=` only, so everything after it (including any further `=`) stays in the value:\\n\\n```python\\ndef parse_kv(line):\\n    key, value = line.split('=', 1)\\n    return key.strip(), value.strip()\\n```\\n\\n**Verification:**\\n- Before: 3 tests run, 1 error (`test_equals_in_value`), `FAILED (errors=1)`.\\n- After: all 3 tests pass (`test_equals_in_value`, `test_simple`, `test_spaces_and_empty`) via both `python3 -m unittest` and direct `python3 test_parseline.py` \u2014 `OK`.\\n- Extra spot-checks confirm only the first `=` splits: `'a=b=c=d'` \u2192 `('a', 'b=c=d')` and `'k=  x = y  '` \u2192 `('k', 'x = y')`, while whitespace stripping and the empty-value case still behave as before.\",\n  \"model\": \"opencode-go/deepseek-v4.1-flash\",\n  \"session_id\": \"20261228-121538-717f91cd\",\n  \"stats\": {\n    \"cache_hit_tokens\": 4096,\n    \"cache_miss_tokens\": 4475,\n    \"compactions\": 0,\n    \"estimated_cost_usd\": 0.0012781379999999998,\n    \"input_tokens\": 8571,\n    \"last_duration_ms\": 3040,\n    \"last_gen_tps\": 102.96052631578947,\n    \"last_input_tokens\": 1970,\n    \"last_output_tokens\": 313,\n    \"output_tokens\": 991,\n    \"requests\": 7,\n    \"usage_missing_responses\": 0\n  }\n}\n",
+  "stderr": "[tool] $ {\"command\": \"ls -la; find . -name \\\"parseline*\\\" -o -name \\\"test_parseline*\\\" | head -50\"}\n[tool] exit=0 duration=11ms\n[tool] $ {\"command\": \"cat -A parseline.py; echo ---; cat test_parseline.py\"}\n[tool] exit=0 duration=6ms\n[tool] $ {\"command\": \"python3 -m unittest -v test_parseline 2>&1 | tail -30\"}\n[tool] exit=0 duration=66ms\n[tool] $ {\"command\": \"cat > parseline.py <<'EOF'\\ndef parse_kv(line):\\n    key, value = line.split('=', 1)\\n    return key.strip(), value.strip()\\nEOF\\ncat parseline.py\"\u2026\n[tool] exit=0 duration=8ms\n[tool] $ {\"command\": \"python3 -m unittest -v test_parseline 2>&1 | tail -20; echo \\\"=== direct run ===\\\"; python3 test_parseline.py 2>&1 | tail -10\"}\n[tool] exit=0 duration=132ms\n[tool] $ {\"command\": \"python3 -c \\\"\\nfrom parseline import parse_kv\\nfor s in ['a=b', 'a=b=c', 'a=b=c=d', ' key = value ', 'empty=', 'k=  x = y  ']:\\n    print(repr(s), \u2026\n[tool] exit=0 duration=12ms\n",
+  "check_exit": 0,
+  "check_stdout": "",
+  "check_stderr": "----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n"
+}

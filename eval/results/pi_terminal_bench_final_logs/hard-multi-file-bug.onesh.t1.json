@@ -1,0 +1,31 @@
+{
+  "metrics": {
+    "task": "hard-multi-file-bug",
+    "category": "hard",
+    "system": "onesh",
+    "trial": 1,
+    "success": true,
+    "check_exit": 0,
+    "exit_code": 0,
+    "timed_out": false,
+    "changed_files": true,
+    "elapsed_sec": 6.308,
+    "requests": 3,
+    "tool_calls": 2,
+    "usage_reported": true,
+    "cache_reported": true,
+    "prompt_tokens_total": 5539,
+    "miss_input_tokens": 2211,
+    "cache_hit_tokens": 3328,
+    "output_tokens": 664,
+    "cost_usd": 0.00074003,
+    "final_answer_preview": "All bugs fixed in `/tmp/ptb-onesh-hard-multi-file-bug-yw9b1jqw/ws`; `test_multi_file.py` reports 6/6 passed.\n\n- **models.py**: `Product.total_value` now multiplies price \u00d7 quantity; `Inventory.add_product` merges into an existing product (updating quantity/price) instead of appending duplicates.\n- **service.py**: `process_orders` subtracts ordered quantity; `restock` passes `(name, price, quantity)` in the correct argument order.",
+    "check_stdout_tail": "6/6 tests passed\n",
+    "check_stderr_tail": ""
+  },
+  "stdout": "{\n  \"final_answer\": \"All bugs fixed in `/tmp/ptb-onesh-hard-multi-file-bug-yw9b1jqw/ws`; `test_multi_file.py` reports 6/6 passed.\\n\\n- **models.py**: `Product.total_value` now multiplies price \u00d7 quantity; `Inventory.add_product` merges into an existing product (updating quantity/price) instead of appending duplicates.\\n- **service.py**: `process_orders` subtracts ordered quantity; `restock` passes `(name, price, quantity)` in the correct argument order.\",\n  \"model\": \"opencode-go/deepseek-v4.1-flash\",\n  \"session_id\": \"20261229-050324-bebf9f89\",\n  \"stats\": {\n    \"cache_hit_tokens\": 3328,\n    \"cache_miss_tokens\": 2211,\n    \"compactions\": 0,\n    \"estimated_cost_usd\": 0.0007400339999999999,\n    \"input_tokens\": 5539,\n    \"last_duration_ms\": 1709,\n    \"last_gen_tps\": 69.63136337039204,\n    \"last_input_tokens\": 2769,\n    \"last_output_tokens\": 119,\n    \"output_tokens\": 664,\n    \"requests\": 3,\n    \"usage_missing_responses\": 0\n  }\n}\n",
+  "stderr": "[tool] $ {\"command\": \"cd /tmp/ptb-onesh-hard-multi-file-bug-yw9b1jqw/ws && ls -la && for f in *.py; do echo \\\"=== $f ===\\\"; cat -n \\\"$f\\\"; done\"}\n[tool] exit=0 duration=20ms\n[tool] $ {\"command\": \"cd /tmp/ptb-onesh-hard-multi-file-bug-yw9b1jqw/ws && python3 - <<'EOF'\\nimport re\\nm = open('models.py').read()\\nm = m.replace(\\\"        return sel\u2026\n[tool] exit=0 duration=100ms\n",
+  "check_stdout": "6/6 tests passed\n",
+  "check_stderr": "",
+  "session_log_path": "eval/results/pi_terminal_bench_final_logs/hard-multi-file-bug.onesh.t1.session.jsonl"
+}

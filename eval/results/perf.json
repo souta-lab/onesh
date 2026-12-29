@@ -1,0 +1,53 @@
+{
+  "timestamp_utc": "2026-12-28T12:31:55Z",
+  "local": {
+    "binary": "/home/s0u7a/projects/onesh/target/release/onesh",
+    "binary_size_bytes": 21995032,
+    "version_startup": {
+      "min_ms": 1.54,
+      "median_ms": 3.72,
+      "p90_ms": 10.3,
+      "mean_ms": 4.76,
+      "samples": 20
+    },
+    "startup_to_first_api_request_local_mock": {
+      "min_ms": 8.89,
+      "median_ms": 12.78,
+      "p90_ms": 28.12,
+      "mean_ms": 16.16,
+      "samples": 10
+    },
+    "waiting_rss_kb": {
+      "samples": 36,
+      "median_kb": 8104.0,
+      "max_kb": 8104
+    },
+    "method": "local mock HTTP server; release binary; pre-extracted bundle; startup measured from process spawn to mock receiving request"
+  },
+  "fixed_overhead_live": {
+    "prompt": "Reply with exactly: OK",
+    "model": "opencode-go/deepseek-v4.1-flash",
+    "onesh": {
+      "exit_code": 0,
+      "requests": 1,
+      "first_request_input_tokens": 389,
+      "total_input_tokens": 389,
+      "output_tokens": 110,
+      "cost_usd": 8.6718e-05,
+      "elapsed_sec": 1.785,
+      "final_answer": "OK"
+    },
+    "omp": {
+      "exit_code": 0,
+      "requests": 1,
+      "first_request_input_tokens": 9921,
+      "total_input_tokens": 9921,
+      "miss_input_tokens": 193,
+      "cache_hit_tokens": 9728,
+      "output_tokens": 63,
+      "cost_usd": 9.593e-05,
+      "elapsed_sec": 5.149
+    },
+    "note": "first_request_input_tokens is provider-reported prompt tokens for the single trivial request (includes provider chat-template overhead); lower is better."
+  }
+}

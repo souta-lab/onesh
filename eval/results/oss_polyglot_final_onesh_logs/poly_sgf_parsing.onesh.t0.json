@@ -1,0 +1,29 @@
+{
+  "metrics": {
+    "task": "poly_sgf_parsing",
+    "slug": "sgf-parsing",
+    "category": "polyglot_python",
+    "system": "onesh",
+    "trial": 0,
+    "success": true,
+    "check_exit": 0,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_sec": 18.247,
+    "requests": 4,
+    "tool_calls": 3,
+    "usage_reported": true,
+    "cache_reported": true,
+    "prompt_tokens_total": 15874,
+    "miss_input_tokens": 5634,
+    "cache_hit_tokens": 10240,
+    "output_tokens": 1841,
+    "cost_usd": 0.00198042,
+    "final_answer_preview": "Implemented `parse` in `sgf_parsing.py` as a small recursive-descent parser:\n\n- **Tree/node structure**: expects `(` \u2026 `)`, at least one `;` node inside (otherwise `\"tree with no nodes\"`), chained sibling nodes, and nested child trees in parentheses. Missing/empty input, missing parens, or leftover trailing input raise `ValueError(\"tree missing\")`.\n- **Properties**: identifiers read as alphanumeric runs; any lowercase letter raises `\"property must be in uppercase\"`; a property name not followed "
+  },
+  "stdout": "{\n  \"final_answer\": \"Implemented `parse` in `sgf_parsing.py` as a small recursive-descent parser:\\n\\n- **Tree/node structure**: expects `(` \u2026 `)`, at least one `;` node inside (otherwise `\\\"tree with no nodes\\\"`), chained sibling nodes, and nested child trees in parentheses. Missing/empty input, missing parens, or leftover trailing input raise `ValueError(\\\"tree missing\\\")`.\\n- **Properties**: identifiers read as alphanumeric runs; any lowercase letter raises `\\\"property must be in uppercase\\\"`; a property name not followed by `[` raises `\\\"properties without delimiter\\\"`. Repeated `[...]` groups collect multiple values.\\n- **SGF Text values**: unescaped whitespace other than `\\\\n` becomes a space, newlines are preserved, `\\\\` + newline is dropped entirely, `\\\\` + other whitespace becomes a space, and `\\\\` + any other char inserts that char literally.\\n\\nAll 23 tests pass via `python3 -m unittest discover -s . -p '*_test.py'` (tests unmodified).\",\n  \"model\": \"opencode-go/deepseek-v4.1-flash\",\n  \"session_id\": \"20261228-144932-4223c68c\",\n  \"stats\": {\n    \"cache_hit_tokens\": 10240,\n    \"cache_miss_tokens\": 5634,\n    \"compactions\": 0,\n    \"estimated_cost_usd\": 0.00198042,\n    \"input_tokens\": 15874,\n    \"last_duration_ms\": 3816,\n    \"last_gen_tps\": 60.79664570230608,\n    \"last_input_tokens\": 5435,\n    \"last_output_tokens\": 232,\n    \"output_tokens\": 1841,\n    \"requests\": 4,\n    \"usage_missing_responses\": 0\n  }\n}\n",
+  "stderr": "[tool] $ {\"command\": \"ls; cat sgf_parsing.py; cat sgf_parsing_test.py\"}\n[tool] exit=0 duration=10ms\n[tool] $ {\"command\": \"cat > sgf_parsing.py << 'EOF'\\nclass SgfTree:\\n    def __init__(self, properties=None, children=None):\\n        self.properties = properties or {}\\\u2026\n[tool] exit=0 duration=92ms\n[tool] $ {\"command\": \"python3 - << 'EOF'\\nimport re\\nsrc = open('sgf_parsing.py').read()\\nsrc = src.replace(\\\"\\\"\\\"        # chain the nodes together\\n        root = node\u2026\n[tool] exit=0 duration=104ms\n",
+  "check_stdout": "",
+  "check_stderr": ".......................\n----------------------------------------------------------------------\nRan 23 tests in 0.001s\n\nOK\n",
+  "session_log_path": "eval/results/oss_polyglot_final_onesh_logs/poly_sgf_parsing.onesh.t0.session.jsonl"
+}

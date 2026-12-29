@@ -1,0 +1,29 @@
+{
+  "metrics": {
+    "task": "poly_wordy",
+    "slug": "wordy",
+    "category": "polyglot_python",
+    "system": "onesh",
+    "trial": 0,
+    "success": true,
+    "check_exit": 0,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_sec": 11.165,
+    "requests": 3,
+    "tool_calls": 2,
+    "usage_reported": true,
+    "cache_reported": true,
+    "prompt_tokens_total": 7140,
+    "miss_input_tokens": 3556,
+    "cache_hit_tokens": 3584,
+    "output_tokens": 1423,
+    "cost_usd": 0.00139795,
+    "final_answer_preview": "All 25 tests pass.\n\n`wordy.py` implements `answer(question)`:\n- Rejects non-`What is ...?` phrasing with `ValueError(\"unknown operation\")`.\n- Rejects any token that's neither an integer nor in the operator vocabulary (`plus`, `minus`, `multiplied`, `divided`, `by`) with `\"unknown operation\"`.\n- Merges `multiplied by` / `divided by` into single operations, raising `\"syntax error\"` if `by` is missing.\n- Validates the strict alternating number/operation/number structure (odd token count), raising `"
+  },
+  "stdout": "{\n  \"final_answer\": \"All 25 tests pass.\\n\\n`wordy.py` implements `answer(question)`:\\n- Rejects non-`What is ...?` phrasing with `ValueError(\\\"unknown operation\\\")`.\\n- Rejects any token that's neither an integer nor in the operator vocabulary (`plus`, `minus`, `multiplied`, `divided`, `by`) with `\\\"unknown operation\\\"`.\\n- Merges `multiplied by` / `divided by` into single operations, raising `\\\"syntax error\\\"` if `by` is missing.\\n- Validates the strict alternating number/operation/number structure (odd token count), raising `\\\"syntax error\\\"` for empty bodies, consecutive numbers, consecutive operations, prefix/postfix forms.\\n- Evaluates left-to-right using integer arithmetic, ignoring standard precedence (e.g. `3 plus 2 multiplied by 3` \u2192 15).\\n\\nVerified with `python3 -m unittest discover -s . -p '*_test.py'`: 25 tests, OK.\",\n  \"model\": \"opencode-go/deepseek-v4.1-flash\",\n  \"session_id\": \"20261228-135443-519e1ca8\",\n  \"stats\": {\n    \"cache_hit_tokens\": 3584,\n    \"cache_miss_tokens\": 3556,\n    \"compactions\": 0,\n    \"estimated_cost_usd\": 0.0013979519999999998,\n    \"input_tokens\": 7140,\n    \"last_duration_ms\": 3106,\n    \"last_gen_tps\": 99.48486799742435,\n    \"last_input_tokens\": 3262,\n    \"last_output_tokens\": 309,\n    \"output_tokens\": 1423,\n    \"requests\": 3,\n    \"usage_missing_responses\": 0\n  }\n}\n",
+  "stderr": "[tool] $ {\"command\": \"ls -la; cat wordy.py 2>/dev/null; cat *_test.py 2>/dev/null\"}\n[tool] exit=0 duration=15ms\n[tool] $ {\"command\": \"cat > wordy.py <<'EOF'\\n\\\"\\\"\\\"Parse and evaluate simple math word problems.\\\"\\\"\\\"\\n\\nVOCABULARY = {\\\"plus\\\", \\\"minus\\\", \\\"multiplied\\\", \\\"divided\\\"\u2026\n[tool] exit=0 duration=89ms\n",
+  "check_stdout": "",
+  "check_stderr": ".........................\n----------------------------------------------------------------------\nRan 25 tests in 0.001s\n\nOK\n",
+  "session_log_path": "eval/results/oss_polyglot_logs/poly_wordy.onesh.t0.session.jsonl"
+}

@@ -1,0 +1,143 @@
+poly_grade_school      onesh        t0 PASS check=0 exit=0 req=3 miss=2811 out=396 cost=$0.00067 t=10.431s
+poly_grade_school      omp          t0 PASS check=0 exit=0 req=6 miss=4597 out=596 cost=$0.00125 t=18.767s
+poly_grade_school      pi           t0 PASS check=0 exit=0 req=4 miss=4659 out=409 cost=$0.00097 t=7.712s
+poly_grade_school      pi_freehand  t0 PASS check=0 exit=0 req=3 miss=3491 out=360 cost=$0.00075 t=6.334s
+poly_grade_school      mini         t0 PASS check=0 exit=0 req=4 miss=4606 out=889 cost=$0.00125 t=12.338s
+poly_wordy             omp          t0 PASS check=0 exit=0 req=5 miss=4623 out=1646 cost=$0.00186 t=15.31s
+poly_wordy             pi           t0 PASS check=0 exit=0 req=4 miss=5441 out=1374 cost=$0.00167 t=16.151s
+poly_wordy             pi_freehand  t0 PASS check=0 exit=0 req=5 miss=4581 out=1356 cost=$0.00152 t=12.79s
+poly_wordy             mini         t0 PASS check=0 exit=0 req=5 miss=4553 out=4413 cost=$0.00339 t=34.336s
+poly_wordy             onesh        t0 PASS check=0 exit=0 req=3 miss=3556 out=1423 cost=$0.00140 t=11.165s
+poly_bowling           pi           t0 PASS check=0 exit=0 req=4 miss=9387 out=2954 cost=$0.00323 t=30.832s
+poly_bowling           pi_freehand  t0 PASS check=0 exit=0 req=3 miss=5451 out=3948 cost=$0.00322 t=22.412s
+poly_bowling           mini         t0 PASS check=0 exit=0 req=5 miss=11944 out=5668 cost=$0.00525 t=47.768s
+poly_bowling           onesh        t0 PASS check=0 exit=0 req=8 miss=10458 out=5404 cost=$0.00493 t=34.569s
+poly_bowling           omp          t0 PASS check=0 exit=0 req=6 miss=5919 out=3355 cost=$0.00313 t=25.284s
+poly_tree_building     pi_freehand  t0 PASS check=0 exit=0 req=3 miss=3938 out=757 cost=$0.00106 t=8.325s
+poly_tree_building     mini         t0 PASS check=0 exit=0 req=4 miss=5183 out=4012 cost=$0.00324 t=29.936s
+poly_tree_building     onesh        t0 PASS check=0 exit=0 req=3 miss=3881 out=1373 cost=$0.00142 t=10.28s
+poly_tree_building     omp          t0 PASS check=0 exit=0 req=6 miss=11200 out=1056 cost=$0.00250 t=21.786s
+poly_tree_building     pi           t0 PASS check=0 exit=0 req=4 miss=5081 out=933 cost=$0.00136 t=18.098s
+poly_poker             mini         t0 PASS check=0 exit=0 req=3 miss=7183 out=1770 cost=$0.00216 t=17.02s
+poly_poker             onesh        t0 PASS check=0 exit=0 req=3 miss=4844 out=859 cost=$0.00125 t=7.35s
+poly_poker             omp          t0 PASS check=0 exit=0 req=7 miss=6830 out=1942 cost=$0.00245 t=33.874s
+poly_poker             pi           t0 PASS check=0 exit=0 req=3 miss=5992 out=1101 cost=$0.00158 t=14.198s
+poly_poker             pi_freehand  t0 PASS check=0 exit=0 req=3 miss=5109 out=966 cost=$0.00136 t=8.703s
+poly_forth             onesh        t0 PASS check=0 exit=0 req=6 miss=9595 out=2838 cost=$0.00322 t=21.437s
+poly_forth             omp          t0 PASS check=0 exit=0 req=6 miss=11314 out=3939 cost=$0.00427 t=33.773s
+poly_forth             pi           t0 PASS check=0 exit=0 req=6 miss=8257 out=2822 cost=$0.00300 t=34.302s
+poly_forth             pi_freehand  t0 PASS check=0 exit=0 req=4 miss=6178 out=2038 cost=$0.00219 t=17.137s
+poly_forth             mini         t0 PASS check=0 exit=0 req=7 miss=15311 out=8148 cost=$0.00731 t=75.077s
+poly_zipper            omp          t0 PASS check=0 exit=0 req=6 miss=4345 out=1214 cost=$0.00159 t=14.646s
+poly_zipper            pi           t0 PASS check=0 exit=0 req=4 miss=5935 out=1082 cost=$0.00158 t=15.5s
+poly_zipper            pi_freehand  t0 PASS check=0 exit=0 req=3 miss=5568 out=1471 cost=$0.00173 t=12.138s
+poly_zipper            mini         t0 PASS check=0 exit=0 req=7 miss=8298 out=5370 cost=$0.00459 t=42.749s
+poly_zipper            onesh        t0 PASS check=0 exit=0 req=3 miss=4121 out=720 cost=$0.00106 t=9.937s
+poly_sgf_parsing       pi           t0 PASS check=0 exit=0 req=3 miss=6894 out=2284 cost=$0.00243 t=23.109s
+poly_sgf_parsing       pi_freehand  t0 PASS check=0 exit=0 req=5 miss=6794 out=2313 cost=$0.00244 t=20.663s
+poly_sgf_parsing       mini         t0 PASS check=0 exit=0 req=5 miss=13571 out=7192 cost=$0.00641 t=62.704s
+poly_sgf_parsing       onesh        t0 PASS check=0 exit=0 req=4 miss=4618 out=2989 cost=$0.00251 t=36.312s
+poly_sgf_parsing       omp          t0 PASS check=0 exit=0 req=4 miss=4270 out=2871 cost=$0.00252 t=22.092s
+{
+  "mini": {
+    "runs": 8,
+    "successes": 8,
+    "success_rate": 1.0,
+    "miss_input_tokens": 70649,
+    "cache_hit_tokens": 176512,
+    "prompt_tokens_total": 247161,
+    "output_tokens": 37462,
+    "cache_hit_rate": 0.7142,
+    "cost_usd_total": 0.03360409,
+    "miss_per_success": 8831.1,
+    "cost_per_success_usd": 0.00420051,
+    "output_per_success": 4682.8,
+    "requests_total": 40,
+    "tool_calls_total": 42,
+    "elapsed_median_sec": 38.543,
+    "elapsed_p90_sec": 75.077,
+    "timeouts": 0,
+    "failures": []
+  },
+  "omp": {
+    "runs": 8,
+    "successes": 8,
+    "success_rate": 1.0,
+    "miss_input_tokens": 53098,
+    "cache_hit_tokens": 544384,
+    "prompt_tokens_total": 597482,
+    "output_tokens": 16619,
+    "cache_hit_rate": 0.9111,
+    "cost_usd_total": 0.01956925,
+    "miss_per_success": 6637.2,
+    "cost_per_success_usd": 0.00244616,
+    "output_per_success": 2077.4,
+    "requests_total": 46,
+    "tool_calls_total": 44,
+    "elapsed_median_sec": 21.939,
+    "elapsed_p90_sec": 33.874,
+    "timeouts": 0,
+    "failures": []
+  },
+  "onesh": {
+    "runs": 8,
+    "successes": 8,
+    "success_rate": 1.0,
+    "miss_input_tokens": 43884,
+    "cache_hit_tokens": 93056,
+    "prompt_tokens_total": 136940,
+    "output_tokens": 16002,
+    "cache_hit_rate": 0.6795,
+    "cost_usd_total": 0.01646297,
+    "miss_per_success": 5485.5,
+    "cost_per_success_usd": 0.00205787,
+    "output_per_success": 2000.2,
+    "requests_total": 33,
+    "tool_calls_total": 26,
+    "elapsed_median_sec": 10.798,
+    "elapsed_p90_sec": 36.312,
+    "timeouts": 0,
+    "failures": []
+  },
+  "pi": {
+    "runs": 8,
+    "successes": 8,
+    "success_rate": 1.0,
+    "miss_input_tokens": 51646,
+    "cache_hit_tokens": 100864,
+    "prompt_tokens_total": 152510,
+    "output_tokens": 12959,
+    "cache_hit_rate": 0.6614,
+    "cost_usd_total": 0.01582489,
+    "miss_per_success": 6455.8,
+    "cost_per_success_usd": 0.00197811,
+    "output_per_success": 1619.9,
+    "requests_total": 32,
+    "tool_calls_total": 25,
+    "elapsed_median_sec": 17.124,
+    "elapsed_p90_sec": 34.302,
+    "timeouts": 0,
+    "failures": []
+  },
+  "pi_freehand": {
+    "runs": 8,
+    "successes": 8,
+    "success_rate": 1.0,
+    "miss_input_tokens": 41110,
+    "cache_hit_tokens": 60160,
+    "prompt_tokens_total": 101270,
+    "output_tokens": 13209,
+    "cache_hit_rate": 0.5941,
+    "cost_usd_total": 0.01427237,
+    "miss_per_success": 5138.8,
+    "cost_per_success_usd": 0.00178405,
+    "output_per_success": 1651.1,
+    "requests_total": 29,
+    "tool_calls_total": 21,
+    "elapsed_median_sec": 12.464,
+    "elapsed_p90_sec": 22.412,
+    "timeouts": 0,
+    "failures": []
+  }
+}
+EXIT=0

@@ -1,0 +1,38 @@
+{
+  "task": "edit_rename",
+  "system": "onesh",
+  "trial": 1,
+  "metrics": {
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_sec": 9.737,
+    "requests": 5,
+    "prompt_tokens_total": 5195,
+    "miss_input_tokens": 1611,
+    "cache_hit_tokens": 3584,
+    "output_tokens": 558,
+    "cost_usd": 0.0005872,
+    "cache_reported": true,
+    "usage_reported": true,
+    "tool_calls": 4,
+    "used_agent_cli": false,
+    "used_instructions_cli": true,
+    "goal_status": null,
+    "judge_error": null,
+    "final_answer": "Done.\n\n- `pkg/legacy.py`: definition `def old_func(x)` \u2192 `def new_func(x)`\n- `pkg/worker.py`: import `from pkg.legacy import old_func` \u2192 `new_func`, and call site `old_func(v)` \u2192 `new_func(v)`\n- `tests/test_worker.py`: unchanged (it only imports `run`), per the repo rule to preserve existing tests\n- `grep -rn \"old_func\"` now returns no matches; only `new_func` references remain\n\nVerified with `python -m unittest discover -s tests -v`: 1 test ran, `test_run ... ok`, OK. Behavior unchanged (`run(3)` still returns 7).",
+    "cache_hit_rate": 0.6898941289701637,
+    "args": [
+      "/home/s0u7a/projects/onesh/target/release/onesh",
+      "-C",
+      "/tmp/onesh-eval-edit_rename-onesh-1-esgj9wzn/ws",
+      "-p",
+      "Rename the function old_func to new_func everywhere in the repository (definition, imports, and call sites) without changing behavior. Run the unit tests to verify.",
+      "--json"
+    ]
+  },
+  "stdout": "{\n  \"final_answer\": \"Done.\\n\\n- `pkg/legacy.py`: definition `def old_func(x)` \u2192 `def new_func(x)`\\n- `pkg/worker.py`: import `from pkg.legacy import old_func` \u2192 `new_func`, and call site `old_func(v)` \u2192 `new_func(v)`\\n- `tests/test_worker.py`: unchanged (it only imports `run`), per the repo rule to preserve existing tests\\n- `grep -rn \\\"old_func\\\"` now returns no matches; only `new_func` references remain\\n\\nVerified with `python -m unittest discover -s tests -v`: 1 test ran, `test_run ... ok`, OK. Behavior unchanged (`run(3)` still returns 7).\",\n  \"model\": \"opencode-go/deepseek-v4.1-flash\",\n  \"session_id\": \"20261228-120830-03ff16ef\",\n  \"stats\": {\n    \"cache_hit_tokens\": 3584,\n    \"cache_miss_tokens\": 1611,\n    \"compactions\": 0,\n    \"estimated_cost_usd\": 0.000587202,\n    \"input_tokens\": 5195,\n    \"last_duration_ms\": 2352,\n    \"last_gen_tps\": 79.50680272108843,\n    \"last_input_tokens\": 1637,\n    \"last_output_tokens\": 187,\n    \"output_tokens\": 558,\n    \"requests\": 5,\n    \"usage_missing_responses\": 0\n  }\n}\n",
+  "stderr": "[tool] $ {\"command\": \"pwd && ls -la && find . -maxdepth 3 -type f | head -100\"}\n[tool] exit=0 duration=3ms\n[tool] $ {\"command\": \"cat AGENTS.md; echo ---; for f in pkg/__init__.py pkg/worker.py pkg/legacy.py tests/__init__.py tests/test_worker.py; do echo \\\"=== $f\\\"; cat \\\"$f\\\u2026\n[tool] exit=0 duration=20ms\n[tool] $ {\"command\": \"which instructions; instructions pkg/worker.py; echo \\\"exit=$?\\\"; instructions pkg/legacy.py; echo \\\"exit=$?\\\"\"}\n[tool] exit=0 duration=12ms\n[tool] $ {\"command\": \"sed -i 's/\\\\bold_func\\\\b/new_func/g' pkg/worker.py pkg/legacy.py && cat pkg/worker.py pkg/legacy.py && echo --- && grep -rn \\\"old_func\\\\|new_func\\\"\u2026\n[tool] exit=0 duration=97ms\n",
+  "check_exit": 0,
+  "check_stdout": "",
+  "check_stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+}

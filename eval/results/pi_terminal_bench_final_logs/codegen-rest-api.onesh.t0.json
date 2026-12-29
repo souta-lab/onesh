@@ -1,0 +1,31 @@
+{
+  "metrics": {
+    "task": "codegen-rest-api",
+    "category": "code-generation",
+    "system": "onesh",
+    "trial": 0,
+    "success": true,
+    "check_exit": 0,
+    "exit_code": 0,
+    "timed_out": false,
+    "changed_files": true,
+    "elapsed_sec": 24.818,
+    "requests": 6,
+    "tool_calls": 5,
+    "usage_reported": true,
+    "cache_reported": true,
+    "prompt_tokens_total": 21780,
+    "miss_input_tokens": 3348,
+    "cache_hit_tokens": 18432,
+    "output_tokens": 3536,
+    "cost_usd": 0.0026791,
+    "final_answer_preview": "Done.\n\n**Produced:** `/tmp/ptb-onesh-codegen-rest-api-u9o5sl0x/ws/server.py` \u2014 a dependency-free todo REST API on `http.server.ThreadingHTTPServer`.\n\n- `GET /todos` \u2192 200, JSON array of all todos (ordered by id)\n- `POST /todos` \u2192 201 with created todo (`id` auto-assigned from 1, `completed` defaults to `false`); 400 on invalid JSON, non-object body, missing/blank `title`, or non-boolean `completed`\n- `GET /todos/<id>` \u2192 200 or 404\n- `PUT /todos/<id>` (also `PATCH`) \u2192 200, updates `title` and/or ",
+    "check_stdout_tail": "18/18 tests passed\n",
+    "check_stderr_tail": ""
+  },
+  "stdout": "{\n  \"final_answer\": \"Done.\\n\\n**Produced:** `/tmp/ptb-onesh-codegen-rest-api-u9o5sl0x/ws/server.py` \u2014 a dependency-free todo REST API on `http.server.ThreadingHTTPServer`.\\n\\n- `GET /todos` \u2192 200, JSON array of all todos (ordered by id)\\n- `POST /todos` \u2192 201 with created todo (`id` auto-assigned from 1, `completed` defaults to `false`); 400 on invalid JSON, non-object body, missing/blank `title`, or non-boolean `completed`\\n- `GET /todos/<id>` \u2192 200 or 404\\n- `PUT /todos/<id>` (also `PATCH`) \u2192 200, updates `title` and/or `completed`; 400 if neither field given or values invalid; 404 if id unknown\\n- `DELETE /todos/<id>` \u2192 200 with confirmation or 404\\n- Unknown routes \u2192 404, unsupported methods \u2192 405; all responses are JSON with `Content-Type: application/json`\\n- Thread-safe in-memory store; CLI accepts `python3 server.py [port]` (positional, as the provided test uses) or `--host`/`--port` flags\\n\\n**Verified:** the existing `test_server.py` suite passes 18/18, plus manual checks of all 400/404 error paths.\",\n  \"model\": \"opencode-go/deepseek-v4.1-flash\",\n  \"session_id\": \"20261229-050233-132b638b\",\n  \"stats\": {\n    \"cache_hit_tokens\": 18432,\n    \"cache_miss_tokens\": 3348,\n    \"compactions\": 0,\n    \"estimated_cost_usd\": 0.002679096,\n    \"input_tokens\": 21780,\n    \"last_duration_ms\": 2791,\n    \"last_gen_tps\": 106.77176639197421,\n    \"last_input_tokens\": 5920,\n    \"last_output_tokens\": 298,\n    \"output_tokens\": 3536,\n    \"requests\": 6,\n    \"usage_missing_responses\": 0\n  }\n}\n",
+  "stderr": "[tool] $ {\"command\": \"mkdir -p /tmp/ptb-onesh-codegen-rest-api-u9o5sl0x/ws && cd /tmp/ptb-onesh-codegen-rest-api-u9o5sl0x/ws && ls -la && cat > server.py <<'EOF'\\n\\\"\\\"\\\"\u2026\n[tool] exit=0 duration=54ms\n[tool] $ {\"command\": \"cd /tmp/ptb-onesh-codegen-rest-api-u9o5sl0x/ws && cat test_server.py\"}\n[tool] exit=0 duration=4ms\n[tool] $ {\"command\": \"cd /tmp/ptb-onesh-codegen-rest-api-u9o5sl0x/ws && python3 - <<'EOF'\\nimport re\\nsrc = open('server.py').read()\\nold_start = src.index('def main():'\u2026\n[tool] exit=0 duration=1674ms\n[tool] $ {\"command\": \"cd /tmp/ptb-onesh-codegen-rest-api-u9o5sl0x/ws && python3 - <<'EOF'\\nimport json, subprocess, sys, time, urllib.request, urllib.error\\np = subproce\u2026\n[tool] exit=1 duration=1121ms\n[tool] $ {\"command\": \"cd /tmp/ptb-onesh-codegen-rest-api-u9o5sl0x/ws && python3 - <<'EOF'\\nimport json, subprocess, sys, time, urllib.request, urllib.error\\nPORT = 18731\u2026\n[tool] exit=0 duration=1274ms\n",
+  "check_stdout": "18/18 tests passed\n",
+  "check_stderr": "",
+  "session_log_path": "eval/results/pi_terminal_bench_final_logs/codegen-rest-api.onesh.t0.session.jsonl"
+}

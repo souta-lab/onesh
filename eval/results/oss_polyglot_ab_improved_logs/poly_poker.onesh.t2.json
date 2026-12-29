@@ -1,0 +1,29 @@
+{
+  "metrics": {
+    "task": "poly_poker",
+    "slug": "poker",
+    "category": "polyglot_python",
+    "system": "onesh",
+    "trial": 2,
+    "success": true,
+    "check_exit": 0,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_sec": 7.279,
+    "requests": 3,
+    "tool_calls": 2,
+    "usage_reported": true,
+    "cache_reported": true,
+    "prompt_tokens_total": 9007,
+    "miss_input_tokens": 3887,
+    "cache_hit_tokens": 5120,
+    "output_tokens": 791,
+    "cost_usd": 0.00107301,
+    "final_answer_preview": "All 37 tests pass. `poker.py` implements hand parsing, straight detection (including wheel A-2-3-4-5), and a category+rank tuple score so ties resolve correctly."
+  },
+  "stdout": "{\n  \"final_answer\": \"All 37 tests pass. `poker.py` implements hand parsing, straight detection (including wheel A-2-3-4-5), and a category+rank tuple score so ties resolve correctly.\",\n  \"model\": \"opencode-go/deepseek-v4.1-flash\",\n  \"session_id\": \"20261228-143604-b0d54ffa\",\n  \"stats\": {\n    \"cache_hit_tokens\": 5120,\n    \"cache_miss_tokens\": 3887,\n    \"compactions\": 0,\n    \"estimated_cost_usd\": 0.00107301,\n    \"input_tokens\": 9007,\n    \"last_duration_ms\": 1457,\n    \"last_gen_tps\": 30.199039121482496,\n    \"last_input_tokens\": 4635,\n    \"last_output_tokens\": 44,\n    \"output_tokens\": 791,\n    \"requests\": 3,\n    \"usage_missing_responses\": 0\n  }\n}\n",
+  "stderr": "[tool] $ {\"command\": \"ls -la; cat poker.py; cat poker_test.py\"}\n[tool] exit=0 duration=8ms\n[tool] $ {\"command\": \"cat > poker.py <<'EOF'\\nfrom collections import Counter\\n\\n_RANKS = {str(n): n for n in range(2, 11)}\\n_RANKS.update({\\\"J\\\": 11, \\\"Q\\\": 12, \\\"K\\\": \u2026\n[tool] exit=0 duration=90ms\n",
+  "check_stdout": "",
+  "check_stderr": ".....................................\n----------------------------------------------------------------------\nRan 37 tests in 0.001s\n\nOK\n",
+  "session_log_path": "eval/results/oss_polyglot_ab_improved_logs/poly_poker.onesh.t2.session.jsonl"
+}

@@ -1,0 +1,38 @@
+{
+  "task": "bug_split_once",
+  "system": "onesh",
+  "trial": 1,
+  "metrics": {
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_sec": 7.111,
+    "requests": 4,
+    "prompt_tokens_total": 3770,
+    "miss_input_tokens": 1466,
+    "cache_hit_tokens": 2304,
+    "output_tokens": 380,
+    "cost_usd": 0.00045481,
+    "cache_reported": true,
+    "usage_reported": true,
+    "tool_calls": 3,
+    "used_agent_cli": false,
+    "used_instructions_cli": false,
+    "goal_status": null,
+    "judge_error": null,
+    "final_answer": "**Bug:** `parseline.py` used `line.split('=')` with no max-split, so a line with multiple `=` (e.g. `a=b=c`) produced 3 parts and raised `ValueError: too many values to unpack (expected 2, got 3)`.\n\n**Fix:** `line.split('=', 1)` \u2014 split only on the first `=`, so the remainder stays in the value.\n\n**Verified:** ran `python -m unittest test_parseline -v`; initially 1 error (`test_equals_in_value`), now all 3 tests pass (`test_simple`, `test_equals_in_value`, `test_spaces_and_empty` \u2014 OK).",
+    "cache_hit_rate": 0.6111405835543766,
+    "args": [
+      "/home/s0u7a/projects/onesh/target/release/onesh",
+      "-C",
+      "/tmp/onesh-eval-bug_split_once-onesh-1-9tsigu91/ws",
+      "-p",
+      "Run test_parseline.py, find and fix the parsing bug in parseline.py so that only the first '=' separates key and value, then verify the tests pass.",
+      "--json"
+    ]
+  },
+  "stdout": "{\n  \"final_answer\": \"**Bug:** `parseline.py` used `line.split('=')` with no max-split, so a line with multiple `=` (e.g. `a=b=c`) produced 3 parts and raised `ValueError: too many values to unpack (expected 2, got 3)`.\\n\\n**Fix:** `line.split('=', 1)` \u2014 split only on the first `=`, so the remainder stays in the value.\\n\\n**Verified:** ran `python -m unittest test_parseline -v`; initially 1 error (`test_equals_in_value`), now all 3 tests pass (`test_simple`, `test_equals_in_value`, `test_spaces_and_empty` \u2014 OK).\",\n  \"model\": \"opencode-go/deepseek-v4.1-flash\",\n  \"session_id\": \"20261228-121505-04938ec1\",\n  \"stats\": {\n    \"cache_hit_tokens\": 2304,\n    \"cache_miss_tokens\": 1466,\n    \"compactions\": 0,\n    \"estimated_cost_usd\": 0.000454812,\n    \"input_tokens\": 3770,\n    \"last_duration_ms\": 2077,\n    \"last_gen_tps\": 72.70101107366393,\n    \"last_input_tokens\": 1402,\n    \"last_output_tokens\": 151,\n    \"output_tokens\": 380,\n    \"requests\": 4,\n    \"usage_missing_responses\": 0\n  }\n}\n",
+  "stderr": "[tool] $ {\"command\": \"ls -la && cat parseline.py && echo \\\"---\\\" && cat test_parseline.py\"}\n[tool] exit=0 duration=6ms\n[tool] $ {\"command\": \"python -m unittest test_parseline -v 2>&1 | tail -20\"}\n[tool] exit=0 duration=75ms\n[tool] $ {\"command\": \"cat > parseline.py <<'EOF'\\ndef parse_kv(line):\\n    key, value = line.split('=', 1)\\n    return key.strip(), value.strip()\\nEOF\\ncat parseline.py \u2026\n[tool] exit=0 duration=88ms\n",
+  "check_exit": 0,
+  "check_stdout": "",
+  "check_stderr": "----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n"
+}

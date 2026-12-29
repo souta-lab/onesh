@@ -1,0 +1,29 @@
+{
+  "metrics": {
+    "task": "poly_zipper",
+    "slug": "zipper",
+    "category": "polyglot_python",
+    "system": "onesh",
+    "trial": 1,
+    "success": true,
+    "check_exit": 0,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_sec": 9.491,
+    "requests": 3,
+    "tool_calls": 2,
+    "usage_reported": true,
+    "cache_reported": true,
+    "prompt_tokens_total": 9017,
+    "miss_input_tokens": 3897,
+    "cache_hit_tokens": 5120,
+    "output_tokens": 1186,
+    "cost_usd": 0.00131151,
+    "final_answer_preview": "Implemented the zipper in `zipper.py` (immutable tree navigation with `from_tree`, `value`, `set_value`, `left`/`set_left`, `right`/`set_right`, `up`, `to_tree`). All 14 tests pass."
+  },
+  "stdout": "{\n  \"final_answer\": \"Implemented the zipper in `zipper.py` (immutable tree navigation with `from_tree`, `value`, `set_value`, `left`/`set_left`, `right`/`set_right`, `up`, `to_tree`). All 14 tests pass.\",\n  \"model\": \"opencode-go/deepseek-v4.1-flash\",\n  \"session_id\": \"20261228-142636-7d821140\",\n  \"stats\": {\n    \"cache_hit_tokens\": 5120,\n    \"cache_miss_tokens\": 3897,\n    \"compactions\": 0,\n    \"estimated_cost_usd\": 0.0013115099999999999,\n    \"input_tokens\": 9017,\n    \"last_duration_ms\": 1395,\n    \"last_gen_tps\": 42.29390681003584,\n    \"last_input_tokens\": 4678,\n    \"last_output_tokens\": 59,\n    \"output_tokens\": 1186,\n    \"requests\": 3,\n    \"usage_missing_responses\": 0\n  }\n}\n",
+  "stderr": "[tool] $ {\"command\": \"ls -la; cat zipper.py; cat zipper_test.py 2>/dev/null || ls *_test.py\"}\n[tool] exit=0 duration=15ms\n[tool] $ {\"command\": \"cat > zipper.py <<'EOF'\\nfrom copy import deepcopy\\n\\n\\nclass Zipper:\\n    \\\"\\\"\\\"A purely functional zipper over a binary tree of dicts.\\n\\n    Eac\u2026\n[tool] exit=0 duration=89ms\n",
+  "check_stdout": "",
+  "check_stderr": "..............\n----------------------------------------------------------------------\nRan 14 tests in 0.001s\n\nOK\n",
+  "session_log_path": "eval/results/oss_polyglot_ab_baseline_logs/poly_zipper.onesh.t1.session.jsonl"
+}

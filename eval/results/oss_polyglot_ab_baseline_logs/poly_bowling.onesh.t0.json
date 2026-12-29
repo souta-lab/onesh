@@ -1,0 +1,29 @@
+{
+  "metrics": {
+    "task": "poly_bowling",
+    "slug": "bowling",
+    "category": "polyglot_python",
+    "system": "onesh",
+    "trial": 0,
+    "success": true,
+    "check_exit": 0,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_sec": 20.852,
+    "requests": 3,
+    "tool_calls": 2,
+    "usage_reported": true,
+    "cache_reported": true,
+    "prompt_tokens_total": 14092,
+    "miss_input_tokens": 4108,
+    "cache_hit_tokens": 9984,
+    "output_tokens": 3469,
+    "cost_usd": 0.00272755,
+    "final_answer_preview": "All 31 tests pass.\n\n**Implementation** (`bowling.py`): `BowlingGame` keeps a flat list of rolls plus a `_parse()` helper that splits the rolls into frames.\n\n- `roll(pins)` rejects non-integers (`TypeError`), negatives, and values > 10 (`ValueError`); it appends the roll and re-parses, popping the roll and re-raising if the new roll violates a rule (frame total > 10, bonus-roll total > 10, or rolling after the game is complete). Each error carries a descriptive message.\n- `_parse()` walks frames "
+  },
+  "stdout": "{\n  \"final_answer\": \"All 31 tests pass.\\n\\n**Implementation** (`bowling.py`): `BowlingGame` keeps a flat list of rolls plus a `_parse()` helper that splits the rolls into frames.\\n\\n- `roll(pins)` rejects non-integers (`TypeError`), negatives, and values > 10 (`ValueError`); it appends the roll and re-parses, popping the roll and re-raising if the new roll violates a rule (frame total > 10, bonus-roll total > 10, or rolling after the game is complete). Each error carries a descriptive message.\\n- `_parse()` walks frames 1\u201310, handling strikes/spares and the special tenth frame (fill balls for a spare, or for a strike where the fill may itself be a strike only if the first bonus was a strike). It returns whether the game is complete, or raises for invalid rolls.\\n- `score()` raises if the game is incomplete; otherwise it sums frames 1\u20139 with strike/spare bonuses, and the tenth frame counts exactly the pins knocked down.\\n\\nVerified with `python3 -m unittest discover -s . -p '*_test.py'` \u2192 `Ran 31 tests ... OK`.\",\n  \"model\": \"opencode-go/deepseek-v4.1-flash\",\n  \"session_id\": \"20261228-142249-96591abc\",\n  \"stats\": {\n    \"cache_hit_tokens\": 9984,\n    \"cache_miss_tokens\": 4108,\n    \"compactions\": 0,\n    \"estimated_cost_usd\": 0.0027275520000000003,\n    \"input_tokens\": 14092,\n    \"last_duration_ms\": 2998,\n    \"last_gen_tps\": 102.40160106737825,\n    \"last_input_tokens\": 8010,\n    \"last_output_tokens\": 307,\n    \"output_tokens\": 3469,\n    \"requests\": 3,\n    \"usage_missing_responses\": 0\n  }\n}\n",
+  "stderr": "[tool] $ {\"command\": \"cd . && ls -la && cat bowling.py && cat bowling_test.py\"}\n[tool] exit=0 duration=13ms\n[tool] $ {\"command\": \"cd . && cat > bowling.py << 'EOF'\\n\\\"\\\"\\\"Keep track of the score of a game of bowling.\\\"\\\"\\\"\\n\\nMAX_PINS = 10\\nFRAMES = 10\\n\\n\\nclass BowlingGame:\\\u2026\n[tool] exit=0 duration=60ms\n",
+  "check_stdout": "",
+  "check_stderr": "...............................\n----------------------------------------------------------------------\nRan 31 tests in 0.002s\n\nOK\n",
+  "session_log_path": "eval/results/oss_polyglot_ab_baseline_logs/poly_bowling.onesh.t0.session.jsonl"
+}

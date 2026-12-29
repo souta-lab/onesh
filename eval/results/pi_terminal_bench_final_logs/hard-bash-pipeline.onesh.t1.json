@@ -1,0 +1,31 @@
+{
+  "metrics": {
+    "task": "hard-bash-pipeline",
+    "category": "hard",
+    "system": "onesh",
+    "trial": 1,
+    "success": true,
+    "check_exit": 0,
+    "exit_code": 0,
+    "timed_out": false,
+    "changed_files": true,
+    "elapsed_sec": 7.863,
+    "requests": 4,
+    "tool_calls": 3,
+    "usage_reported": true,
+    "cache_reported": true,
+    "prompt_tokens_total": 5070,
+    "miss_input_tokens": 2254,
+    "cache_hit_tokens": 2816,
+    "output_tokens": 511,
+    "cost_usd": 0.00065315,
+    "final_answer_preview": "Created `/tmp/ptb-onesh-hard-bash-pipeline-zek4c8xr/ws/pipeline.sh` (executable) which uses awk to skip the header and negative amounts, sums per category, sorts numerically descending, and formats totals to 2 decimals; output written to `output.txt`. All 5 tests pass.",
+    "check_stdout_tail": "Wrote results to output.txt:\nElectronics 1049.97\nClothing 254.50\nFood 116.50\nBooks 80.97\n5/5 tests passed\n",
+    "check_stderr_tail": ""
+  },
+  "stdout": "{\n  \"final_answer\": \"Created `/tmp/ptb-onesh-hard-bash-pipeline-zek4c8xr/ws/pipeline.sh` (executable) which uses awk to skip the header and negative amounts, sums per category, sorts numerically descending, and formats totals to 2 decimals; output written to `output.txt`. All 5 tests pass.\",\n  \"model\": \"opencode-go/deepseek-v4.1-flash\",\n  \"session_id\": \"20261229-050257-ae6906a6\",\n  \"stats\": {\n    \"cache_hit_tokens\": 2816,\n    \"cache_miss_tokens\": 2254,\n    \"compactions\": 0,\n    \"estimated_cost_usd\": 0.0006531479999999999,\n    \"input_tokens\": 5070,\n    \"last_duration_ms\": 1424,\n    \"last_gen_tps\": 50.56179775280899,\n    \"last_input_tokens\": 1879,\n    \"last_output_tokens\": 72,\n    \"output_tokens\": 511,\n    \"requests\": 4,\n    \"usage_missing_responses\": 0\n  }\n}\n",
+  "stderr": "[tool] $ {\"command\": \"cd /tmp/ptb-onesh-hard-bash-pipeline-zek4c8xr/ws && ls -la && cat transactions.csv\"}\n[tool] exit=0 duration=9ms\n[tool] $ {\"command\": \"cd /tmp/ptb-onesh-hard-bash-pipeline-zek4c8xr/ws && cat test_pipeline.py\"}\n[tool] exit=0 duration=1ms\n[tool] $ {\"command\": \"cd /tmp/ptb-onesh-hard-bash-pipeline-zek4c8xr/ws && cat > pipeline.sh <<'EOF'\\n#!/usr/bin/env bash\\nset -euo pipefail\\n\\nINPUT=\\\"${1:-transactions.\u2026\n[tool] exit=0 duration=63ms\n",
+  "check_stdout": "Wrote results to output.txt:\nElectronics 1049.97\nClothing 254.50\nFood 116.50\nBooks 80.97\n5/5 tests passed\n",
+  "check_stderr": "",
+  "session_log_path": "eval/results/pi_terminal_bench_final_logs/hard-bash-pipeline.onesh.t1.session.jsonl"
+}

@@ -1,0 +1,22 @@
+{
+  "api_requests": 101,
+  "cache_hit_rate": 0.9667366404729321,
+  "cache_hit_tokens": 468352,
+  "cache_miss_tokens": 16115,
+  "cache_stats_reported": true,
+  "early_stop_reminders": 0,
+  "elapsed_seconds": 486.370073716,
+  "endpoint": "https://opencode.ai/inference/go/openai/v1",
+  "estimated_cost_usd": 0.006425706,
+  "final_answer": "All 100 bash calls executed in sequence, each running exactly `echo step-i` and returning the expected output (step-1 through step-100, exit code 0).",
+  "input_tokens": 484467,
+  "model": "deepseek-v4.1-flash",
+  "output_tokens": 4339,
+  "provider": "opencode-go",
+  "steps_requested": 100,
+  "stream_chunks": 802,
+  "tool_calls": 100,
+  "unique_ids": 100,
+  "usage_missing_responses": 0,
+  "usage_reported_responses": 101
+}

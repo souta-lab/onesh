@@ -1,0 +1,29 @@
+{
+  "metrics": {
+    "task": "poly_wordy",
+    "slug": "wordy",
+    "category": "polyglot_python",
+    "system": "onesh",
+    "trial": 1,
+    "success": true,
+    "check_exit": 0,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_sec": 15.443,
+    "requests": 4,
+    "tool_calls": 3,
+    "usage_reported": true,
+    "cache_reported": true,
+    "prompt_tokens_total": 12742,
+    "miss_input_tokens": 4550,
+    "cache_hit_tokens": 8192,
+    "output_tokens": 2025,
+    "cost_usd": 0.00192208,
+    "final_answer_preview": "Implemented `wordy.py`; tests untouched.\n\n**Approach**\n- Validate the envelope: the question must start with `\"What is\"` and end with `\"?\"`, otherwise raise `ValueError(\"unknown operation\")` (covers non-math questions like *\"Who is the President\u2026\"*).\n- Tokenize the remaining text on whitespace and parse strictly left-to-right:\n  - First token must be an integer (signed numbers supported via an explicit digit check, so `-2` parses but `2` in an operator slot doesn't).\n  - Then repeatedly match an"
+  },
+  "stdout": "{\n  \"final_answer\": \"Implemented `wordy.py`; tests untouched.\\n\\n**Approach**\\n- Validate the envelope: the question must start with `\\\"What is\\\"` and end with `\\\"?\\\"`, otherwise raise `ValueError(\\\"unknown operation\\\")` (covers non-math questions like *\\\"Who is the President\u2026\\\"*).\\n- Tokenize the remaining text on whitespace and parse strictly left-to-right:\\n  - First token must be an integer (signed numbers supported via an explicit digit check, so `-2` parses but `2` in an operator slot doesn't).\\n  - Then repeatedly match an operation from a table of word tuples (`(\\\"plus\\\",)`, `(\\\"minus\\\",)`, `(\\\"multiplied\\\", \\\"by\\\")`, `(\\\"divided\\\", \\\"by\\\")`), followed by a number.\\n- Error classification:\\n  - A known operator or a number appearing where a number is required \u2192 `\\\"syntax error\\\"` (e.g. `1 plus plus 2`, `1 plus 2 1`, `7 plus multiplied by -2`).\\n  - An unrecognized word where an operator is expected, or a number where an operator is expected \u2192 `\\\"syntax error\\\"` for the number case (`1 2 plus`), `\\\"unknown operation\\\"` for the unknown word case (`52 cubed`).\\n- Evaluation applies each operation immediately to the running total, so precedence is ignored as required (`3 plus 2 multiplied by 3` \u2192 15).\\n\\n**Verification**: `python3 -m unittest discover -s . -p '*_test.py'` \u2192 25 tests, OK. Spot-checked both `ValueError` messages directly.\",\n  \"model\": \"opencode-go/deepseek-v4.1-flash\",\n  \"session_id\": \"20261228-143309-ae12308f\",\n  \"stats\": {\n    \"cache_hit_tokens\": 8192,\n    \"cache_miss_tokens\": 4550,\n    \"compactions\": 0,\n    \"estimated_cost_usd\": 0.001922076,\n    \"input_tokens\": 12742,\n    \"last_duration_ms\": 3285,\n    \"last_gen_tps\": 106.24048706240487,\n    \"last_input_tokens\": 4633,\n    \"last_output_tokens\": 349,\n    \"output_tokens\": 2025,\n    \"requests\": 4,\n    \"usage_missing_responses\": 0\n  }\n}\n",
+  "stderr": "[tool] $ {\"command\": \"ls -la && cat wordy_test.py 2>/dev/null && cat wordy.py 2>/dev/null\"}\n[tool] exit=0 duration=18ms\n[tool] $ {\"command\": \"cat > wordy.py <<'EOF'\\n\\\"\\\"\\\"Parse and evaluate simple math word problems returning the answer as an integer.\\\"\\\"\\\"\\n\\nOPERATIONS = {\\n    (\\\"plus\u2026\n[tool] exit=0 duration=65ms\n[tool] $ {\"command\": \"python3 - <<'EOF'\\nimport re\\nsrc = open('wordy.py').read()\\nsrc = src.replace('''    if not (text.startswith(\\\"What is \\\") or text == \\\"What is\\\")\u2026\n[tool] exit=0 duration=112ms\n",
+  "check_stdout": "",
+  "check_stderr": ".........................\n----------------------------------------------------------------------\nRan 25 tests in 0.001s\n\nOK\n",
+  "session_log_path": "eval/results/oss_polyglot_ab_improved_logs/poly_wordy.onesh.t1.session.jsonl"
+}

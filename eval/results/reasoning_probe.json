@@ -1,0 +1,71 @@
+{
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "endpoint": "https://opencode.ai/inference/go/openai/v1/chat/completions",
+  "kind": "direct single-request probe; not a pass/fail benchmark; code correctness not executed",
+  "prompt": "single prompt requesting a Python parse_duration implementation (same response format/content request)",
+  "note": "one sample per variant; latency/tokens vary with provider load and sampling; treat as directional only",
+  "cases": [
+    {
+      "case": "default",
+      "params": {},
+      "prompt_tokens": 151,
+      "completion_tokens": 4791,
+      "reasoning_tokens": 4320,
+      "reasoning_chars": 17318,
+      "content_chars": 1838,
+      "seconds": 31.85
+    },
+    {
+      "case": "reasoning_effort_low",
+      "params": {
+        "reasoning_effort": "low"
+      },
+      "prompt_tokens": 151,
+      "completion_tokens": 4283,
+      "reasoning_tokens": 3731,
+      "reasoning_chars": 15044,
+      "content_chars": 2154,
+      "seconds": 25.0
+    },
+    {
+      "case": "reasoning_effort_high",
+      "params": {
+        "reasoning_effort": "high"
+      },
+      "prompt_tokens": 151,
+      "completion_tokens": 6061,
+      "reasoning_tokens": 5676,
+      "reasoning_chars": 22050,
+      "content_chars": 1491,
+      "seconds": 41.75
+    },
+    {
+      "case": "reasoning_nested_low",
+      "params": {
+        "reasoning": {
+          "effort": "low"
+        }
+      },
+      "prompt_tokens": 151,
+      "completion_tokens": 4570,
+      "reasoning_tokens": 4188,
+      "reasoning_chars": 16009,
+      "content_chars": 1231,
+      "seconds": 29.98
+    },
+    {
+      "case": "thinking_disabled",
+      "params": {
+        "thinking": {
+          "type": "disabled"
+        }
+      },
+      "prompt_tokens": 125,
+      "completion_tokens": 630,
+      "reasoning_tokens": 0,
+      "reasoning_chars": 0,
+      "content_chars": 2259,
+      "seconds": 3.76
+    }
+  ]
+}

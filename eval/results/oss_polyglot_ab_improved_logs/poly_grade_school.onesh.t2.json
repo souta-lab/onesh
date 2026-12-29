@@ -1,0 +1,29 @@
+{
+  "metrics": {
+    "task": "poly_grade_school",
+    "slug": "grade-school",
+    "category": "polyglot_python",
+    "system": "onesh",
+    "trial": 2,
+    "success": true,
+    "check_exit": 0,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_sec": 10.519,
+    "requests": 3,
+    "tool_calls": 2,
+    "usage_reported": true,
+    "cache_reported": true,
+    "prompt_tokens_total": 7035,
+    "miss_input_tokens": 3195,
+    "cache_hit_tokens": 3840,
+    "output_tokens": 412,
+    "cost_usd": 0.00073797,
+    "final_answer_preview": "Implemented `grade_school.py` with a `School` class supporting:\n\n- `add_student(name, grade)` \u2014 adds a student once, returns/rejects duplicates (same student cannot appear twice or in multiple grades), and records each attempt's result.\n- `grade(grade_number)` \u2014 alphabetically sorted list of students in a grade (empty list if none).\n- `roster()` \u2014 all students sorted by grade, then alphabetically within each grade.\n- `added()` \u2014 list of booleans in insertion order indicating whether each add suc"
+  },
+  "stdout": "{\n  \"final_answer\": \"Implemented `grade_school.py` with a `School` class supporting:\\n\\n- `add_student(name, grade)` \u2014 adds a student once, returns/rejects duplicates (same student cannot appear twice or in multiple grades), and records each attempt's result.\\n- `grade(grade_number)` \u2014 alphabetically sorted list of students in a grade (empty list if none).\\n- `roster()` \u2014 all students sorted by grade, then alphabetically within each grade.\\n- `added()` \u2014 list of booleans in insertion order indicating whether each add succeeded.\\n\\nAll 20 tests pass.\",\n  \"model\": \"opencode-go/deepseek-v4.1-flash\",\n  \"session_id\": \"20261228-143513-ac1e2c60\",\n  \"stats\": {\n    \"cache_hit_tokens\": 3840,\n    \"cache_miss_tokens\": 3195,\n    \"compactions\": 0,\n    \"estimated_cost_usd\": 0.00073797,\n    \"input_tokens\": 7035,\n    \"last_duration_ms\": 1432,\n    \"last_gen_tps\": 83.79888268156425,\n    \"last_input_tokens\": 3269,\n    \"last_output_tokens\": 120,\n    \"output_tokens\": 412,\n    \"requests\": 3,\n    \"usage_missing_responses\": 0\n  }\n}\n",
+  "stderr": "[tool] $ {\"command\": \"ls -la; echo ---; cat grade_school.py; echo ---; cat *_test.py 2>/dev/null | head -200\"}\n[tool] exit=0 duration=15ms\n[tool] $ {\"command\": \"cat > grade_school.py <<'EOF'\\nclass School:\\n    def __init__(self):\\n        self._grades = {}\\n        self._students = set()\\n        self._add\u2026\n[tool] exit=0 duration=52ms\n",
+  "check_stdout": "",
+  "check_stderr": "....................\n----------------------------------------------------------------------\nRan 20 tests in 0.000s\n\nOK\n",
+  "session_log_path": "eval/results/oss_polyglot_ab_improved_logs/poly_grade_school.onesh.t2.session.jsonl"
+}

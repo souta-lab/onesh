@@ -1,0 +1,183 @@
+file-operations-heterogeneous-dates      omp          t0 PASS check=0 exit=0 req=4 miss=2113 out=766 cost=$0.00090 t=11.611s
+file-operations-heterogeneous-dates      pi           t0 PASS check=0 exit=0 req=4 miss=2901 out=788 cost=$0.00093 t=10.863s
+file-operations-heterogeneous-dates      pi_freehand  t0 PASS check=0 exit=0 req=3 miss=1556 out=596 cost=$0.00060 t=6.487s
+file-operations-heterogeneous-dates      mini         t0 PASS check=0 exit=0 req=4 miss=3997 out=2098 cost=$0.00187 t=17.869s
+file-operations-heterogeneous-dates      onesh        t0 PASS check=0 exit=0 req=6 miss=4240 out=2170 cost=$0.00196 t=19.868s
+hard-bash-pipeline                       pi           t0 PASS check=0 exit=0 req=4 miss=3148 out=522 cost=$0.00080 t=7.43s
+hard-bash-pipeline                       pi_freehand  t0 PASS check=0 exit=0 req=4 miss=2839 out=1055 cost=$0.00107 t=15.066s
+hard-bash-pipeline                       mini         t0 PASS check=0 exit=0 req=5 miss=5647 out=2746 cost=$0.00252 t=30.188s
+hard-bash-pipeline                       onesh        t0 PASS check=0 exit=0 req=4 miss=2419 out=679 cost=$0.00078 t=11.176s
+hard-bash-pipeline                       omp          t0 PASS check=0 exit=0 req=4 miss=1913 out=1096 cost=$0.00107 t=13.363s
+hard-concurrent-bug                      pi_freehand  t0 PASS check=0 exit=0 req=6 miss=2988 out=2017 cost=$0.00169 t=18.807s
+hard-concurrent-bug                      mini         t0 PASS check=0 exit=0 req=7 miss=6611 out=5470 cost=$0.00435 t=58.211s
+hard-concurrent-bug                      onesh        t0 PASS check=0 exit=0 req=3 miss=2141 out=539 cost=$0.00065 t=7.491s
+hard-concurrent-bug                      omp          t0 PASS check=0 exit=0 req=5 miss=2744 out=991 cost=$0.00116 t=19.149s
+hard-concurrent-bug                      pi           t0 PASS check=0 exit=0 req=5 miss=3893 out=881 cost=$0.00114 t=10.309s
+games-mahjong-winning-hand               onesh        t0 PASS check=0 exit=0 req=3 miss=3015 out=1538 cost=$0.00138 t=10.413s
+games-mahjong-winning-hand               omp          t0 PASS check=0 exit=0 req=5 miss=2673 out=2924 cost=$0.00232 t=19.988s
+games-mahjong-winning-hand               pi           t0 PASS check=0 exit=0 req=5 miss=6298 out=2272 cost=$0.00235 t=23.187s
+games-mahjong-winning-hand               pi_freehand  t0 PASS check=0 exit=0 req=4 miss=2551 out=1923 cost=$0.00156 t=13.561s
+games-mahjong-winning-hand               mini         t0 PASS check=0 exit=0 req=6 miss=3351 out=9551 cost=$0.00634 t=56.243s
+hard-multi-file-bug                      mini         t0 PASS check=0 exit=0 req=5 miss=6415 out=2132 cost=$0.00228 t=18.604s
+hard-multi-file-bug                      onesh        t0 PASS check=0 exit=0 req=4 miss=2743 out=798 cost=$0.00091 t=8.388s
+hard-multi-file-bug                      omp          t0 PASS check=0 exit=0 req=5 miss=3350 out=981 cost=$0.00125 t=20.657s
+hard-multi-file-bug                      pi           t0 PASS check=0 exit=0 req=5 miss=4961 out=1340 cost=$0.00158 t=11.779s
+hard-multi-file-bug                      pi_freehand  t0 PASS check=0 exit=0 req=3 miss=2936 out=848 cost=$0.00096 t=20.892s
+long-context-code-review-fix             omp          t0 PASS check=0 exit=0 req=6 miss=7840 out=1296 cost=$0.00220 t=13.474s
+long-context-code-review-fix             pi           t0 PASS check=0 exit=0 req=4 miss=7828 out=1268 cost=$0.00198 t=10.212s
+long-context-code-review-fix             pi_freehand  t0 PASS check=0 exit=0 req=5 miss=9532 out=1532 cost=$0.00239 t=12.54s
+long-context-code-review-fix             mini         t0 PASS check=0 exit=0 req=6 miss=15500 out=3967 cost=$0.00482 t=40.831s
+long-context-code-review-fix             onesh        t0 PASS check=0 exit=0 req=5 miss=8432 out=1429 cost=$0.00216 t=12.243s
+long-context-api-migration               onesh        t0 PASS check=0 exit=0 req=5 miss=9197 out=2498 cost=$0.00293 t=21.798s
+long-context-api-migration               omp          t0 PASS check=0 exit=0 req=5 miss=20272 out=3953 cost=$0.00559 t=33.529s
+long-context-api-migration               pi           t0 PASS check=0 exit=0 req=5 miss=8656 out=3285 cost=$0.00335 t=17.408s
+long-context-api-migration               pi_freehand  t0 PASS check=0 exit=0 req=6 miss=9901 out=5024 cost=$0.00461 t=26.192s
+long-context-api-migration               mini         t0 PASS check=0 exit=0 req=7 miss=16256 out=5954 cost=$0.00622 t=36.553s
+file-operations-heterogeneous-dates      pi           t1 PASS check=0 exit=0 req=4 miss=3181 out=798 cost=$0.00097 t=8.665s
+file-operations-heterogeneous-dates      pi_freehand  t1 PASS check=0 exit=0 req=4 miss=2372 out=815 cost=$0.00085 t=9.903s
+file-operations-heterogeneous-dates      mini         t1 PASS check=0 exit=0 req=3 miss=2968 out=1675 cost=$0.00146 t=18.989s
+file-operations-heterogeneous-dates      onesh        t1 PASS check=0 exit=0 req=4 miss=2246 out=614 cost=$0.00071 t=11.543s
+file-operations-heterogeneous-dates      omp          t1 PASS check=0 exit=0 req=4 miss=1499 out=650 cost=$0.00074 t=9.616s
+hard-bash-pipeline                       pi_freehand  t1 PASS check=0 exit=0 req=4 miss=1963 out=700 cost=$0.00073 t=8.927s
+hard-bash-pipeline                       mini         t1 PASS check=0 exit=0 req=5 miss=6847 out=4550 cost=$0.00379 t=44.876s
+hard-bash-pipeline                       onesh        t1 PASS check=0 exit=0 req=4 miss=2254 out=511 cost=$0.00065 t=7.863s
+hard-bash-pipeline                       omp          t1 PASS check=0 exit=0 req=5 miss=2099 out=595 cost=$0.00083 t=9.024s
+hard-bash-pipeline                       pi           t1 PASS check=0 exit=0 req=5 miss=3048 out=547 cost=$0.00081 t=9.944s
+codegen-rest-api                         pi           t0 PASS check=0 exit=0 req=5 miss=5177 out=2270 cost=$0.00217 t=16.713s
+codegen-rest-api                         pi_freehand  t0 PASS check=0 exit=0 req=6 miss=6472 out=3330 cost=$0.00300 t=30.894s
+codegen-rest-api                         mini         t0 PASS check=0 exit=0 req=8 miss=4173 out=10983 cost=$0.00739 t=67.622s
+codegen-rest-api                         onesh        t0 PASS check=0 exit=0 req=6 miss=3348 out=3536 cost=$0.00268 t=24.818s
+codegen-rest-api                         omp          t0 PASS check=0 exit=0 req=7 miss=8936 out=5973 cost=$0.00518 t=48.45s
+games-mahjong-winning-hand               omp          t1 PASS check=0 exit=0 req=4 miss=4616 out=2404 cost=$0.00227 t=30.28s
+games-mahjong-winning-hand               pi           t1 PASS check=0 exit=0 req=4 miss=4803 out=2154 cost=$0.00204 t=22.324s
+games-mahjong-winning-hand               pi_freehand  t1 PASS check=0 exit=0 req=5 miss=3380 out=2444 cost=$0.00200 t=15.898s
+games-mahjong-winning-hand               mini         t1 PASS check=0 exit=0 req=5 miss=17739 out=15080 cost=$0.01180 t=104.924s
+games-mahjong-winning-hand               onesh        t1 PASS check=0 exit=0 req=4 miss=1886 out=1905 cost=$0.00144 t=12.451s
+hard-multi-file-bug                      onesh        t1 PASS check=0 exit=0 req=3 miss=2211 out=664 cost=$0.00074 t=6.308s
+hard-multi-file-bug                      omp          t1 PASS check=0 exit=0 req=5 miss=3424 out=1024 cost=$0.00129 t=11.215s
+hard-multi-file-bug                      pi           t1 PASS check=0 exit=0 req=4 miss=3689 out=787 cost=$0.00105 t=12.864s
+hard-multi-file-bug                      pi_freehand  t1 PASS check=0 exit=0 req=4 miss=3880 out=1160 cost=$0.00130 t=11.292s
+hard-multi-file-bug                      mini         t1 PASS check=0 exit=0 req=3 miss=4121 out=1302 cost=$0.00141 t=12.47s
+hard-concurrent-bug                      mini         t1 PASS check=0 exit=0 req=8 miss=8004 out=4141 cost=$0.00376 t=48.141s
+hard-concurrent-bug                      onesh        t1 PASS check=0 exit=0 req=4 miss=1886 out=674 cost=$0.00070 t=7.865s
+hard-concurrent-bug                      omp          t1 PASS check=0 exit=0 req=5 miss=2412 out=1064 cost=$0.00116 t=12.373s
+hard-concurrent-bug                      pi           t1 PASS check=0 exit=0 req=5 miss=3609 out=978 cost=$0.00116 t=16.669s
+hard-concurrent-bug                      pi_freehand  t1 PASS check=0 exit=0 req=5 miss=3521 out=1250 cost=$0.00130 t=73.631s
+long-context-code-review-fix             pi           t1 PASS check=0 exit=0 req=4 miss=7629 out=1061 cost=$0.00183 t=8.91s
+long-context-code-review-fix             pi_freehand  t1 PASS check=0 exit=0 req=8 miss=10360 out=3196 cost=$0.00360 t=23.591s
+long-context-code-review-fix             mini         t1 PASS check=0 exit=0 req=7 miss=17431 out=4991 cost=$0.00576 t=47.677s
+long-context-code-review-fix             onesh        t1 PASS check=0 exit=0 req=4 miss=6984 out=920 cost=$0.00163 t=7.919s
+long-context-code-review-fix             omp          t1 PASS check=0 exit=0 req=5 miss=8775 out=1153 cost=$0.00221 t=11.637s
+long-context-api-migration               omp          t1 PASS check=0 exit=0 req=6 miss=10459 out=3606 cost=$0.00399 t=37.727s
+long-context-api-migration               pi           t1 PASS check=0 exit=0 req=5 miss=10433 out=3465 cost=$0.00371 t=28.239s
+long-context-api-migration               pi_freehand  t1 PASS check=0 exit=0 req=5 miss=11658 out=3802 cost=$0.00410 t=29.859s
+long-context-api-migration               mini         t1 PASS check=0 exit=0 req=9 miss=17394 out=6828 cost=$0.00703 t=40.793s
+long-context-api-migration               onesh        t1 PASS check=0 exit=0 req=4 miss=6873 out=2140 cost=$0.00235 t=12.775s
+codegen-rest-api                         pi_freehand  t1 PASS check=0 exit=0 req=12 miss=20343 out=11902 cost=$0.01051 t=112.081s
+codegen-rest-api                         mini         t1 PASS check=0 exit=0 req=14 miss=7886 out=16585 cost=$0.01165 t=108.274s
+codegen-rest-api                         onesh        t1 PASS check=0 exit=0 req=4 miss=1999 out=1634 cost=$0.00129 t=12.076s
+codegen-rest-api                         omp          t1 PASS check=0 exit=0 req=6 miss=5575 out=3359 cost=$0.00305 t=35.736s
+codegen-rest-api                         pi           t1 PASS check=0 exit=0 req=8 miss=10518 out=6994 cost=$0.00589 t=60.271s
+{
+  "mini": {
+    "runs": 16,
+    "successes": 16,
+    "success_rate": 1.0,
+    "miss_input_tokens": 144340,
+    "cache_hit_tokens": 657920,
+    "prompt_tokens_total": 802260,
+    "output_tokens": 98053,
+    "cache_hit_rate": 0.8201,
+    "cost_usd_total": 0.08245658,
+    "miss_per_success": 9021.2,
+    "cost_per_success_usd": 0.00515354,
+    "output_per_success": 6128.3,
+    "requests_total": 102,
+    "tool_calls_total": 112,
+    "elapsed_median_sec": 42.853,
+    "elapsed_p90_sec": 104.924,
+    "timeouts": 0,
+    "failures": []
+  },
+  "omp": {
+    "runs": 16,
+    "successes": 16,
+    "success_rate": 1.0,
+    "miss_input_tokens": 88700,
+    "cache_hit_tokens": 934400,
+    "prompt_tokens_total": 1023100,
+    "output_tokens": 31835,
+    "cache_hit_rate": 0.9133,
+    "cost_usd_total": 0.03520919,
+    "miss_per_success": 5543.8,
+    "cost_per_success_usd": 0.00220057,
+    "output_per_success": 1989.7,
+    "requests_total": 81,
+    "tool_calls_total": 96,
+    "elapsed_median_sec": 16.312,
+    "elapsed_p90_sec": 37.727,
+    "timeouts": 0,
+    "failures": []
+  },
+  "onesh": {
+    "runs": 16,
+    "successes": 16,
+    "success_rate": 1.0,
+    "miss_input_tokens": 61874,
+    "cache_hit_tokens": 111104,
+    "prompt_tokens_total": 172978,
+    "output_tokens": 22249,
+    "cache_hit_rate": 0.6423,
+    "cost_usd_total": 0.02296383,
+    "miss_per_success": 3867.1,
+    "cost_per_success_usd": 0.00143524,
+    "output_per_success": 1390.6,
+    "requests_total": 67,
+    "tool_calls_total": 55,
+    "elapsed_median_sec": 11.36,
+    "elapsed_p90_sec": 21.798,
+    "timeouts": 0,
+    "failures": []
+  },
+  "pi": {
+    "runs": 16,
+    "successes": 16,
+    "success_rate": 1.0,
+    "miss_input_tokens": 89772,
+    "cache_hit_tokens": 222720,
+    "prompt_tokens_total": 312492,
+    "output_tokens": 29410,
+    "cache_hit_rate": 0.7127,
+    "cost_usd_total": 0.03177997,
+    "miss_per_success": 5610.8,
+    "cost_per_success_usd": 0.00198625,
+    "output_per_success": 1838.1,
+    "requests_total": 76,
+    "tool_calls_total": 91,
+    "elapsed_median_sec": 12.322,
+    "elapsed_p90_sec": 28.239,
+    "timeouts": 0,
+    "failures": []
+  },
+  "pi_freehand": {
+    "runs": 16,
+    "successes": 16,
+    "success_rate": 1.0,
+    "miss_input_tokens": 96252,
+    "cache_hit_tokens": 287488,
+    "prompt_tokens_total": 383740,
+    "output_tokens": 41594,
+    "cache_hit_rate": 0.7492,
+    "cost_usd_total": 0.04025666,
+    "miss_per_success": 6015.8,
+    "cost_per_success_usd": 0.00251604,
+    "output_per_success": 2599.6,
+    "requests_total": 84,
+    "tool_calls_total": 72,
+    "elapsed_median_sec": 17.352,
+    "elapsed_p90_sec": 73.631,
+    "timeouts": 0,
+    "failures": []
+  }
+}
+EXIT=0

@@ -1,0 +1,29 @@
+{
+  "metrics": {
+    "task": "poly_wordy",
+    "slug": "wordy",
+    "category": "polyglot_python",
+    "system": "onesh",
+    "trial": 0,
+    "success": true,
+    "check_exit": 0,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_sec": 11.363,
+    "requests": 3,
+    "tool_calls": 2,
+    "usage_reported": true,
+    "cache_reported": true,
+    "prompt_tokens_total": 8073,
+    "miss_input_tokens": 2953,
+    "cache_hit_tokens": 5120,
+    "output_tokens": 1598,
+    "cost_usd": 0.00141711,
+    "final_answer_preview": "Implemented `wordy.py` with a tokenizer and left-to-right evaluator supporting `plus`, `minus`, `multiplied by`, `divided by`, negative/large numbers, and the required `ValueError` messages (`\"unknown operation\"` vs `\"syntax error\"`).\n\nAll 25 tests pass via `python3 -m unittest discover -s . -p '*_test.py'`."
+  },
+  "stdout": "{\n  \"final_answer\": \"Implemented `wordy.py` with a tokenizer and left-to-right evaluator supporting `plus`, `minus`, `multiplied by`, `divided by`, negative/large numbers, and the required `ValueError` messages (`\\\"unknown operation\\\"` vs `\\\"syntax error\\\"`).\\n\\nAll 25 tests pass via `python3 -m unittest discover -s . -p '*_test.py'`.\",\n  \"model\": \"opencode-go/deepseek-v4.1-flash\",\n  \"session_id\": \"20261228-144810-d2122dd9\",\n  \"stats\": {\n    \"cache_hit_tokens\": 5120,\n    \"cache_miss_tokens\": 2953,\n    \"compactions\": 0,\n    \"estimated_cost_usd\": 0.0014171099999999999,\n    \"input_tokens\": 8073,\n    \"last_duration_ms\": 1425,\n    \"last_gen_tps\": 61.05263157894737,\n    \"last_input_tokens\": 4152,\n    \"last_output_tokens\": 87,\n    \"output_tokens\": 1598,\n    \"requests\": 3,\n    \"usage_missing_responses\": 0\n  }\n}\n",
+  "stderr": "[tool] $ {\"command\": \"ls; cat wordy.py; cat wordy_test.py\"}\n[tool] exit=0 duration=10ms\n[tool] $ {\"command\": \"cat > wordy.py << 'EOF'\\nimport re\\n\\n_NUMBER = re.compile(r\\\"^-?\\\\d+$\\\")\\n\\n\\ndef _trunc_div(a, b):\\n    if b == 0:\\n        raise ValueError(\\\"sy\u2026\n[tool] exit=0 duration=71ms\n",
+  "check_stdout": "",
+  "check_stderr": ".........................\n----------------------------------------------------------------------\nRan 25 tests in 0.001s\n\nOK\n",
+  "session_log_path": "eval/results/oss_polyglot_final_onesh_logs/poly_wordy.onesh.t0.session.jsonl"
+}

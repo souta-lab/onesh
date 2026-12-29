@@ -1,0 +1,31 @@
+{
+  "metrics": {
+    "task": "hard-bash-pipeline",
+    "category": "hard",
+    "system": "onesh",
+    "trial": 0,
+    "success": true,
+    "check_exit": 0,
+    "exit_code": 0,
+    "timed_out": false,
+    "changed_files": true,
+    "elapsed_sec": 11.176,
+    "requests": 4,
+    "tool_calls": 3,
+    "usage_reported": true,
+    "cache_reported": true,
+    "prompt_tokens_total": 5235,
+    "miss_input_tokens": 2419,
+    "cache_hit_tokens": 2816,
+    "output_tokens": 679,
+    "cost_usd": 0.0007787,
+    "final_answer_preview": "Done. Created executable `/tmp/ptb-onesh-hard-bash-pipeline-qp23vgfi/ws/pipeline.sh` (awk filter/aggregate \u2192 `sort -g -r` \u2192 awk format) producing `output.txt`; all 5 tests pass.",
+    "check_stdout_tail": "Electronics 1049.97\nClothing 254.50\nFood 116.50\nBooks 80.97\n5/5 tests passed\n",
+    "check_stderr_tail": ""
+  },
+  "stdout": "{\n  \"final_answer\": \"Done. Created executable `/tmp/ptb-onesh-hard-bash-pipeline-qp23vgfi/ws/pipeline.sh` (awk filter/aggregate \u2192 `sort -g -r` \u2192 awk format) producing `output.txt`; all 5 tests pass.\",\n  \"model\": \"opencode-go/deepseek-v4.1-flash\",\n  \"session_id\": \"20261229-045922-2a9e2ba2\",\n  \"stats\": {\n    \"cache_hit_tokens\": 2816,\n    \"cache_miss_tokens\": 2419,\n    \"compactions\": 0,\n    \"estimated_cost_usd\": 0.0007786979999999999,\n    \"input_tokens\": 5235,\n    \"last_duration_ms\": 1878,\n    \"last_gen_tps\": 31.416400425985092,\n    \"last_input_tokens\": 2053,\n    \"last_output_tokens\": 59,\n    \"output_tokens\": 679,\n    \"requests\": 4,\n    \"usage_missing_responses\": 0\n  }\n}\n",
+  "stderr": "[tool] $ {\"command\": \"cd /tmp/ptb-onesh-hard-bash-pipeline-qp23vgfi/ws && ls -la && cat transactions.csv\"}\n[tool] exit=0 duration=3ms\n[tool] $ {\"command\": \"cd /tmp/ptb-onesh-hard-bash-pipeline-qp23vgfi/ws && cat test_pipeline.py\"}\n[tool] exit=0 duration=4ms\n[tool] $ {\"command\": \"cd /tmp/ptb-onesh-hard-bash-pipeline-qp23vgfi/ws && cat > pipeline.sh <<'EOF'\\n#!/usr/bin/env bash\\n# Process transactions.csv -> output.txt\\nset -\u2026\n[tool] exit=0 duration=57ms\n",
+  "check_stdout": "Electronics 1049.97\nClothing 254.50\nFood 116.50\nBooks 80.97\n5/5 tests passed\n",
+  "check_stderr": "",
+  "session_log_path": "eval/results/pi_terminal_bench_final_logs/hard-bash-pipeline.onesh.t0.session.jsonl"
+}

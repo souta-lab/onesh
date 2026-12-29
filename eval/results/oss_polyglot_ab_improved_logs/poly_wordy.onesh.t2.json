@@ -1,0 +1,29 @@
+{
+  "metrics": {
+    "task": "poly_wordy",
+    "slug": "wordy",
+    "category": "polyglot_python",
+    "system": "onesh",
+    "trial": 2,
+    "success": true,
+    "check_exit": 0,
+    "exit_code": 0,
+    "timed_out": false,
+    "elapsed_sec": 15.358,
+    "requests": 3,
+    "tool_calls": 2,
+    "usage_reported": true,
+    "cache_reported": true,
+    "prompt_tokens_total": 8701,
+    "miss_input_tokens": 2813,
+    "cache_hit_tokens": 5888,
+    "output_tokens": 2199,
+    "cost_usd": 0.00175901,
+    "final_answer_preview": "Implemented `wordy.py` and verified all 25 tests pass.\n\nApproach:\n- Validate the `\"What is\"` prefix; non-math questions raise `ValueError(\"unknown operation\")`.\n- Tokenize numbers (including negatives) and words, merging `\"multiplied by\"` / `\"divided by\"` into single operators; a bare `multiplied`/`divided` is an unknown operation.\n- Parse left-to-right, enforcing strict alternation of number \u2192 operator \u2192 number:\n  - operator in a number position, two numbers in a row, or a trailing operator \u2192 `"
+  },
+  "stdout": "{\n  \"final_answer\": \"Implemented `wordy.py` and verified all 25 tests pass.\\n\\nApproach:\\n- Validate the `\\\"What is\\\"` prefix; non-math questions raise `ValueError(\\\"unknown operation\\\")`.\\n- Tokenize numbers (including negatives) and words, merging `\\\"multiplied by\\\"` / `\\\"divided by\\\"` into single operators; a bare `multiplied`/`divided` is an unknown operation.\\n- Parse left-to-right, enforcing strict alternation of number \u2192 operator \u2192 number:\\n  - operator in a number position, two numbers in a row, or a trailing operator \u2192 `ValueError(\\\"syntax error\\\")`\\n  - unrecognized words (e.g. `cubed`) \u2192 `ValueError(\\\"unknown operation\\\")`\\n- Division truncates toward zero via integer arithmetic (`abs(a)//abs(b)` with sign fix), avoiding float overflow.\",\n  \"model\": \"opencode-go/deepseek-v4.1-flash\",\n  \"session_id\": \"20261228-143524-8cd02a51\",\n  \"stats\": {\n    \"cache_hit_tokens\": 5888,\n    \"cache_miss_tokens\": 2813,\n    \"compactions\": 0,\n    \"estimated_cost_usd\": 0.001759014,\n    \"input_tokens\": 8701,\n    \"last_duration_ms\": 2786,\n    \"last_gen_tps\": 94.04163675520459,\n    \"last_input_tokens\": 4677,\n    \"last_output_tokens\": 262,\n    \"output_tokens\": 2199,\n    \"requests\": 3,\n    \"usage_missing_responses\": 0\n  }\n}\n",
+  "stderr": "[tool] $ {\"command\": \"ls -la && cat wordy.py && cat wordy_test.py\"}\n[tool] exit=0 duration=13ms\n[tool] $ {\"command\": \"cat > wordy.py <<'EOF'\\nimport re\\n\\n_OPERATIONS = {\\n    \\\"plus\\\": lambda a, b: a + b,\\n    \\\"minus\\\": lambda a, b: a - b,\\n    \\\"multiplied by\\\":\u2026\n[tool] exit=0 duration=55ms\n",
+  "check_stdout": "",
+  "check_stderr": ".........................\n----------------------------------------------------------------------\nRan 25 tests in 0.001s\n\nOK\n",
+  "session_log_path": "eval/results/oss_polyglot_ab_improved_logs/poly_wordy.onesh.t2.session.jsonl"
+}

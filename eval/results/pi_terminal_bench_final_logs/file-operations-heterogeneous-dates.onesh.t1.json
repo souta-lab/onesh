@@ -1,0 +1,31 @@
+{
+  "metrics": {
+    "task": "file-operations-heterogeneous-dates",
+    "category": "terminal-bench",
+    "system": "onesh",
+    "trial": 1,
+    "success": true,
+    "check_exit": 0,
+    "exit_code": 0,
+    "timed_out": false,
+    "changed_files": true,
+    "elapsed_sec": 11.543,
+    "requests": 4,
+    "tool_calls": 3,
+    "usage_reported": true,
+    "cache_reported": true,
+    "prompt_tokens_total": 4806,
+    "miss_input_tokens": 2246,
+    "cache_hit_tokens": 2560,
+    "output_tokens": 614,
+    "cost_usd": 0.00071298,
+    "final_answer_preview": "Wrote `/tmp/ptb-onesh-file-operations-heterogeneous-dates-yplgkfzq/ws/avg_temp.txt` containing `11.428571428571429`.\n\nDates were normalized (ISO `YYYY-MM-DD`, `MM/DD/YYYY HH:MM:SS`, and `MM-DD-YYYY HH:MM:SS` variants) before joining all 7 matching days; differences were 16, 11, 22, 18, 5, 3, 5 \u2192 mean 11.428571428571429.",
+    "check_stdout_tail": "OK: avg delta = 11.428571428571429\n",
+    "check_stderr_tail": ""
+  },
+  "stdout": "{\n  \"final_answer\": \"Wrote `/tmp/ptb-onesh-file-operations-heterogeneous-dates-yplgkfzq/ws/avg_temp.txt` containing `11.428571428571429`.\\n\\nDates were normalized (ISO `YYYY-MM-DD`, `MM/DD/YYYY HH:MM:SS`, and `MM-DD-YYYY HH:MM:SS` variants) before joining all 7 matching days; differences were 16, 11, 22, 18, 5, 3, 5 \u2192 mean 11.428571428571429.\",\n  \"model\": \"opencode-go/deepseek-v4.1-flash\",\n  \"session_id\": \"20261229-050231-42d3c1d6\",\n  \"stats\": {\n    \"cache_hit_tokens\": 2560,\n    \"cache_miss_tokens\": 2246,\n    \"compactions\": 0,\n    \"estimated_cost_usd\": 0.00071298,\n    \"input_tokens\": 4806,\n    \"last_duration_ms\": 1747,\n    \"last_gen_tps\": 69.26159129937035,\n    \"last_input_tokens\": 1811,\n    \"last_output_tokens\": 121,\n    \"output_tokens\": 614,\n    \"requests\": 4,\n    \"usage_missing_responses\": 0\n  }\n}\n",
+  "stderr": "[tool] $ {\"command\": \"cd /tmp/ptb-onesh-file-operations-heterogeneous-dates-yplgkfzq/ws && ls -la && head -5 daily_temp_sf_high.csv daily_temp_sf_low.csv && wc -l *.csv\"\u2026\n[tool] exit=0 duration=16ms\n[tool] $ {\"command\": \"cd /tmp/ptb-onesh-file-operations-heterogeneous-dates-yplgkfzq/ws && cat daily_temp_sf_high.csv && echo --- && cat daily_temp_sf_low.csv\"}\n[tool] exit=0 duration=7ms\n[tool] $ {\"command\": \"cd /tmp/ptb-onesh-file-operations-heterogeneous-dates-yplgkfzq/ws && python3 -c \\\"\\nimport csv,re\\ndef load(p):\\n    d={}\\n    for r in csv.DictRea\u2026\n[tool] exit=0 duration=52ms\n",
+  "check_stdout": "OK: avg delta = 11.428571428571429\n",
+  "check_stderr": "",
+  "session_log_path": "eval/results/pi_terminal_bench_final_logs/file-operations-heterogeneous-dates.onesh.t1.session.jsonl"
+}

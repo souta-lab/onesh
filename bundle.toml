@@ -1,0 +1,59 @@
+# Pinned bundled CLI manifest for OneSH v0.1.
+# CI fetches each pinned source, verifies sha256 against this file, extracts the
+# listed member into vendor/bundles/<target>/<name>, and build.rs compresses it
+# with zstd and embeds it into the single `onesh` executable.
+
+name = "onesh"
+version = "0.1.0"
+target = "x86_64-unknown-linux-gnu"
+snapshot_date = "2026-12-28"
+
+[[asset]]
+name = "rg"
+version = "16.0.0"
+source = "https://github.com/BurntSushi/ripgrep/releases/download/16.0.0/ripgrep-16.0.0-x86_64-unknown-linux-musl.tar.gz"
+archive = "tar.gz"
+member = "ripgrep-16.0.0-x86_64-unknown-linux-musl/rg"
+sha256 = "a60f4ad2206cb0234c077d9789231fd8a0f9895ff2e2dbbb3d2c944dc14b2613"
+license = "MIT OR Unlicense"
+license_files = ["licenses/ripgrep-LICENSE-MIT", "licenses/ripgrep-UNLICENSE"]
+
+[[asset]]
+name = "fd"
+version = "10.5.2"
+source = "https://github.com/sharkdp/fd/releases/download/v10.5.2/fd-v10.5.2-x86_64-unknown-linux-musl.tar.gz"
+archive = "tar.gz"
+member = "fd-v10.5.2-x86_64-unknown-linux-musl/fd"
+sha256 = "bd664fa3c5c4919234adf2b489c4b7ec47282e8e926c012e3f67112cf9f8c182"
+license = "MIT OR Apache-2.0"
+license_files = ["licenses/fd-LICENSE-MIT", "licenses/fd-LICENSE-APACHE"]
+
+[[asset]]
+name = "jq"
+version = "1.8.2"
+source = "https://github.com/jqlang/jq/releases/download/jq-1.8.2/jq-linux-amd64"
+archive = "raw"
+member = "jq-linux-amd64"
+sha256 = "b1c22172dd303f3be49e935aa56aa48a8b7a46e0bc838b4997d3bb451495870f"
+license = "MIT"
+license_files = ["licenses/jq-COPYING"]
+
+[[asset]]
+name = "ast-grep"
+version = "0.51.4"
+source = "https://github.com/ast-grep/ast-grep/releases/download/0.51.4/app-x86_64-unknown-linux-gnu.zip"
+archive = "zip"
+member = "ast-grep"
+sha256 = "5ceda19837666c23f196d802402e17d13ce5b1bc9af3a9fb0d6e5cb8f96568b4"
+license = "MIT"
+license_files = ["licenses/ast-grep-LICENSE"]
+
+[[asset]]
+name = "sd"
+version = "1.1.0"
+source = "https://github.com/chmln/sd/releases/download/v1.1.0/sd-v1.1.0-x86_64-unknown-linux-musl.tar.gz"
+archive = "tar.gz"
+member = "sd-v1.1.0-x86_64-unknown-linux-musl/sd"
+sha256 = "302e73682783eeeaee5d8be154d1bb9eb855f562f1537f3a77cfe58d2838a29e"
+license = "MIT"
+license_files = ["licenses/sd-LICENSE"]

@@ -1,0 +1,30 @@
+poly_grade_school      onesh        t0 PASS check=0 exit=0 req=4 miss=3630 out=661 cost=$0.00096 t=8.227s
+poly_wordy             onesh        t0 PASS check=0 exit=0 req=3 miss=2953 out=1598 cost=$0.00142 t=11.363s
+poly_bowling           onesh        t0 PASS check=0 exit=0 req=4 miss=7230 out=1975 cost=$0.00231 t=17.305s
+poly_tree_building     onesh        t0 PASS check=0 exit=0 req=3 miss=3062 out=1069 cost=$0.00112 t=9.492s
+poly_poker             onesh        t0 PASS check=0 exit=0 req=3 miss=5820 out=1260 cost=$0.00164 t=12.216s
+poly_forth             onesh        t0 PASS check=0 exit=0 req=3 miss=6023 out=1922 cost=$0.00207 t=18.596s
+poly_zipper            onesh        t0 PASS check=0 exit=0 req=3 miss=4599 out=875 cost=$0.00123 t=12.269s
+poly_sgf_parsing       onesh        t0 PASS check=0 exit=0 req=4 miss=5634 out=1841 cost=$0.00198 t=18.247s
+{
+  "onesh": {
+    "runs": 8,
+    "successes": 8,
+    "success_rate": 1.0,
+    "miss_input_tokens": 38951,
+    "cache_hit_tokens": 53504,
+    "prompt_tokens_total": 92455,
+    "output_tokens": 11201,
+    "cache_hit_rate": 0.5787,
+    "cost_usd_total": 0.01272376,
+    "miss_per_success": 4868.9,
+    "cost_per_success_usd": 0.00159047,
+    "output_per_success": 1400.1,
+    "requests_total": 27,
+    "tool_calls_total": 19,
+    "elapsed_median_sec": 12.242,
+    "elapsed_p90_sec": 18.596,
+    "timeouts": 0,
+    "failures": []
+  }
+}
