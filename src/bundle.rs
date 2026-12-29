@@ -82,6 +82,7 @@ pub fn ensure_bundle_with_exe(
     if tmp_dir.exists() {
         let _ = fs::remove_dir_all(&tmp_dir);
     }
+    ensure_dir_mode(&tmp_dir, 0o700)?;
     ensure_dir_mode(&tmp_dir.join("bin"), 0o700)?;
 
     // Install the running executable itself first, then internal CLI hardlinks.
